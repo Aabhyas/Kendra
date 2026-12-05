@@ -4,11 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="अभ्यास केंद्र — बिहार बोर्ड कक्षा 9 से 12 के लिए मॉक टेस्ट, विषयवार टेस्ट, पूर्ण लंबाई टेस्ट और पिछले वर्षों के प्रश्न (PYQ), पूरी तरह हिंदी में।" />
     <link rel="icon" href="data:," />
-    <title>अभ्यास केंद्र</title>
+    <title>अभ्यास केंद्र — बिहार बोर्ड कक्षा 9–12 मॉक टेस्ट व PYQ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
       :root {
         --blue: #2447a8;
@@ -58,7 +62,7 @@
       h1, h2, h3, h4 { font-family: "Baloo 2", "Mukta", sans-serif; margin: 0; line-height: 1.25; }
       p { margin: 0; }
       button { font-family: inherit; cursor: pointer; }
-      input, select { font-family: inherit; }
+      input, select, textarea { font-family: inherit; }
       button, [role="button"], select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
 
       /* ---------- लोगो ---------- */
@@ -88,45 +92,57 @@
       .btn-danger { background: var(--red); color: #ffffff; }
       .btn-block { width: 100%; }
       .btn:disabled { opacity: .55; cursor: not-allowed; }
+      .link-btn { background: none; border: none; color: var(--blue); font-weight: 600; font-size: .95rem; padding: 4px 2px; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
+      .link-btn:hover { color: var(--blue-dark); }
 
       /* ---------- लॉगिन ---------- */
       .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 14px; }
       .login-card {
-        display: grid; grid-template-columns: 1fr 1.15fr; width: 100%; max-width: 860px;
+        display: grid; grid-template-columns: 1fr 1.15fr; width: 100%; max-width: 880px;
         background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
       }
       .login-left {
         background: var(--blue); color: #ffffff; padding: 38px 30px;
-        display: flex; flex-direction: column; justify-content: center; gap: 18px;
+        display: flex; flex-direction: column; justify-content: center; gap: 16px;
       }
       @media (prefers-color-scheme: dark) { .login-left { background: #2447a8; } .login-left .logo-name { color:#fff; } }
+      .login-left .board-line { display: inline-block; background: var(--yellow); color: #15203b; font-weight: 700; border-radius: 99px; padding: 3px 14px; font-size: .92rem; align-self: flex-start; }
       .login-left .tagline { font-family: "Baloo 2", sans-serif; font-size: 1.55rem; font-weight: 700; line-height: 1.35; }
       .login-left .sub { color: #cdd9f7; font-size: 1rem; }
-      .login-left ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .login-left ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
       .login-left li { display: flex; gap: 9px; align-items: flex-start; color: #e7edfd; font-size: .98rem; }
       .login-left li::before { content: "✓"; color: var(--yellow); font-weight: 700; }
-      .login-right { padding: 34px 30px; }
+      .login-right { padding: 32px 30px; }
       .login-right h2 { font-size: 1.5rem; margin-bottom: 4px; }
-      .login-right .hint { color: var(--muted); margin-bottom: 20px; }
+      .login-right .hint { color: var(--muted); margin-bottom: 18px; }
+      .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; background: var(--light-blue); border-radius: 8px; padding: 5px; }
+      .auth-tab { border: none; background: transparent; border-radius: 6px; padding: 9px 10px; font-weight: 700; font-size: 1rem; color: var(--muted); min-height: 42px; }
+      .auth-tab.active { background: var(--card); color: var(--blue); box-shadow: 0 1px 3px rgba(21,32,59,.15); }
       .btn-google {
         width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border);
         border-radius: 8px; padding: 10px 16px; font-size: 1rem; font-weight: 600; min-height: 46px;
         display: flex; align-items: center; justify-content: center; gap: 10px;
       }
       .btn-google:hover { border-color: var(--blue); }
-      .divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--muted); font-size: .9rem; }
+      .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); font-size: .9rem; }
       .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
       .field { margin-bottom: 14px; }
       .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: .95rem; }
-      .field input, .field select {
+      .field input, .field select, .field textarea {
         width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
         font-size: 1rem; background: var(--card); color: var(--text); min-height: 44px;
       }
-      .field input:focus, .field select:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
       .form-error { display: none; background: var(--red-bg); color: var(--red); border: 1px solid var(--red); border-radius: 8px; padding: 9px 12px; margin-bottom: 14px; font-size: .95rem; }
       .form-error.show { display: block; }
       .form-ok { display: none; background: var(--green-bg); color: var(--green); border: 1px solid var(--green); border-radius: 8px; padding: 9px 12px; margin-bottom: 14px; font-size: .95rem; }
       .form-ok.show { display: block; }
+      .forgot-row { text-align: right; margin: -6px 0 12px; }
+      .demo-box { margin-top: 18px; border: 1px dashed var(--blue); border-radius: 12px; padding: 14px 16px; background: var(--light-blue); }
+      .demo-box h3 { font-size: 1.05rem; margin-bottom: 3px; }
+      .demo-box p { color: var(--muted); font-size: .93rem; margin-bottom: 10px; }
+      .login-foot { margin-top: 18px; text-align: center; color: var(--muted); font-size: .9rem; }
+      .login-foot .link-btn { font-size: .9rem; }
 
       /* ---------- ऐप लेआउट ---------- */
       .app { display: none; min-height: 100vh; flex-direction: column; }
@@ -134,13 +150,17 @@
       .topbar {
         background: var(--card); border-bottom: 1px solid var(--border);
         padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        position: sticky; top: 0; z-index: 30;
+        position: sticky; top: 0; z-index: 30; flex-wrap: wrap;
       }
+      .top-actions { display: inline-flex; align-items: center; gap: 10px; }
+      .lang-btn { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 99px; padding: 6px 14px; font-weight: 700; font-size: .92rem; min-height: 38px; }
+      .lang-btn:hover { border-color: var(--blue); color: var(--blue); }
       .user-chip { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; }
       .avatar {
         width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--btn-text);
         display: inline-flex; align-items: center; justify-content: center; font-family: "Baloo 2", sans-serif; font-weight: 700;
       }
+      .demo-chip { background: var(--yellow); color: #15203b; border-radius: 99px; padding: 2px 11px; font-size: .82rem; font-weight: 700; }
       .layout { display: flex; flex: 1; align-items: stretch; width: 100%; max-width: 1240px; margin: 0 auto; }
       .sidebar {
         width: 218px; flex-shrink: 0; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px;
@@ -154,12 +174,15 @@
       .nav-btn:hover { background: var(--light-blue); }
       .nav-btn.active { background: var(--blue); color: var(--btn-text); }
       .nav-btn.active svg { stroke: var(--btn-text); }
-      .content { flex: 1; min-width: 0; padding: 22px 20px 44px; }
+      .nav-badge { margin-left: auto; background: var(--red); color: #fff; border-radius: 99px; font-size: .78rem; font-weight: 700; padding: 0 8px; line-height: 1.5; }
+      .nav-btn.active .nav-badge { background: var(--yellow); color: #15203b; }
+      .content { flex: 1; min-width: 0; padding: 22px 20px 30px; }
       .view { display: none; }
       .view.active { display: block; }
       .view-head { margin-bottom: 18px; }
       .view-head h2 { font-size: 1.6rem; }
       .view-head p { color: var(--muted); margin-top: 3px; }
+      .board-strip { display: inline-block; background: var(--yellow); color: #15203b; font-weight: 700; border-radius: 99px; padding: 3px 14px; font-size: .9rem; margin-bottom: 10px; }
 
       .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
 
@@ -170,26 +193,59 @@
       .stat-card .lbl { color: var(--muted); font-size: .95rem; margin-top: 2px; }
       .stat-card .ic { width: 38px; height: 38px; border-radius: 8px; background: var(--light-blue); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
       .dash-cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: start; }
-      .progress-row { margin-bottom: 15px; }
+      .progress-row { margin-bottom: 13px; }
       .progress-row:last-child { margin-bottom: 0; }
-      .progress-top { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 5px; font-size: .98rem; }
+      .progress-top { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 5px; font-size: .97rem; }
       .progress-top span:last-child { color: var(--muted); }
       .bar { height: 9px; background: var(--light-blue); border-radius: 99px; overflow: hidden; }
       .bar i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
       .bar i.y { background: var(--yellow); } .bar i.g { background: var(--green); } .bar i.p { background: var(--purple); } .bar i.r { background: var(--red); }
+      .progress-scroll { max-height: 430px; overflow-y: auto; padding-right: 4px; }
       .today-card { background: var(--blue); color: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid var(--blue); }
       @media (prefers-color-scheme: dark) { .today-card { background: #2447a8; border-color: #2447a8; } }
       .today-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
       .today-card p { color: #d5def8; margin-bottom: 14px; }
       .today-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; font-size: .93rem; color: #e7edfd; }
+      .resume-banner { display: none; border: 1px solid var(--yellow); background: #fdf3d7; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      @media (prefers-color-scheme: dark) { .resume-banner { background: #3a2f10; } }
+      .resume-banner.show { display: flex; }
+      .resume-banner h3 { font-size: 1.12rem; }
+      .resume-banner p { color: var(--muted); font-size: .95rem; }
+      .resume-actions { display: flex; gap: 9px; flex-wrap: wrap; }
 
       /* टेस्ट सूची */
+      .section-title { font-size: 1.3rem; margin: 22px 0 6px; }
+      .section-sub { color: var(--muted); margin-bottom: 14px; }
       .test-list { display: grid; gap: 14px; }
+      .test-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .test-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-      .test-item h3 { font-size: 1.2rem; }
-      .test-item .meta { color: var(--muted); margin-top: 3px; font-size: .95rem; display: flex; gap: 14px; flex-wrap: wrap; }
+      .test-item h3 { font-size: 1.18rem; }
+      .test-item .meta { color: var(--muted); margin-top: 3px; font-size: .95rem; display: flex; gap: 12px; flex-wrap: wrap; }
       .tag { display: inline-block; background: var(--light-blue); color: var(--blue); border-radius: 99px; padding: 2px 11px; font-size: .85rem; font-weight: 600; }
-      @media (prefers-color-scheme: dark) { .tag { color: var(--blue); } }
+      .tag.science { background: var(--green-bg); color: var(--green); }
+      .tag.arts { background: var(--purple-bg); color: var(--purple); }
+      .tag.commerce { background: #fdf3d7; color: #8a6100; }
+      @media (prefers-color-scheme: dark) { .tag.commerce { background: #3a2f10; color: var(--yellow); } }
+
+      /* अध्यायवार टेस्ट */
+      .chap-wrap { display: grid; gap: 14px; }
+      .subj-block { padding: 0; overflow: hidden; }
+      .subj-head {
+        width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: none; border: none; padding: 16px 20px; text-align: left; color: var(--text); min-height: 56px;
+      }
+      .subj-head:hover { background: var(--light-blue); }
+      .subj-head-left { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+      .subj-name { font-family: "Baloo 2", sans-serif; font-size: 1.18rem; font-weight: 700; }
+      .subj-head-right { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-weight: 600; font-size: .93rem; flex-shrink: 0; }
+      .subj-head .chev { transition: transform .2s ease; flex-shrink: 0; }
+      .subj-block.open .subj-head .chev { transform: rotate(180deg); }
+      .chap-list { display: none; border-top: 1px solid var(--border); }
+      .subj-block.open .chap-list { display: block; }
+      .chap-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 13px 20px; border-top: 1px solid var(--border); }
+      .chap-item:first-child { border-top: none; }
+      .chap-name { font-weight: 700; font-size: 1.02rem; }
+      .chap-meta { color: var(--muted); font-size: .92rem; margin-top: 1px; }
 
       /* PYQ फ़िल्टर */
       .filter-row { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -204,13 +260,15 @@
         background: var(--light-blue); color: var(--blue); border-radius: 8px; padding: 6px 16px; min-width: 118px; text-align: center;
       }
       .timer.low { background: var(--red-bg); color: var(--red); }
+      .save-note { color: var(--green); font-size: .88rem; font-weight: 600; }
       .q-meta { color: var(--muted); font-weight: 600; }
-      .q-text { font-size: 1.18rem; font-weight: 600; margin: 8px 0 18px; }
+      .q-text { font-size: 1.18rem; font-weight: 600; margin: 8px 0 18px; overflow-wrap: break-word; }
       .options { display: grid; gap: 11px; }
       .option {
         display: flex; align-items: center; gap: 13px; width: 100%; text-align: left;
         background: var(--card); border: 1px solid var(--border); border-radius: 12px;
         padding: 12px 15px; font-size: 1.03rem; font-weight: 500; color: var(--text); min-height: 52px;
+        overflow-wrap: break-word;
       }
       .option:hover { border-color: var(--blue); }
       .option .letter {
@@ -223,7 +281,7 @@
       .test-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
       .test-actions .spacer { flex: 1; }
       .palette h3 { font-size: 1.08rem; margin-bottom: 12px; }
-      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+      .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; max-height: 300px; overflow-y: auto; padding: 3px; }
       .pal-btn {
         height: 42px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
         color: var(--text); font-weight: 700; font-size: 1rem; padding: 0;
@@ -242,14 +300,17 @@
       .score-big { text-align: center; padding: 26px 20px; margin-bottom: 16px; }
       .score-big .num { font-family: "Baloo 2", sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--blue); }
       .review-item { margin-bottom: 14px; }
-      .review-item .q { font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; }
-      .ans-line { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; font-size: .98rem; }
+      .review-item .q { font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; overflow-wrap: break-word; }
+      .ans-line { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; font-size: .98rem; overflow-wrap: break-word; }
       .badge { display: inline-block; border-radius: 99px; padding: 1px 10px; font-size: .82rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
       .badge.ok { background: var(--green-bg); color: var(--green); }
       .badge.bad { background: var(--red-bg); color: var(--red); }
       .badge.skip { background: var(--light-blue); color: var(--muted); }
       .expl { background: var(--light-blue); border-radius: 8px; padding: 10px 13px; margin-top: 10px; font-size: .97rem; }
       .expl b { color: var(--blue); }
+      .history-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+      .history-item h3 { font-size: 1.08rem; }
+      .history-item .meta { color: var(--muted); font-size: .93rem; margin-top: 2px; }
 
       /* लीडरबोर्ड */
       .table-wrap { overflow-x: auto; }
@@ -259,16 +320,28 @@
       tr.me td { background: var(--light-blue); font-weight: 700; }
       .rank-1 { color: var(--yellow); font-weight: 800; }
 
-      /* प्रोफ़ाइल */
-      .profile-card { max-width: 520px; }
+      /* प्रोफ़ाइल / पेज */
+      .profile-card { max-width: 560px; }
       .empty-note { text-align: center; padding: 34px 20px; color: var(--muted); }
       .empty-note h3 { color: var(--text); margin-bottom: 6px; }
       .empty-note .btn { margin-top: 14px; }
+      .page-card { max-width: 760px; }
+      .page-card h3 { font-size: 1.25rem; margin: 20px 0 8px; }
+      .page-card h3:first-child { margin-top: 0; }
+      .page-card p, .page-card li { color: var(--text); margin-bottom: 8px; }
+      .page-card ul { margin: 0 0 8px; padding-left: 22px; }
+      .page-card .muted { color: var(--muted); }
+
+      /* फ़ुटर */
+      .site-foot { border-top: 1px solid var(--border); margin-top: 10px; padding: 18px 20px 26px; text-align: center; color: var(--muted); font-size: .93rem; }
+      .site-foot .foot-links { display: flex; gap: 6px 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+      .site-foot .link-btn { color: var(--muted); }
+      .site-foot .link-btn:hover { color: var(--blue); }
 
       /* मोडल */
       .modal-back { display: none; position: fixed; inset: 0; background: rgba(10, 16, 34, .55); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
       .modal-back.show { display: flex; }
-      .modal { background: var(--card); color: var(--text); border-radius: 12px; border: 1px solid var(--border); max-width: 430px; width: 100%; padding: 24px; }
+      .modal { background: var(--card); color: var(--text); border-radius: 12px; border: 1px solid var(--border); max-width: 430px; width: 100%; padding: 24px; max-height: 88vh; overflow-y: auto; }
       .modal h3 { font-size: 1.3rem; margin-bottom: 8px; }
       .modal p { color: var(--muted); margin-bottom: 8px; }
       .modal .counts { display: grid; gap: 5px; margin: 12px 0 18px; font-weight: 600; }
@@ -296,13 +369,18 @@
         }
         .sidebar::-webkit-scrollbar { display: none; }
         .nav-btn { width: auto; white-space: nowrap; flex-shrink: 0; }
-        .content { padding: 18px 14px 40px; }
+        .nav-badge { margin-left: 2px; }
+        .content { padding: 18px 14px 30px; }
         .stats-grid { grid-template-columns: repeat(2, 1fr); }
         .dash-cols { grid-template-columns: 1fr; }
+        .test-grid { grid-template-columns: 1fr; }
         .test-layout { grid-template-columns: 1fr; }
+        .palette-grid { grid-template-columns: repeat(6, 1fr); max-height: 220px; }
         .result-summary { grid-template-columns: repeat(2, 1fr); }
         .logo-name { font-size: 1.15rem; }
         .user-chip .uname { display: none; }
+        table { min-width: 0; }
+        th, td { padding: 9px 8px; font-size: .95rem; }
       }
     </style>
   </head>
@@ -316,24 +394,35 @@
             <span class="logo-dots"><span></span><span class="mid"></span><span></span></span>
             <span class="logo-name">अभ्यास केंद्र</span>
           </span>
+          <span class="board-line">बिहार बोर्ड (BSEB) • कक्षा 9 से 12</span>
           <p class="tagline">रोज़ अभ्यास करें,<br />परीक्षा में आगे रहें</p>
-          <p class="sub">कक्षा 9 से 12 के लिए मॉक टेस्ट और पिछले वर्षों के प्रश्न — बिल्कुल परीक्षा जैसे माहौल में।</p>
+          <p class="sub">बिहार बोर्ड कक्षा 9 से 12 के लिए मॉक टेस्ट, विषयवार व पूर्ण लंबाई टेस्ट और पिछले वर्षों के असली प्रश्न — बिल्कुल परीक्षा जैसे माहौल में।</p>
           <ul>
-            <li>5 मिनट के छोटे-छोटे मॉक टेस्ट</li>
-            <li>हर प्रश्न का हल और सही उत्तर</li>
-            <li>लीडरबोर्ड पर अपनी रैंक देखें</li>
+            <li>कक्षा 12 के 18 विषयों के असली प्रश्न-बैंक से टेस्ट</li>
+            <li>पूर्ण लंबाई टेस्ट — 30 प्रश्न, 30 मिनट</li>
+            <li>टेस्ट बीच में रुके तो वहीं से फिर शुरू करें</li>
+            <li>गलत प्रश्नों का अलग रिवीजन सेक्शन</li>
           </ul>
         </div>
         <div class="login-right">
-          <h2>लॉगिन करें</h2>
-          <p class="hint">अपने खाते से लॉगिन करके अभ्यास जारी रखें।</p>
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="tabLogin" type="button">लॉगिन</button>
+            <button class="auth-tab" id="tabSignup" type="button">नया खाता बनाएँ (Sign Up)</button>
+          </div>
+          <h2 id="authTitle">लॉगिन करें</h2>
+          <p class="hint" id="authHint">अपने खाते से लॉगिन करके अभ्यास जारी रखें। नया खाता बनाना हो तो ऊपर "नया खाता बनाएँ" चुनें।</p>
           <div class="form-error" id="loginError"></div>
+          <div class="form-ok" id="loginOk"></div>
           <button class="btn-google" id="googleLoginBtn" type="button">
             <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-            Google से लॉगिन करें
+            <span id="googleBtnText">Google से लॉगिन करें</span>
           </button>
-          <div class="divider">या ईमेल से लॉगिन करें</div>
+          <div class="divider">या ईमेल से</div>
           <form id="loginForm" novalidate>
+            <div class="field" id="nameField" style="display:none;">
+              <label for="loginName">आपका नाम</label>
+              <input type="text" id="loginName" placeholder="जैसे — राहुल कुमार" autocomplete="name" />
+            </div>
             <div class="field">
               <label for="loginEmail">ईमेल</label>
               <input type="email" id="loginEmail" placeholder="aapka@email.com" autocomplete="email" />
@@ -342,8 +431,22 @@
               <label for="loginPass">पासवर्ड</label>
               <input type="password" id="loginPass" placeholder="अपना पासवर्ड लिखें" autocomplete="current-password" />
             </div>
-            <button class="btn btn-primary btn-block" type="submit">लॉगिन करें</button>
+            <div class="forgot-row" id="forgotRow">
+              <button class="link-btn" id="forgotBtn" type="button">पासवर्ड भूल गए?</button>
+            </div>
+            <button class="btn btn-primary btn-block" id="authSubmitBtn" type="submit">लॉगिन करें</button>
           </form>
+          <div class="demo-box">
+            <h3>बिना लॉगिन डेमो टेस्ट</h3>
+            <p>पहले आज़माकर देखें — 10 प्रश्नों का छोटा डेमो टेस्ट, बिना खाता बनाए।</p>
+            <button class="btn btn-outline btn-block" id="demoBtn" type="button">डेमो टेस्ट शुरू करें</button>
+          </div>
+          <p class="login-foot">
+            <button class="link-btn" type="button" data-page="about">हमारे बारे में</button> •
+            <button class="link-btn" type="button" data-page="privacy">गोपनीयता नीति</button> •
+            <button class="link-btn" type="button" data-page="terms">नियम व शर्तें</button> •
+            <button class="link-btn" type="button" data-page="contact">संपर्क करें</button>
+          </p>
         </div>
       </div>
     </div>
@@ -355,9 +458,13 @@
           <span class="logo-dots"><span></span><span class="mid"></span><span></span></span>
           <span class="logo-name">अभ्यास केंद्र</span>
         </span>
-        <span class="user-chip">
-          <span class="uname" id="topUserName">छात्र</span>
-          <span class="avatar" id="topAvatar">छ</span>
+        <span class="top-actions">
+          <button class="lang-btn" id="langBtn" type="button" title="Language / भाषा">EN</button>
+          <span class="user-chip">
+            <span class="demo-chip" id="demoChip" style="display:none;">डेमो मोड</span>
+            <span class="uname" id="topUserName">छात्र</span>
+            <span class="avatar" id="topAvatar">छ</span>
+          </span>
         </span>
       </header>
 
@@ -365,27 +472,36 @@
         <nav class="sidebar" id="sidebar">
           <button class="nav-btn active" data-view="dashboard" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            डैशबोर्ड
+            <span data-i18n="nav_dash">डैशबोर्ड</span>
           </button>
           <button class="nav-btn" data-view="mock" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></svg>
-            मॉक टेस्ट
+            <span data-i18n="nav_mock">मॉक टेस्ट</span>
           </button>
           <button class="nav-btn" data-view="pyq" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
-            PYQ पेपर
+            <span data-i18n="nav_pyq">PYQ पेपर</span>
+          </button>
+          <button class="nav-btn" data-view="revision" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            <span data-i18n="nav_revision">गलत प्रश्न रिवीजन</span>
+            <span class="nav-badge" id="wrongBadge" style="display:none;">0</span>
           </button>
           <button class="nav-btn" data-view="result" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
-            रिज़ल्ट
+            <span data-i18n="nav_result">रिज़ल्ट</span>
+          </button>
+          <button class="nav-btn" data-view="history" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span data-i18n="nav_history">पुराने रिज़ल्ट</span>
           </button>
           <button class="nav-btn" data-view="leaderboard" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
-            लीडरबोर्ड
+            <span data-i18n="nav_board">लीडरबोर्ड</span>
           </button>
           <button class="nav-btn" data-view="profile" type="button">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-            प्रोफ़ाइल
+            <span data-i18n="nav_profile">प्रोफ़ाइल</span>
           </button>
         </nav>
 
@@ -393,45 +509,53 @@
 
           <!-- ===== डैशबोर्ड ===== -->
           <section class="view active" id="view-dashboard">
+            <span class="board-strip">बिहार बोर्ड (BSEB) • कक्षा 9 से 12</span>
             <div class="view-head">
               <h2 id="dashGreeting">नमस्ते!</h2>
-              <p>आज का अभ्यास शुरू करें और अपनी तैयारी को मज़बूत बनाएँ।</p>
+              <p data-i18n="dash_sub">आज का अभ्यास शुरू करें और अपनी तैयारी को मज़बूत बनाएँ। नीचे के आँकड़े सिर्फ़ आपके दिए गए टेस्टों से बनते हैं।</p>
+            </div>
+            <div class="resume-banner" id="resumeBannerDash">
+              <div>
+                <h3 id="resumeTitleDash">अधूरा टेस्ट बाकी है</h3>
+                <p id="resumeInfoDash"></p>
+              </div>
+              <div class="resume-actions">
+                <button class="btn btn-primary" type="button" data-resume="1">टेस्ट फिर से शुरू करें</button>
+                <button class="btn btn-outline" type="button" data-discard="1">हटाएँ</button>
+              </div>
             </div>
             <div class="stats-grid">
               <div class="stat-card">
                 <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2447a8" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 10h6M9 14h6"/></svg></div>
-                <div class="num" id="statTests">12</div>
-                <div class="lbl">दिए गए टेस्ट</div>
+                <div class="num" id="statTests">0</div>
+                <div class="lbl" data-i18n="stat_tests">दिए गए टेस्ट</div>
               </div>
               <div class="stat-card">
                 <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17804f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#17804f"/></svg></div>
-                <div class="num" id="statAccuracy">68%</div>
-                <div class="lbl">औसत सटीकता</div>
+                <div class="num" id="statAccuracy">—</div>
+                <div class="lbl" data-i18n="stat_acc">औसत सटीकता</div>
               </div>
               <div class="stat-card">
                 <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2a900" stroke-width="2" stroke-linecap="round"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1-.5-2-1-2.5C18.5 9 19 11 19 12.5A7 7 0 0 1 5 12.5C5 8 9.5 6 12 3z"/></svg></div>
-                <div class="num">5 दिन</div>
-                <div class="lbl">लगातार अभ्यास</div>
+                <div class="num" id="statStreak">0 दिन</div>
+                <div class="lbl" data-i18n="stat_streak">लगातार अभ्यास</div>
               </div>
               <div class="stat-card">
                 <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7446b8" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/></svg></div>
-                <div class="num" id="statRank">#42</div>
-                <div class="lbl">मेरी रैंक</div>
+                <div class="num" id="statRank">—</div>
+                <div class="lbl" data-i18n="stat_rank">मेरी रैंक</div>
               </div>
             </div>
             <div class="dash-cols">
               <div class="card">
-                <h3 style="margin-bottom:16px;">विषयवार प्रगति</h3>
-                <div class="progress-row"><div class="progress-top"><span>हिंदी</span><span>80%</span></div><div class="bar"><i class="g" style="width:80%"></i></div></div>
-                <div class="progress-row"><div class="progress-top"><span>गणित</span><span>72%</span></div><div class="bar"><i style="width:72%"></i></div></div>
-                <div class="progress-row"><div class="progress-top"><span>विज्ञान</span><span>64%</span></div><div class="bar"><i class="y" style="width:64%"></i></div></div>
-                <div class="progress-row"><div class="progress-top"><span>सामाजिक विज्ञान</span><span>55%</span></div><div class="bar"><i class="p" style="width:55%"></i></div></div>
-                <div class="progress-row"><div class="progress-top"><span>अंग्रेज़ी</span><span>48%</span></div><div class="bar"><i class="r" style="width:48%"></i></div></div>
+                <h3 style="margin-bottom:6px;" data-i18n="subj_progress">विषयवार प्रगति</h3>
+                <p style="color:var(--muted);font-size:.92rem;margin-bottom:14px;" data-i18n="subj_progress_sub">कक्षा 9–12 के सभी विषय — प्रतिशत आपके उत्तरों से बनता है। जिस विषय का टेस्ट नहीं दिया, वह 0% दिखेगा।</p>
+                <div class="progress-scroll" id="progressBox"></div>
               </div>
               <div class="today-card">
-                <h3>आज का टेस्ट</h3>
-                <p>मिश्रित अभ्यास टेस्ट — गणित, विज्ञान और सामान्य ज्ञान के चुने हुए प्रश्न।</p>
-                <div class="today-meta"><span>5 प्रश्न</span><span>5 मिनट</span><span>कुल 10 अंक</span></div>
+                <h3 data-i18n="today_test">आज का टेस्ट</h3>
+                <p>कक्षा 12 प्रश्न-बैंक से मिश्रित अभ्यास — भौतिकी, रसायन, जीव विज्ञान, इतिहास और हिंदी के असली प्रश्न।</p>
+                <div class="today-meta"><span>10 प्रश्न</span><span>10 मिनट</span><span>कुल 20 अंक</span></div>
                 <button class="btn btn-yellow" id="todayTestBtn" type="button">टेस्ट शुरू करें</button>
               </div>
             </div>
@@ -440,17 +564,42 @@
           <!-- ===== मॉक टेस्ट ===== -->
           <section class="view" id="view-mock">
             <div class="view-head">
-              <h2>मॉक टेस्ट</h2>
-              <p>हर टेस्ट में 5 प्रश्न, 5 मिनट का समय। सही उत्तर पर +2 अंक, गलत पर −0.5 अंक।</p>
+              <h2 data-i18n="nav_mock">मॉक टेस्ट</h2>
+              <p data-i18n="mock_sub">सही उत्तर पर +2 अंक, गलत पर −0.5 अंक। हर टेस्ट अपने आप सेव होता रहता है — पेज बदलने या refresh होने पर भी वहीं से फिर शुरू कर सकते हैं।</p>
             </div>
+            <div class="resume-banner" id="resumeBannerMock">
+              <div>
+                <h3 id="resumeTitleMock">अधूरा टेस्ट बाकी है</h3>
+                <p id="resumeInfoMock"></p>
+              </div>
+              <div class="resume-actions">
+                <button class="btn btn-primary" type="button" data-resume="1">टेस्ट फिर से शुरू करें</button>
+                <button class="btn btn-outline" type="button" data-discard="1">हटाएँ</button>
+              </div>
+            </div>
+
+            <h3 class="section-title">पूर्ण लंबाई टेस्ट — कक्षा 12</h3>
+            <p class="section-sub">30 प्रश्न, 30 मिनट — बोर्ड परीक्षा जैसे माहौल के लिए। प्रश्न कक्षा 12 के असली प्रश्न-बैंक से आते हैं।</p>
+            <div class="test-list" id="fullList"></div>
+
+            <h3 class="section-title">विषयवार टेस्ट — कक्षा 12 (सभी विषय)</h3>
+            <p class="section-sub">हर विषय के 10 प्रश्न, 10 मिनट। विज्ञान, कला और वाणिज्य — तीनों संकायों के विषय शामिल हैं।</p>
+            <div class="test-grid" id="subjectList"></div>
+
+            <h3 class="section-title">अध्यायवार टेस्ट — कक्षा 12</h3>
+            <p class="section-sub">किसी भी विषय को खोलें — उसके अंदर उस विषय के सभी अध्यायों की सूची मिलेगी। हर अध्याय का अलग टेस्ट है: अध्याय के सामने "टेस्ट शुरू करें" दबाकर उसी अध्याय के प्रश्नों का अभ्यास करें।</p>
+            <div class="chap-wrap" id="chapterBox"></div>
+
+            <h3 class="section-title">कक्षा 9–10 अभ्यास टेस्ट</h3>
+            <p class="section-sub">छोटे अभ्यास टेस्ट — 5 प्रश्न, 5 मिनट।</p>
             <div class="test-list" id="mockList"></div>
           </section>
 
           <!-- ===== PYQ ===== -->
           <section class="view" id="view-pyq">
             <div class="view-head">
-              <h2>PYQ पेपर</h2>
-              <p>कक्षा चुनें और पिछले वर्षों के प्रश्नों का क्विज़ के रूप में अभ्यास करें — हर प्रश्न के साथ सही उत्तर और हल।</p>
+              <h2 data-i18n="nav_pyq">PYQ पेपर</h2>
+              <p>कक्षा चुनें और पिछले वर्षों के प्रश्नों का क्विज़ के रूप में अभ्यास करें। कक्षा 12 के पेपर बिहार बोर्ड के पिछले वर्षों (2023–2025) के असली प्रश्नों से बने हैं; कक्षा 9–11 के पेपर PYQ पैटर्न पर आधारित अभ्यास पेपर हैं।</p>
             </div>
             <div class="filter-row" id="pyqFilters">
               <button class="filter-btn active" data-class="all" type="button">सभी कक्षाएँ</button>
@@ -467,7 +616,8 @@
             <div class="test-top">
               <div>
                 <h2 id="testTitle" style="font-size:1.4rem;">टेस्ट</h2>
-                <span class="q-meta" id="testMeta"></span>
+                <span class="q-meta" id="testMeta"></span><br />
+                <span class="save-note" id="saveNote">✓ उत्तर अपने आप सेव हो रहे हैं</span>
               </div>
               <div class="timer" id="timerBox">⏱ 05:00</div>
             </div>
@@ -501,12 +651,12 @@
           <!-- ===== रिज़ल्ट ===== -->
           <section class="view" id="view-result">
             <div class="view-head">
-              <h2>रिज़ल्ट</h2>
+              <h2 data-i18n="nav_result">रिज़ल्ट</h2>
               <p id="resultSub">आपके सबसे हाल के टेस्ट का परिणाम।</p>
             </div>
             <div id="resultEmpty" class="card empty-note">
               <h3>अभी कोई रिज़ल्ट नहीं है</h3>
-              <p>पहले एक टेस्ट दें, फिर यहाँ अपना स्कोर और हर प्रश्न का हल देखें।</p>
+              <p>पहले एक टेस्ट दें, फिर यहाँ अपना स्कोर और हर प्रश्न का सही उत्तर देखें।</p>
               <button class="btn btn-primary" id="goMockBtn" type="button">मॉक टेस्ट दें</button>
             </div>
             <div id="resultBody" style="display:none;">
@@ -524,30 +674,70 @@
               </div>
               <h3 style="margin:6px 0 14px;font-size:1.25rem;">प्रश्नों की समीक्षा</h3>
               <div id="reviewList"></div>
-              <button class="btn btn-primary" id="againBtn" type="button">एक और टेस्ट दें</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="againBtn" type="button">एक और टेस्ट दें</button>
+                <button class="btn btn-outline" id="goRevisionBtn" type="button">गलत प्रश्नों का रिवीजन करें</button>
+              </div>
             </div>
+          </section>
+
+          <!-- ===== रिवीजन ===== -->
+          <section class="view" id="view-revision">
+            <div class="view-head">
+              <h2 data-i18n="nav_revision">गलत प्रश्न रिवीजन</h2>
+              <p>जो प्रश्न आपने गलत किए, वे यहाँ जमा होते हैं। इन्हीं को दोबारा हल करके अपनी कमज़ोरी दूर करें।</p>
+            </div>
+            <div id="revisionEmpty" class="card empty-note">
+              <h3>अभी कोई गलत प्रश्न नहीं है</h3>
+              <p>टेस्ट देने पर गलत हुए प्रश्न अपने आप यहाँ आ जाएँगे।</p>
+              <button class="btn btn-primary" id="goMockBtn2" type="button">मॉक टेस्ट दें</button>
+            </div>
+            <div id="revisionBody" style="display:none;">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+                <button class="btn btn-primary" id="revisionTestBtn" type="button">इन्हीं प्रश्नों का रिवीजन टेस्ट दें</button>
+                <button class="btn btn-outline" id="clearWrongBtn" type="button">रिवीजन सूची साफ़ करें</button>
+              </div>
+              <div id="revisionList"></div>
+            </div>
+          </section>
+
+          <!-- ===== इतिहास ===== -->
+          <section class="view" id="view-history">
+            <div class="view-head">
+              <h2 data-i18n="nav_history">पुराने रिज़ल्ट</h2>
+              <p>अब तक दिए गए सभी टेस्टों का इतिहास — तारीख़, स्कोर और सटीकता के साथ।</p>
+            </div>
+            <div id="historyEmpty" class="card empty-note">
+              <h3>अभी कोई इतिहास नहीं है</h3>
+              <p>पहला टेस्ट देते ही उसका रिज़ल्ट यहाँ दिखने लगेगा।</p>
+            </div>
+            <div id="historyList"></div>
           </section>
 
           <!-- ===== लीडरबोर्ड ===== -->
           <section class="view" id="view-leaderboard">
             <div class="view-head">
-              <h2>लीडरबोर्ड</h2>
-              <p>सबसे ज़्यादा अभ्यास करने वाले छात्र। टेस्ट देने पर आपका स्कोर भी यहाँ जुड़ेगा।</p>
+              <h2 data-i18n="nav_board">लीडरबोर्ड</h2>
+              <p id="boardSub">सभी छात्रों के असली स्कोर — डेटाबेस से लाइव। स्कोर सर्वर पर आपके खाते से जुड़कर ही जुड़ता है, इसलिए इसे बदला नहीं जा सकता।</p>
             </div>
             <div class="card table-wrap">
               <table>
                 <thead>
-                  <tr><th>रैंक</th><th>नाम</th><th>स्कोर</th><th>सटीकता</th></tr>
+                  <tr><th>रैंक</th><th>नाम</th><th>स्कोर (सही उत्तर)</th><th>सटीकता</th></tr>
                 </thead>
                 <tbody id="leaderBody"></tbody>
               </table>
+              <div class="empty-note" id="boardEmpty" style="display:none;">
+                <h3>अभी लीडरबोर्ड पर कोई स्कोर नहीं है</h3>
+                <p>लॉगिन करके पहला टेस्ट दें — आपका स्कोर यहाँ सबसे पहले दिखेगा।</p>
+              </div>
             </div>
           </section>
 
           <!-- ===== प्रोफ़ाइल ===== -->
           <section class="view" id="view-profile">
             <div class="view-head">
-              <h2>प्रोफ़ाइल</h2>
+              <h2 data-i18n="nav_profile">प्रोफ़ाइल</h2>
               <p>अपनी जानकारी यहाँ बदलें।</p>
             </div>
             <div class="card profile-card">
@@ -564,12 +754,10 @@
                 <label for="profGoal">लक्ष्य परीक्षा</label>
                 <select id="profGoal">
                   <option>बिहार बोर्ड — कक्षा 9</option>
-                  <option>बिहार बोर्ड — कक्षा 10</option>
+                  <option>बिहार बोर्ड — कक्षा 10 (मैट्रिक)</option>
                   <option>बिहार बोर्ड — कक्षा 11</option>
-                  <option>बिहार बोर्ड — कक्षा 12</option>
-                  <option>SSC परीक्षा</option>
-                  <option>रेलवे परीक्षा</option>
-                  <option>अन्य</option>
+                  <option>बिहार बोर्ड — कक्षा 12 (इंटर)</option>
+                  <option>अन्य बोर्ड — कक्षा 9 से 12</option>
                 </select>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
@@ -579,7 +767,46 @@
             </div>
           </section>
 
+          <!-- ===== जानकारी पेज (About / Contact / Privacy / Terms) ===== -->
+          <section class="view" id="view-page">
+            <div class="view-head">
+              <h2 id="pageTitle">जानकारी</h2>
+            </div>
+            <div class="card page-card" id="pageBody"></div>
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline" type="button" data-page="about">हमारे बारे में</button>
+              <button class="btn btn-outline" type="button" data-page="contact">संपर्क करें</button>
+              <button class="btn btn-outline" type="button" data-page="privacy">गोपनीयता नीति</button>
+              <button class="btn btn-outline" type="button" data-page="terms">नियम व शर्तें</button>
+            </div>
+          </section>
+
         </main>
+      </div>
+
+      <footer class="site-foot">
+        <div class="foot-links">
+          <button class="link-btn" type="button" data-page="about">हमारे बारे में</button>
+          <button class="link-btn" type="button" data-page="contact">संपर्क करें</button>
+          <button class="link-btn" type="button" data-page="privacy">गोपनीयता नीति</button>
+          <button class="link-btn" type="button" data-page="terms">नियम व शर्तें</button>
+        </div>
+        <p>अभ्यास केंद्र — बिहार बोर्ड कक्षा 9 से 12 के छात्रों के लिए मुफ़्त अभ्यास। संपर्क: <a href="mailto:anilx576@hotmail.com" style="color:var(--blue);">anilx576@hotmail.com</a></p>
+      </footer>
+    </div>
+
+    <!-- ================= पेज (लॉगिन से पहले) ================= -->
+    <div class="login-wrap" id="pageView" style="display:none;">
+      <div class="card page-card" style="width:100%;max-width:760px;">
+        <h2 id="pageTitle2" style="font-size:1.5rem;margin-bottom:14px;">जानकारी</h2>
+        <div id="pageBody2"></div>
+        <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="pageBackBtn" type="button">← लॉगिन पर वापस जाएँ</button>
+          <button class="btn btn-outline" type="button" data-page="about">हमारे बारे में</button>
+          <button class="btn btn-outline" type="button" data-page="contact">संपर्क करें</button>
+          <button class="btn btn-outline" type="button" data-page="privacy">गोपनीयता नीति</button>
+          <button class="btn btn-outline" type="button" data-page="terms">नियम व शर्तें</button>
+        </div>
       </div>
     </div>
 
@@ -600,10 +827,28 @@
     <div class="modal-back" id="leaveModal">
       <div class="modal">
         <h3>टेस्ट छोड़ें?</h3>
-        <p>टेस्ट चल रहा है। पेज बदलने पर यह टेस्ट रद्द हो जाएगा और उत्तर सहेजे नहीं जाएँगे।</p>
+        <p>टेस्ट चल रहा है। आपके उत्तर अपने आप सेव हैं — पेज बदलने पर टेस्ट रद्द नहीं होगा, आप डैशबोर्ड या मॉक टेस्ट पेज से इसे वहीं से फिर शुरू कर सकते हैं।</p>
         <div class="modal-actions" style="margin-top:16px;">
           <button class="btn btn-outline" id="cancelLeaveBtn" type="button">टेस्ट जारी रखें</button>
-          <button class="btn btn-danger" id="confirmLeaveBtn" type="button">हाँ, टेस्ट छोड़ें</button>
+          <button class="btn btn-primary" id="confirmLeaveBtn" type="button">ठीक है, पेज बदलें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= पासवर्ड रीसेट ================= -->
+    <div class="modal-back" id="resetModal">
+      <div class="modal">
+        <h3>पासवर्ड भूल गए?</h3>
+        <p>अपना ईमेल लिखें — पासवर्ड बदलने का लिंक उसी ईमेल पर भेजा जाएगा।</p>
+        <div class="form-error" id="resetError"></div>
+        <div class="form-ok" id="resetOk"></div>
+        <div class="field">
+          <label for="resetEmail">ईमेल</label>
+          <input type="email" id="resetEmail" placeholder="aapka@email.com" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="cancelResetBtn" type="button">बंद करें</button>
+          <button class="btn btn-primary" id="sendResetBtn" type="button">रीसेट लिंक भेजें</button>
         </div>
       </div>
     </div>
@@ -613,10 +858,10 @@
     <script>
       "use strict";
 
-      /* ================= प्रश्न बैंक ================= */
+      /* ================= कक्षा 9–10 छोटे अभ्यास टेस्ट ================= */
       var MOCK_TESTS = [
         {
-          id: "mock1", title: "मॉक टेस्ट 1 — मिश्रित अभ्यास", subject: "गणित, विज्ञान, सामान्य ज्ञान",
+          id: "mock1", title: "मॉक टेस्ट 1 — मिश्रित अभ्यास", subject: "गणित, विज्ञान, सामान्य ज्ञान", cls: "9–10",
           questions: [
             { q: "15 × 6 का मान क्या है?", options: ["80", "85", "90", "95"], answer: 2, exp: "15 × 6 = 90 होता है।" },
             { q: "पानी का रासायनिक सूत्र क्या है?", options: ["CO₂", "H₂O", "O₂", "H₂SO₄"], answer: 1, exp: "पानी दो हाइड्रोजन और एक ऑक्सीजन परमाणु से बनता है, इसलिए इसका सूत्र H₂O है।" },
@@ -626,7 +871,7 @@
           ]
         },
         {
-          id: "mock2", title: "मॉक टेस्ट 2 — विज्ञान विशेष", subject: "विज्ञान",
+          id: "mock2", title: "मॉक टेस्ट 2 — विज्ञान विशेष", subject: "विज्ञान", cls: "9–10",
           questions: [
             { q: "प्रकाश की गति कितनी होती है?", options: ["3 × 10⁸ मी/से", "3 × 10⁶ मी/से", "1.5 × 10⁸ मी/से", "3 × 10⁵ मी/से"], answer: 0, exp: "निर्वात में प्रकाश की गति लगभग 3 × 10⁸ मीटर प्रति सेकंड होती है।" },
             { q: "वयस्क मनुष्य के शरीर में कितनी हड्डियाँ होती हैं?", options: ["196", "206", "216", "226"], answer: 1, exp: "वयस्क मनुष्य के शरीर में कुल 206 हड्डियाँ होती हैं।" },
@@ -636,7 +881,7 @@
           ]
         },
         {
-          id: "mock3", title: "मॉक टेस्ट 3 — गणित और तर्क", subject: "गणित",
+          id: "mock3", title: "मॉक टेस्ट 3 — गणित और तर्क", subject: "गणित", cls: "9–10",
           questions: [
             { q: "200 का 25% कितना होगा?", options: ["25", "40", "50", "75"], answer: 2, exp: "200 × 25/100 = 50 होता है।" },
             { q: "त्रिभुज के तीनों कोणों का योग कितना होता है?", options: ["90°", "180°", "270°", "360°"], answer: 1, exp: "किसी भी त्रिभुज के तीनों कोणों का योग 180° होता है।" },
@@ -647,9 +892,10 @@
         }
       ];
 
-      var PYQ_PAPERS = [
+      /* कक्षा 9–11 अभ्यास पेपर (PYQ पैटर्न पर आधारित) */
+      var PYQ_PATTERN = [
         {
-          id: "pyq9-2025", cls: 9, year: 2025, title: "कक्षा 9 — PYQ पेपर 2025",
+          id: "pat9-2025", cls: 9, year: 2025, title: "कक्षा 9 — अभ्यास पेपर 2025 (PYQ पैटर्न)",
           questions: [
             { q: "भारत की सबसे लंबी नदी कौन-सी है?", options: ["यमुना", "गंगा", "गोदावरी", "नर्मदा"], answer: 1, exp: "गंगा भारत की सबसे लंबी नदी है, जिसकी लंबाई लगभग 2,525 किमी है।" },
             { q: "9² का मान क्या है?", options: ["18", "72", "81", "99"], answer: 2, exp: "9² = 9 × 9 = 81 होता है।" },
@@ -659,7 +905,7 @@
           ]
         },
         {
-          id: "pyq9-2024", cls: 9, year: 2024, title: "कक्षा 9 — PYQ पेपर 2024",
+          id: "pat9-2024", cls: 9, year: 2024, title: "कक्षा 9 — अभ्यास पेपर 2024 (PYQ पैटर्न)",
           questions: [
             { q: "पृथ्वी का प्राकृतिक उपग्रह कौन-सा है?", options: ["मंगल", "चंद्रमा", "शुक्र", "टाइटन"], answer: 1, exp: "चंद्रमा पृथ्वी का एकमात्र प्राकृतिक उपग्रह है।" },
             { q: "100 का 10% कितना है?", options: ["5", "10", "20", "1"], answer: 1, exp: "100 × 10/100 = 10 होता है।" },
@@ -669,7 +915,7 @@
           ]
         },
         {
-          id: "pyq10-2025", cls: 10, year: 2025, title: "कक्षा 10 — PYQ पेपर 2025",
+          id: "pat10-2025", cls: 10, year: 2025, title: "कक्षा 10 — अभ्यास पेपर 2025 (PYQ पैटर्न)",
           questions: [
             { q: "sin²θ + cos²θ का मान क्या होता है?", options: ["0", "1", "2", "tan²θ"], answer: 1, exp: "त्रिकोणमिति की मूल सर्वसमिका के अनुसार sin²θ + cos²θ = 1 होता है।" },
             { q: "भारत छोड़ो आंदोलन कब शुरू हुआ?", options: ["1930", "1940", "1942", "1945"], answer: 2, exp: "भारत छोड़ो आंदोलन अगस्त 1942 में शुरू हुआ था।" },
@@ -679,7 +925,7 @@
           ]
         },
         {
-          id: "pyq10-2024", cls: 10, year: 2024, title: "कक्षा 10 — PYQ पेपर 2024",
+          id: "pat10-2024", cls: 10, year: 2024, title: "कक्षा 10 — अभ्यास पेपर 2024 (PYQ पैटर्न)",
           questions: [
             { q: "द्विघात समीकरण ax² + bx + c = 0 के मूलों का योग क्या होता है?", options: ["c/a", "−b/a", "b/a", "−c/a"], answer: 1, exp: "द्विघात समीकरण के मूलों का योग = −b/a होता है।" },
             { q: "ओम के नियम के अनुसार V बराबर है —", options: ["I/R", "R/I", "I × R", "I + R"], answer: 2, exp: "ओम के नियम से V = I × R, जहाँ V वोल्टेज, I धारा और R प्रतिरोध है।" },
@@ -689,7 +935,7 @@
           ]
         },
         {
-          id: "pyq11-2025", cls: 11, year: 2025, title: "कक्षा 11 — PYQ पेपर 2025",
+          id: "pat11-2025", cls: 11, year: 2025, title: "कक्षा 11 — अभ्यास पेपर 2025 (PYQ पैटर्न)",
           questions: [
             { q: "गति के नियम किस वैज्ञानिक ने दिए थे?", options: ["गैलीलियो", "न्यूटन", "आइंस्टीन", "केपलर"], answer: 1, exp: "गति के तीनों नियम सर आइज़क न्यूटन ने दिए थे।" },
             { q: "भारत की संसद में कितने सदन हैं?", options: ["एक", "दो", "तीन", "चार"], answer: 1, exp: "भारतीय संसद के दो सदन हैं — लोकसभा और राज्यसभा।" },
@@ -699,7 +945,7 @@
           ]
         },
         {
-          id: "pyq11-2024", cls: 11, year: 2024, title: "कक्षा 11 — PYQ पेपर 2024",
+          id: "pat11-2024", cls: 11, year: 2024, title: "कक्षा 11 — अभ्यास पेपर 2024 (PYQ पैटर्न)",
           questions: [
             { q: "बल की SI इकाई क्या है?", options: ["जूल", "न्यूटन", "पास्कल", "वाट"], answer: 1, exp: "बल की SI इकाई न्यूटन है।" },
             { q: "भारतीय संविधान में मूल रूप से कितने अनुच्छेद थे?", options: ["395", "448", "370", "250"], answer: 0, exp: "मूल संविधान में 395 अनुच्छेद, 22 भाग और 8 अनुसूचियाँ थीं।" },
@@ -709,7 +955,7 @@
           ]
         },
         {
-          id: "pyq12-2025", cls: 12, year: 2025, title: "कक्षा 12 — PYQ पेपर 2025",
+          id: "pat12-2025", cls: 12, year: 2025, title: "कक्षा 12 — अभ्यास पेपर 2025 (PYQ पैटर्न)",
           questions: [
             { q: "विद्युत क्षेत्र की तीव्रता की इकाई क्या है?", options: ["वोल्ट", "न्यूटन/कूलॉम", "एम्पियर", "टेस्ला"], answer: 1, exp: "विद्युत क्षेत्र की तीव्रता की इकाई न्यूटन प्रति कूलॉम (N/C) होती है।" },
             { q: "भारत में पहली पंचवर्षीय योजना कब शुरू हुई?", options: ["1947", "1950", "1951", "1956"], answer: 2, exp: "पहली पंचवर्षीय योजना 1951 में शुरू हुई थी।" },
@@ -719,7 +965,7 @@
           ]
         },
         {
-          id: "pyq12-2024", cls: 12, year: 2024, title: "कक्षा 12 — PYQ पेपर 2024",
+          id: "pat12-2024", cls: 12, year: 2024, title: "कक्षा 12 — अभ्यास पेपर 2024 (PYQ पैटर्न)",
           questions: [
             { q: "प्रकाश विद्युत प्रभाव की व्याख्या किसने की थी?", options: ["न्यूटन", "आइंस्टीन", "बोर", "प्लांक"], answer: 1, exp: "प्रकाश विद्युत प्रभाव की व्याख्या अल्बर्ट आइंस्टीन ने 1905 में की थी।" },
             { q: "GDP का पूरा नाम क्या है?", options: ["सकल घरेलू उत्पाद", "सकल राष्ट्रीय उत्पाद", "शुद्ध घरेलू उत्पाद", "राष्ट्रीय आय"], answer: 0, exp: "GDP का पूरा नाम सकल घरेलू उत्पाद (Gross Domestic Product) है।" },
@@ -730,25 +976,82 @@
         }
       ];
 
-      var LEADERBOARD = [
-        { name: "आरव कुमार", score: 186, acc: 92 },
-        { name: "स्नेहा कुमारी", score: 178, acc: 89 },
-        { name: "रोहित शर्मा", score: 171, acc: 85 },
-        { name: "प्रिया सिंह", score: 164, acc: 82 },
-        { name: "अमित वर्मा", score: 158, acc: 79 },
-        { name: "काजल गुप्ता", score: 149, acc: 74 },
-        { name: "विकास यादव", score: 141, acc: 71 },
-        { name: "नेहा रानी", score: 133, acc: 67 }
-      ];
+      /* ============ असली प्रश्न-बैंक (BSEB) — प्लेसहोल्डर, बिल्ड पर भरा जाता है ============ */
+      var BANK = {"subjects":[{"hi":"अंग्रेज़ी","stream":"common","qs":[{"q":"What did Charley find at the third level that convinced him it was real?","o":["A photograph","A newspaper dated 1894","A train ticket","A first day cover with a stamp of 1894"],"a":3},{"q":"'A thing of beauty is a joy for ever' is the opening line of which poem?","o":["My Mother at Sixty-six","Keeping Quiet","A Thing of Beauty","An Elementary School Classroom"],"a":2},{"q":"What did M. Hamel write on the blackboard at the end of the lesson?","o":["Vive La France","Long Live Germany","Au Revoir","Goodbye, Children"],"a":0},{"q":"What does Sophie's brother Geoff do?","o":["He is a footballer","He is an apprentice mechanic","He is a shopkeeper","He is a student"],"a":1},{"q":"Why did Saheb leave ragpicking to work at a tea stall?","o":["Ragpicking was banned","He wanted to become a cook","He got a regular salary of 800 rupees and a meal","He was forced by his father"],"a":2},{"q":"Where does Saheb live in 'Lost Spring'?","o":["Dhaka","Muzaffarpur","Seemapuri","Firozabad"],"a":2},{"q":"What did the peddler leave as a Christmas present for Edla?","o":["Thirty kronor","A rattrap","A letter","A gold coin"],"a":1},{"q":"How did Sadao finally help the American prisoner escape?","o":["He put him on a boat with food and a flashlight and told him to escape to a Korean fishing boat","He hid him in his house forever","He sent him to Tokyo","He handed him to the police"],"a":0},{"q":"According to Keats, a thing of beauty:","o":["Causes sadness","Is only for the rich","Fades quickly","Increases in loveliness with time"],"a":3},{"q":"Who is the poet of 'A Thing of Beauty'?","o":["Kamala Das","John Keats","William Wordsworth","Pablo Neruda"],"a":1}]},{"hi":"अर्थशास्त्र","stream":"commerce","qs":[{"q":"भुगतान संतुलन (Balance of Payments) क्या है?","o":["विदेशी मुद्रा भंडार","एक देश के शेष विश्व के साथ सभी आर्थिक लेन-देन का व्यवस्थित लेखा","केवल व्यापार का हिसाब","सरकार का बजट"],"a":1},{"q":"भारत में मुद्रा जारी करने का अधिकार किसके पास है?","o":["भारतीय रिज़र्व बैंक","वाणिज्यिक बैंक","वित्त मंत्रालय","स्टेट बैंक"],"a":0},{"q":"वैधानिक तरलता अनुपात (SLR) क्या है?","o":["बैंक का लाभ अनुपात","बैंक की कुल जमा का वह भाग जो सरकारी प्रतिभूतियों के रूप में रखना होता है","बैंक की कुल जमा का वह भाग जो नकद रूप में रखना होता है","बैंक की कुल जमा का वह भाग जो रिज़र्व बैंक के पास रखना होता है"],"a":1},{"q":"राष्ट्रीय आय की गणना की उत्पाद विधि को और किस नाम से जाना जाता है?","o":["उपभोग विधि","मूल्य वर्धित विधि","व्यय विधि","आय विधि"],"a":1},{"q":"मौसमी बेरोजगारी मुख्य रूप से किस क्षेत्र में पाई जाती है?","o":["व्यापार","कृषि","सेवा","उद्योग"],"a":1},{"q":"प्रत्यक्ष कर का उदाहरण है:","o":["GST","सीमा शुल्क","आय कर","उत्पाद शुल्क"],"a":2},{"q":"सरकारी बजट का मुख्य उद्देश्य क्या है?","o":["केवल व्यय करना","मुद्रा छापना","संसाधनों का पुनः आवंटन और आर्थिक स्थिरता","केवल राजस्व बढ़ाना"],"a":2},{"q":"राजस्व घाटा (Revenue Deficit) क्या है?","o":["राजस्व व्यय - राजस्व प्राप्तियाँ","पूँजीगत व्यय - पूँजीगत प्राप्तियाँ","राजकोषीय घाटा - ब्याज भुगतान","कुल व्यय - कुल प्राप्तियाँ"],"a":0},{"q":"वास्तविक GDP और मौद्रिक GDP में अंतर का कारण है:","o":["कीमत स्तर में परिवर्तन","जनसंख्या","निर्यात","बेरोजगारी"],"a":0},{"q":"ग्रामीण विकास का मुख्य उद्देश्य क्या है?","o":["केवल उद्योग बढ़ाना","केवल कृषि उत्पादन बढ़ाना","केवल शहरों का विकास","ग्रामीण जीवन स्तर में सुधार और गरीबी दूर करना"],"a":3}]},{"hi":"इतिहास","stream":"arts","qs":[{"q":"औपनिवेशिक शहरों में 'सिविल लाइंस' का अर्थ क्या था?","o":["अंग्रेजों का निवास क्षेत्र","बाजार क्षेत्र","बंदरगाह क्षेत्र","भारतीयों का निवास क्षेत्र"],"a":0},{"q":"'मनसबदारी' व्यवस्था किसने प्रारंभ की?","o":["अकबर","औरंगजेब","बाबर","शाहजहाँ"],"a":0},{"q":"मनुस्मृति किस विषय पर ग्रंथ है?","o":["कानून और सामाजिक कर्तव्य","व्याकरण","खगोल विज्ञान","चिकित्सा"],"a":0},{"q":"जैन धर्म में 'अनेकांतवाद' का अर्थ क्या है?","o":["अहिंसा का पालन","सत्य के अनेक पक्ष","ईश्वर का अस्तित्व नहीं","एक ही सत्य"],"a":1},{"q":"भारत कब स्वतंत्र हुआ था?","o":["26 जनवरी 1950","15 अगस्त 1947","26 नवंबर 1949","15 अगस्त 1950"],"a":1},{"q":"असहयोग आंदोलन किस घटना के बाद वापस लिया गया था?","o":["जलियाँवाला बाग हत्याकांड","नमक सत्याग्रह","चौरी-चौरा कांड","साइमन कमीशन"],"a":2},{"q":"बंबई शहर का विकास मुख्यतः किसके कारण हुआ?","o":["धार्मिक महत्व","खनन","कपड़ा उद्योग और बंदरगाह","कृषि"],"a":2},{"q":"अशोक के शिलालेख किस लिपि में अधिकांशतः लिखे गए हैं?","o":["देवनागरी","खरोष्ठी","पाली","ब्राह्मी"],"a":3},{"q":"हड़प्पा सभ्यता का गोदीबाड़ा (बंदरगाह) कहाँ मिला था?","o":["लोथल","धोलावीरा","राखीगढ़ी","बनावली"],"a":0},{"q":"संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","o":["राजेंद्र प्रसाद","सरदार पटेल","जवाहरलाल नेहरू","डॉ. बी. आर. अंबेडकर"],"a":3}]},{"hi":"उद्यमिता","stream":"commerce","qs":[{"q":"बाजार अनुसंधान उद्यमी की किसमें सहायता करता है?","o":["ग्राहकों की आवश्यकताओं और प्रतियोगियों को समझने में","बिना आँकड़ों के अनुमान लगाने में","योजना से बचने में","लागत बढ़ाने में"],"a":0},{"q":"बाजार विभाजन का अर्थ है:","o":["ग्राहकों की अनदेखी करना","बाजार को समान आवश्यकताओं वाले ग्राहकों के समूहों में बाँटना","सभी ग्राहकों के लिए कीमत बढ़ाना","केवल एक शहर में बेचना"],"a":1},{"q":"उद्यम में प्रबंधन का अर्थ है:","o":["केवल लेखांकन","योजना, संगठन, नियुक्ति, निर्देशन और नियंत्रण","केवल विक्रय","केवल उत्पादन"],"a":1},{"q":"सीमित दायित्व का अर्थ है:","o":["स्वामियों का दायित्व उनके निवेश तक सीमित होता है","स्वामी व्यवसाय के सभी ऋणों के लिए उत्तरदायी होते हैं","व्यवसाय का कोई दायित्व नहीं होता","सरकार सभी ऋण चुकाती है"],"a":0},{"q":"अधिग्रहण का अर्थ है:","o":["एक कंपनी नई शाखा शुरू करती है","एक कंपनी दूसरी कंपनी को खरीद लेती है","एक कंपनी बंद हो जाती है","दो कंपनियाँ बराबर रूप से विलय करती हैं"],"a":1},{"q":"रोकड़ प्रवाह विवरण दर्शाता है:","o":["व्यवसाय के नकद आगमन और बहिर्गमन","केवल व्यवसाय की संपत्तियाँ","केवल व्यवसाय का लाभ","केवल व्यवसाय की देनदारियाँ"],"a":0},{"q":"निम्नलिखित में से सेवा उद्यम का उदाहरण कौन-सा है?","o":["कोचिंग केंद्र","गेहूँ का खेत","खदान","इस्पात कारखाना"],"a":0},{"q":"व्यवसाय योजना उद्यमी की किसमें सहायता करती है?","o":["निवेशकों को आकर्षित करने और व्यवसाय का मार्गदर्शन करने में","सफलता की गारंटी देने में","सभी जोखिमों से बचने में","ग्राहकों की आवश्यकता कम करने में"],"a":0},{"q":"समता अंश दर्शाते हैं:","o":["कंपनी में स्वामित्व","सरकारी अनुदान","बैंक जमा","कंपनी को दिया गया ऋण"],"a":0},{"q":"उद्यमी के लिए ई-कॉमर्स का लाभ कौन-सा है?","o":["व्यापक पहुँच और कम लागत","कोई प्रतियोगिता नहीं","केवल उच्च किराया","सीमित ग्राहक"],"a":0}]},{"hi":"गणित","stream":"science","qs":[{"q":"अवकल समीकरण $(\\frac{dy}{dx})^2 + y = 0$ की घात क्या है?","o":["2","0","1","3"],"a":0},{"q":"अवकल समीकरण dy/dx = y का हल कौन-सा है?","o":["y = log x","y = x","y = x²","y = eˣ"],"a":3},{"q":"यदि a · b = 0 हो और a, b अशून्य सदिश हों, तो वे कैसे होते हैं?","o":["विपरीत","समान","लंबवत","समांतर"],"a":2},{"q":"सारणिक |2 0; 0 3| का मान क्या है?","o":["1","5","6","0"],"a":2},{"q":"रैखिक प्रोग्रामन समस्या में उद्देश्य फलन कैसा होता है?","o":["त्रिकोणमितीय फलन","रैखिक फलन","घातांकीय फलन","द्विघात फलन"],"a":1},{"q":"$f(x) = 2x^3 - 3x^2$ का क्रांतिक बिंदु क्या है?","o":["$x = 1, 2$","$x = -1, 1$","$x = 0, 1$","$x = 0, 2$"],"a":2},{"q":"निश्चित समाकल $\\int_a^b f(x) dx$ किसका मान देता है?","o":["वक्र के नीचे का क्षेत्रफल","फलन का अवकलज","वक्र की लंबाई","फलन का अधिकतम मान"],"a":0},{"q":"दिक्-कोसाइन l, m, n के लिए कौन-सा संबंध सत्य है?","o":["lmn = 1","l² + m² + n² = 0","l + m + n = 1","l² + m² + n² = 1"],"a":3},{"q":"x-अक्ष के दिक्-अनुपात क्या हैं?","o":["1, 0, 0","1, 1, 1","0, 1, 0","0, 0, 1"],"a":0},{"q":"समुच्चय {1, 2, 3} से समुच्चय {a, b} में कुल कितने फलन बनाए जा सकते हैं?","o":["12","6","8","9"],"a":2}]},{"hi":"गृह विज्ञान","stream":"common","qs":[{"q":"निम्नलिखित में से जनसंचार का साधन कौन-सा है?","o":["टेलीफोन","आमने-सामने बातचीत","टेलीविजन","व्यक्तिगत पत्र"],"a":2},{"q":"सबसे प्रभावी संचार कौन-सा है?","o":["द्विपक्षीय (दोतरफा)","एकतरफा","मौन","केवल लिखित"],"a":0},{"q":"खाद्य उत्पाद खरीदने से पहले उपभोक्ता को क्या जाँचना चाहिए?","o":["केवल रंग","समाप्ति तिथि, एमआरपी और गुणवत्ता चिह्न","केवल मूल्य","केवल ब्रांड नाम"],"a":1},{"q":"दालों को अंकुरित करने से किसकी मात्रा बढ़ती है?","o":["वसा","विटामिन C और पाचनशीलता","चीनी","नमक"],"a":1},{"q":"कार्य सरलीकरण का अर्थ क्या है?","o":["काम धीरे करना","अधिक लोगों से काम कराना","काम से बचना","काम को सबसे आसान और तेज तरीके से करना"],"a":3},{"q":"समय प्रबंधन का अर्थ क्या है?","o":["अधिक सोना","बिना आराम के काम करना","समय बर्बाद करना","समय की प्रभावी योजना और उपयोग"],"a":3},{"q":"संज्ञानात्मक विकास का सिद्धांत किस मनोवैज्ञानिक ने दिया?","o":["पियाजे","फ्रायड","स्किनर","मैस्लो"],"a":0},{"q":"उपभोक्ता शिक्षा का मुख्य उद्देश्य क्या है?","o":["उपभोक्ताओं को उनके अधिकारों और जिम्मेदारियों के प्रति जागरूक बनाना","खर्च बढ़ाना","उत्पादन कम करना","विज्ञापनों को बढ़ावा देना"],"a":0},{"q":"संतुलित आहार किसे कहते हैं?","o":["जिसमें केवल प्रोटीन हो","जिसमें केवल कार्बोहाइड्रेट और वसा हों","जिसमें सभी पोषक तत्व पर्याप्त मात्रा में हों","जिसमें केवल विटामिन और खनिज हों"],"a":2},{"q":"किण्वन (फर्मेंटेशन) का उपयोग किसके बनाने में होता है?","o":["उबला आलू","इडली और डोसा","तला हुआ चावल","भुना चना"],"a":1}]},{"hi":"जीव विज्ञान","stream":"science","qs":[{"q":"DNA की द्विकुंडलिनी संरचना किसने प्रस्तुत की थी?","o":["लैमार्क ने","डार्विन ने","वाटसन और क्रिक ने","मेंडल ने"],"a":2},{"q":"छोटी आबादी में संयोगवश जीन आवृत्ति में परिवर्तन क्या कहलाता है?","o":["आनुवंशिक विचलन","जीन प्रवाह","उत्परिवर्तन","प्राकृतिक चयन"],"a":0},{"q":"मानव रक्त समूह ABO में कितने प्रकार के एलील पाए जाते हैं?","o":["6","4","2","3"],"a":3},{"q":"दही में लैक्टिक अम्ल बनाने वाला जीवाणु कौन-सा है?","o":["स्ट्रेप्टोकोकस","राइजोबियम","ई. कोलाई","लैक्टोबैसिलस"],"a":3},{"q":"प्रोजेक्ट टाइगर भारत में किस वर्ष शुरू हुआ था?","o":["1972","1980","1991","1973"],"a":3},{"q":"बायोगैस का मुख्य घटक कौन-सा है?","o":["ऑक्सीजन","मीथेन","हाइड्रोजन","कार्बन डाइऑक्साइड"],"a":1},{"q":"यौन संचारित रोग (STD) का उदाहरण कौन-सा है?","o":["सिफलिस","टाइफॉइड","मलेरिया","हैजा"],"a":0},{"q":"प्रतिस्पर्धी अपवर्जन सिद्धांत किसने दिया था?","o":["लिंडेमैन","डार्विन","गॉसे","ओडम"],"a":2},{"q":"टाइफॉइड रोग किस जीवाणु से होता है?","o":["Salmonella typhi","Mycobacterium tuberculosis","Escherichia coli","Vibrio cholerae"],"a":0},{"q":"हेरोइन किस पौधे से प्राप्त होती है?","o":["एरिथ्रोजाइलम कोका","धतूरा","पैपावर सोम्नीफेरम","कैनाबिस सैटाइवा"],"a":2}]},{"hi":"दर्शनशास्त्र","stream":"arts","qs":[{"q":"विरोधाभास का नियम कहता है कि कोई कथन एक ही समय में एक ही अर्थ में नहीं हो सकता:","o":["ज्ञात","सत्य और असत्य दोनों","सत्य","असत्य"],"a":1},{"q":"जैन धर्म के त्रिरत्न हैं— सम्यक् दर्शन, सम्यक् ज्ञान और:","o":["सम्यक् कर्मकांड","सम्यक् चरित्र","सम्यक् वाणी","सम्यक् धन"],"a":1},{"q":"निगमन क्या है?","o":["उदाहरण","निष्कर्ष","कारण","प्रतिज्ञा"],"a":1},{"q":"महावीर जैन धर्म के कौन-से तीर्थंकर थे?","o":["तेईसवें","बाईसवें","चौबीसवें","प्रथम"],"a":2},{"q":"चतुर्थ आर्य सत्य है:","o":["पंचशील","चार अवस्थाएँ","अष्टांगिक मार्ग","त्रिरत्न"],"a":2},{"q":"अद्वैत वेदांत के मुख्य प्रतिपादक कौन हैं?","o":["रामानुज","शंकराचार्य","मध्व","वल्लभ"],"a":1},{"q":"अष्टांग योग का पहला अंग है:","o":["यम","प्राणायाम","आसन","ध्यान"],"a":0},{"q":"एक न्यायवाक्य में होते हैं:","o":["दो आधारवाक्य और एक निष्कर्ष","एक आधारवाक्य","कोई आधारवाक्य नहीं","तीन आधारवाक्य"],"a":0},{"q":"सांख्य दर्शन के संस्थापक कौन थे?","o":["कपिल","गौतम","पतंजलि","जैमिनि"],"a":0},{"q":"तर्कशास्त्र में वैध तर्क वह है जिसमें:","o":["आधारवाक्य सत्य हों","आधारवाक्य असत्य हों","निष्कर्ष आधारवाक्यों से अनिवार्य रूप से निकले","निष्कर्ष सत्य हो"],"a":2}]},{"hi":"भूगोल","stream":"arts","qs":[{"q":"स्थानांतरी कृषि को मेक्सिको में किस नाम से जाना जाता है?","o":["लादांग","मिल्पा","झूम","रोका"],"a":1},{"q":"भारत में लौह अयस्क का सबसे बड़ा उत्पादक राज्य कौन सा है?","o":["झारखंड","ओडिशा","कर्नाटक","छत्तीसगढ़"],"a":1},{"q":"भारत में सबसे लंबी रेलवे लाइन कौन-सी है?","o":["मुंबई-दिल्ली","हावड़ा-दिल्ली","दिल्ली-चेन्नई","डिब्रूगढ़-कन्याकुमारी"],"a":3},{"q":"एनएच-44 किन दो स्थानों को जोड़ता है?","o":["दिल्ली से मुंबई","दिल्ली से कोलकाता","श्रीनगर से कन्याकुमारी","कोलकाता से चेन्नई"],"a":2},{"q":"भारत में स्थानांतरित कृषि को उत्तर-पूर्वी राज्यों में किस नाम से जाना जाता है?","o":["राजस्थान में","ओडिशा में","झूम","केरल में"],"a":2},{"q":"मानव भूगोल की किस शाखा में जनसंख्या का अध्ययन किया जाता है?","o":["राजनीतिक भूगोल","सांस्कृतिक भूगोल","जनसंख्या भूगोल","आर्थिक भूगोल"],"a":2},{"q":"जापान का सबसे प्रसिद्ध औद्योगिक क्षेत्र कौन-सा है?","o":["नागोया","उपर्युक्त सभी","ओसाका-कोबे","टोक्यो-योकोहामा"],"a":1},{"q":"सीमा सड़क संगठन की स्थापना कब हुई थी?","o":["1960","1970","1980","1950"],"a":0},{"q":"किस फसल को भारत का 'सुनहरा रेशा' कहा जाता है?","o":["कपास","ऊन","जूट","रेशम"],"a":2},{"q":"भारत के ग्रामीण क्षेत्रों में तृतीयक क्रिया का उदाहरण कौन सा है?","o":["खनन","मछली पकड़ना","शिक्षण","खेती"],"a":2}]},{"hi":"भौतिकी","stream":"science","qs":[{"q":"कार्नोट इंजन की दक्षता का सूत्र है:","o":["1 - T2/T1","T2/T1","1 - T1/T2","1 + T2/T1"],"a":0},{"q":"इलेक्ट्रॉन की दे ब्रॉग्ली तरंगदैर्घ्य λ होती है","o":["h/m","h/mv","hmv","mv/h"],"a":1},{"q":"आयाम मॉडुलन (AM) में वाहक तरंग का क्या बदलता है?","o":["आयाम","आवृत्ति","वेग","कला"],"a":0},{"q":"p-n संधि डायोड में अग्र अभिनति (फॉरवर्ड बायस) में धारा:","o":["शून्य होती है","बहुत कम होती है","ऋणात्मक होती है","अधिक होती है"],"a":3},{"q":"बोल्ट्ज़मान नियतांक kB का मान लगभग है:","o":["8.31 J/mol K","1.38 × 10⁻²³ J/K","1.6 × 10⁻¹⁹ J","6.02 × 10²³"],"a":1},{"q":"नाभिकीय विखंडन में","o":["इलेक्ट्रॉन उत्सर्जित होते हैं","हल्के नाभिक मिलकर भारी नाभिक बनाते हैं","कोई ऊर्जा नहीं निकलती है","भारी नाभिक टूटकर हल्के नाभिक बनाते हैं"],"a":3},{"q":"लंबाई L और अनुप्रस्थ काट क्षेत्रफल A वाले तार का प्रतिरोध R है। यदि तार को खींचकर उसकी लंबाई दोगुनी कर दी जाए, तो नया प्रतिरोध होगा","o":["4R","R/2","2R","R"],"a":0},{"q":"प्रत्यावर्ती धारा (AC) का वर्ग माध्य मूल (RMS) मान होता है","o":["I₀/2","2I₀","I₀/√2","I₀√2"],"a":2},{"q":"जेनर डायोड का उपयोग किया जाता है","o":["दिष्टकारी के रूप में","प्रकाश स्रोत के रूप में","प्रवर्धक के रूप में","वोल्टता नियामक के रूप में"],"a":3},{"q":"एक द्विध्रुव को समरूप विद्युत क्षेत्र E में रखा गया है। उसके आघूर्ण p और क्षेत्र E के बीच कोण कितना होने पर बल आघूर्ण अधिकतम होता है?","o":["45°","90°","0°","180°"],"a":1}]},{"hi":"मनोविज्ञान","stream":"arts","qs":[{"q":"संज्ञानात्मक असंगति कब होती है?","o":["जब व्यक्ति अच्छे मूड में होता है","जब व्यक्ति दो असंगत अभिवृत्तियाँ या विश्वास रखता है","जब व्यक्ति सभी से सहमत होता है","जब व्यक्ति की कोई अभिवृत्ति नहीं होती"],"a":1},{"q":"अभिवृत्ति के ABC मॉडल में 'C' का अर्थ है:","o":["केंद्रीय","सांस्कृतिक","संज्ञानात्मक","सृजनात्मक"],"a":2},{"q":"विशिष्ट फोबिया क्या है?","o":["केवल खुले स्थानों का भय","किसी विशिष्ट वस्तु या स्थिति का तीव्र, अतार्किक भय","केवल सामाजिक संपर्क का भय","सभी स्थितियों का भय"],"a":1},{"q":"भेदभाव क्या है?","o":["संज्ञानात्मक प्रक्रिया","नकारात्मक अभिवृत्ति","पूर्वाग्रह के आधार पर किसी समूह के प्रति नकारात्मक व्यवहार","सकारात्मक विश्वास"],"a":2},{"q":"निम्नलिखित में से कौन-सा बुद्धि का निष्पादन परीक्षण है?","o":["रेवेन प्रोग्रेसिव मैट्रिसेस","शाब्दिक तर्क परीक्षण","शब्दावली परीक्षण","स्टैनफोर्ड-बिने परीक्षण"],"a":0},{"q":"टाइप A व्यक्तित्व की विशेषता क्या है?","o":["कम महत्वाकांक्षा","शर्मीलापन और अलगाव","प्रतिस्पर्धा, समय की जल्दबाजी और शत्रुता","शांत और धैर्यवान व्यवहार"],"a":2},{"q":"TAT (विषय आत्मबोध परीक्षण) किसने विकसित किया था?","o":["सिगमंड फ्रायड","हेनरी मरे","हरमन रोर्शा","कार्ल युंग"],"a":1},{"q":"एक व्यक्ति अपनी आक्रामक ऊर्जा को खेल में लगाता है, यह किस रक्षा युक्ति का उदाहरण है?","o":["विस्थापन","युक्तिकरण","प्रतिगमन","उदात्तीकरण"],"a":3},{"q":"अनुरूपता क्या है?","o":["समूह दबाव का विरोध करना","अधिकार वाले व्यक्ति का पालन करना","जरूरतमंदों की सहायता करना","समूह मानदंडों के अनुसार व्यवहार बदलना"],"a":3},{"q":"फ्रायड के सिद्धांत में अहम् किस सिद्धांत पर कार्य करता है?","o":["सुख सिद्धांत","नैतिकता सिद्धांत","वास्तविकता सिद्धांत","आदर्श सिद्धांत"],"a":2}]},{"hi":"रसायन विज्ञान","stream":"science","qs":[{"q":"टॉलेन अभिकर्मक से ऐल्डिहाइड देता है:","o":["रजत दर्पण","पीला अवक्षेप","नीला विलयन","लाल अवक्षेप"],"a":0},{"q":"ताप बढ़ने पर अभिक्रिया की दर सामान्यतः:","o":["शून्य हो जाती है","अपरिवर्तित रहती है","बढ़ती है","घटती है"],"a":2},{"q":"डेनियल सेल में एनोड पर कौन-सी अभिक्रिया होती है?","o":["Zn²⁺ + 2e⁻ → Zn","Cu → Cu²⁺ + 2e⁻","Cu²⁺ + 2e⁻ → Cu","Zn → Zn²⁺ + 2e⁻"],"a":3},{"q":"गैब्रियल थैलिमाइड संश्लेषण से बनता है:","o":["द्वितीयक ऐमीन","तृतीयक ऐमीन","ऐनिलीन","प्राथमिक ऐलिफैटिक ऐमीन"],"a":3},{"q":"डाइऐज़ोनियम लवण से फीनॉल बनाने के लिए जल अपघटन किस ताप पर होता है?","o":["0°C","25°C","100°C (उबलता जल)","-10°C"],"a":2},{"q":"[Cu(NH3)4]2+ का ज्यामितीय आकार कैसा होता है?","o":["वर्ग समतलीय","चतुष्फलकीय","रेखीय","अष्टफलकीय"],"a":0},{"q":"लवण सेतु का कार्य क्या है?","o":["विद्युत परिपथ को पूरा करना और आवेश संतुलन बनाए रखना","अभिकारकों को मिलाना","सेल का EMF बढ़ाना","इलेक्ट्रॉनों को रोकना"],"a":0},{"q":"पेप्टाइड बंध बनता है:","o":["दो वसा अम्लों के बीच","दो शर्करा अणुओं के बीच","दो ऐमीनो अम्लों के बीच","दो न्यूक्लियोटाइडों के बीच"],"a":2},{"q":"ऐनिलीन, ऐलिफैटिक ऐमीन की तुलना में कम क्षारीय क्यों होती है?","o":["ऐनिलीन का अणुभार अधिक होता है","नाइट्रोजन का एकाकी युग्म बेंजीन वलय के साथ अनुनाद में भाग लेता है","ऐनिलीन में हाइड्रोजन आबंध नहीं होता","ऐनिलीन जल में अघुलनशील होती है"],"a":1},{"q":"वुर्ट्ज़ अभिक्रिया में ऐल्किल हैलाइड शुष्क ईथर में सोडियम से अभिक्रिया करके बनाता है:","o":["ऐल्डिहाइड","ऐल्केन","ऐल्कीन","ऐल्कोहॉल"],"a":1}]},{"hi":"राजनीति विज्ञान","stream":"arts","qs":[{"q":"संयुक्त राष्ट्र का मुख्यालय कहाँ स्थित है?","o":["पेरिस","लंदन","जेनेवा","न्यूयॉर्क"],"a":3},{"q":"शक्ति के वैकल्पिक केंद्र के रूप में यूरोपीय संघ की स्थापना किस संधि से हुई?","o":["वर्साय संधि","पेरिस संधि","रोम संधि","मॉस्ट्रिच संधि"],"a":3},{"q":"दक्षिण एशिया में सबसे बड़ा देश कौन-सा है?","o":["भारत","पाकिस्तान","बांग्लादेश","नेपाल"],"a":0},{"q":"सोवियत संघ के विघटन का प्रमुख कारण क्या माना जाता है?","o":["केवल युद्ध","केवल विदेशी आक्रमण","प्राकृतिक आपदा","आर्थिक संकट, राजनीतिक सुधार और राष्ट्रवादी आंदोलन"],"a":3},{"q":"आपातकाल किस अनुच्छेद के तहत घोषित किया गया था?","o":["अनुच्छेद 352","अनुच्छेद 356","अनुच्छेद 360","अनुच्छेद 370"],"a":0},{"q":"भारत और पाकिस्तान के बीच शिमला समझौता किस वर्ष हुआ?","o":["1971","1972","1975","1965"],"a":1},{"q":"क्षेत्रीय आकांक्षाओं का उदाहरण कौन-सा है?","o":["पंजाब में खालिस्तान आंदोलन","जम्मू-कश्मीर में स्वायत्तता की माँग","उपर्युक्त सभी","असम में विदेशी विरोधी आंदोलन"],"a":2},{"q":"सोवियत संघ के नेतृत्व वाले गुट को क्या कहा जाता था?","o":["उत्तरी गुट","पूर्वी गुट","पश्चिमी गुट","तटस्थ गुट"],"a":1},{"q":"1991 में भारत के आर्थिक सुधार किस नाम से जाने जाते हैं?","o":["हरित क्रांति","उदारीकरण, निजीकरण और वैश्वीकरण","श्वेत क्रांति","ऑपरेशन फ्लड"],"a":1},{"q":"भारत-पाकिस्तान युद्ध 1971 के परिणामस्वरूप किस देश का निर्माण हुआ?","o":["नेपाल","बांग्लादेश","श्रीलंका","भूटान"],"a":1}]},{"hi":"लेखाशास्त्र","stream":"commerce","qs":[{"q":"साझेदारी संलेख के अभाव में लाभ-हानि का विभाजन किस अनुपात में होता है?","o":["त्याग अनुपात में","पूंजी अनुपात में","बराबर अनुपात में","लाभ अनुपात में"],"a":2},{"q":"ऋणपत्रों पर ब्याज की दर कहलाती है:","o":["लाभांश","प्रीमियम","कूपन दर","ब्याज दर"],"a":2},{"q":"पुनर्मूल्यांकन खाते को और किस नाम से जाना जाता है?","o":["लाभ-हानि खाता","पूंजी खाता","लाभ-हानि समायोजन खाता","वसूली खाता"],"a":2},{"q":"अवकाश ग्रहण के समय ख्याति का समायोजन किन साझेदारों के बीच किया जाता है?","o":["केवल अवकाश ग्रहण करने वाले साझेदार को","शेष साझेदारों के बीच लाभ अनुपात में","नए साझेदार को","सभी साझेदारों के बीच"],"a":1},{"q":"समापन के समय साझेदारों के ऋण का भुगतान किया जाता है:","o":["बाहरी दायित्वों से पहले","पूंजी के बाद","सबसे अंत में","बाहरी दायित्वों के बाद और पूंजी से पहले"],"a":3},{"q":"स्थिति विवरण में अंश पूंजी को दर्शाया जाता है:","o":["गैर-चालू संपत्ति में","चालू संपत्ति में","चालू दायित्व में","अंशधारक निधि में"],"a":3},{"q":"साझेदार की मृत्यु पर उसके उत्तराधिकारी को देय राशि की गणना किस तिथि तक की जाती है?","o":["मृत्यु की तिथि तक","फर्म के समापन तक","वर्ष के अंत तक","अगले वर्ष तक"],"a":0},{"q":"स्वामित्व अनुपात (Proprietary Ratio) क्या दर्शाता है?","o":["लाभ का अनुपात","ऋण का अनुपात","कुल सम्पत्ति में स्वामियों के कोष का अनुपात","तरलता का अनुपात"],"a":2},{"q":"ऋणपत्रों के शोधन पर भुगतान किस गतिविधि में दर्शाया जाता है?","o":["संचालन गतिविधि में","निवेश गतिविधि में","लाभ-हानि में","वित्तपोषण गतिविधि में"],"a":3},{"q":"साझेदार की मृत्यु पर उसका खाता किस खाते में हस्तांतरित किया जाता है?","o":["ख्याति खाते में","उसके उत्तराधिकारी के खाते में","पुनर्मूल्यांकन खाते में","लाभ-हानि खाते में"],"a":1}]},{"hi":"व्यवसाय अध्ययन","stream":"commerce","qs":[{"q":"प्रबंधन के किस स्तर पर दैनिक कार्यों का पर्यवेक्षण किया जाता है?","o":["निम्न स्तर","मध्य स्तर","उच्च स्तर","शीर्ष स्तर"],"a":0},{"q":"विपणन मिश्रण के 4Ps में क्या शामिल नहीं है?","o":["मूल्य","लाभ","उत्पाद","स्थान"],"a":1},{"q":"उपभोक्ता संरक्षण अधिनियम के तहत शिकायत कौन कर सकता है?","o":["उपभोक्ता और मान्यता प्राप्त संघ","केवल विक्रेता","केवल उपभोक्ता","केवल निर्माता"],"a":0},{"q":"अधिकार और उत्तरदायित्व में क्या संबंध है?","o":["उत्तरदायित्व अधिकार से अधिक होना चाहिए","दोनों का कोई संबंध नहीं है","अधिकार और उत्तरदायित्व बराबर होने चाहिए","अधिकार उत्तरदायित्व से अधिक होना चाहिए"],"a":2},{"q":"कार्यात्मक संगठन का मुख्य लाभ क्या है?","o":["कम समन्वय","दोहरे आदेश","विशिष्टीकरण और विशेषज्ञता","उच्च लागत"],"a":2},{"q":"संचार में 'औपचारिक संचार' का उदाहरण क्या है?","o":["अंगूरलता (ग्रेपवाइन)","मित्रों की बातचीत","अफवाह","आदेश और रिपोर्ट"],"a":3},{"q":"औपचारिक संगठन की विशेषता क्या है?","o":["इसमें कोई नियम नहीं होते","यह जानबूझकर बनाया जाता है","यह स्वतः बनता है","यह अस्थायी होता है"],"a":1},{"q":"द्वितीयक बाजार का अर्थ है:","o":["केवल सरकारी प्रतिभूतियां","पहले से जारी प्रतिभूतियों का क्रय-विक्रय","नई प्रतिभूतियां जारी करना","केवल म्यूचुअल फंड"],"a":1},{"q":"'अभिप्रेरक कारक' का उदाहरण क्या है?","o":["वेतन","उपलब्धि और मान्यता","कंपनी नीति","पर्यवेक्षण"],"a":1},{"q":"'समय अध्ययन' का उद्देश्य क्या है?","o":["कार्य को पूरा करने का मानक समय निर्धारित करना","कर्मचारियों की उपस्थिति दर्ज करना","अवकाश का समय निर्धारित करना","मशीनों की गति मापना"],"a":0}]},{"hi":"संगीत","stream":"common","qs":[{"q":"पं. हरिप्रसाद चौरसिया किस वाद्य के लिए प्रसिद्ध हैं?","o":["सरोद","सितार","शहनाई","बाँसुरी"],"a":3},{"q":"'खटका' क्या है?","o":["एक ताल","जल्दी गाया गया कृपा स्वर","एक स्वर-लिपि पद्धति","एक ढोल की थाप"],"a":1},{"q":"किस संगीतकार को भारत रत्न मिला है?","o":["पं. रविशंकर","उस्ताद बिस्मिल्लाह खाँ","एम. एस. सुब्बुलक्ष्मी","उपर्युक्त सभी"],"a":3},{"q":"अमीर खुसरो को किसके आविष्कार का श्रेय दिया जाता है?","o":["वीणा और मृदंगम","सरोद और संतूर","हारमोनियम और तानपुरा","सितार और तबला"],"a":3},{"q":"पं. रविशंकर किस वाद्य के प्रसिद्ध वादक थे?","o":["वीणा","सितार","सरोद","संतूर"],"a":1},{"q":"आरोह का अर्थ क्या है?","o":["एक वाद्य","अवरोही क्रम","एक ताल","आरोही क्रम"],"a":3},{"q":"किस ताल में 14 मात्राएँ होती हैं?","o":["दीपचंदी","कहरवा","तीनताल","दादरा"],"a":0},{"q":"ख्याल का शाब्दिक अर्थ क्या है?","o":["कथा","भक्ति","कल्पना / विचार","नृत्य"],"a":2},{"q":"मध्यरात्रि में कौन-सा राग गाया जाता है?","o":["बिलावल","भैरव","यमन","मालकौंस"],"a":3},{"q":"राग भैरव किस थाट से संबंधित है?","o":["भैरव","बिलावल","खमाज","काफी"],"a":0}]},{"hi":"समाजशास्त्र","stream":"arts","qs":[{"q":"भारत में सांस्कृतिक विविधता किसमें परिलक्षित होती है?","o":["समान खान-पान की आदतें","अनेक भाषाएँ, धर्म, रीति-रिवाज और परंपराएँ","एकल पहनावा","एक भाषा और एक धर्म"],"a":1},{"q":"भारत में शहरीकरण की विशेषता क्या है?","o":["शहरी जनसंख्या में कमी","नगरों और शहरों में रहने वाले लोगों के अनुपात में वृद्धि","औद्योगीकरण में गिरावट","शहरों से गाँवों की ओर प्रवास"],"a":1},{"q":"भारतीय संविधान सामाजिक परिवर्तन का प्रमुख साधन है क्योंकि यह:","o":["अस्पृश्यता का समर्थन करता है","समानता, न्याय और भेदभाव के उन्मूलन का प्रावधान करता है","महिलाओं के अधिकारों को प्रतिबंधित करता है","यथास्थिति बनाए रखता है"],"a":1},{"q":"ग्रामीण से शहरी क्षेत्रों में प्रवास मुख्य रूप से किसके कारण होता है?","o":["बेहतर कृषि आय","शहरी नौकरियों में गिरावट","शहरों में रोजगार और बेहतर अवसरों की खोज","गाँव के जीवन के प्रति प्रेम"],"a":2},{"q":"मातृवंशीय परिवार व्यवस्था में वंश का पता किसके माध्यम से लगाया जाता है?","o":["दोनों माता-पिता समान रूप से","माता","सबसे बड़ा पुत्र","पिता"],"a":1},{"q":"भारत में औद्योगिक समाज का उदय मुख्य रूप से किसके कारण हुआ?","o":["जनजातीय संस्कृति","ब्रिटिश औपनिवेशिक नीतियाँ और स्वतंत्रता के बाद औद्योगीकरण","धार्मिक आंदोलन","कृषि"],"a":1},{"q":"विकलांगता को सामाजिक बहिष्कार का एक रूप माना जाता है क्योंकि विकलांग व्यक्ति अक्सर सामना करते हैं:","o":["सभी सुविधाओं तक समान पहुँच","दूसरों की तुलना में अधिक अवसर","शिक्षा, रोजगार और सार्वजनिक स्थानों में बाधाएँ","कोई भेदभाव नहीं"],"a":2},{"q":"भारत में महिला आंदोलन ने मुख्य रूप से किसके लिए अभियान चलाया है?","o":["केवल नौकरियों में आरक्षण","केवल मतदान अधिकार","दहेज और सती","लैंगिक समानता, महिलाओं के अधिकार और हिंसा के विरुद्ध"],"a":3},{"q":"जनगणना 2011 के अनुसार भारत में सबसे अधिक साक्षरता दर वाला राज्य कौन-सा है?","o":["केरल","महाराष्ट्र","पंजाब","तमिलनाडु"],"a":0},{"q":"जाति व्यवस्था की विशेषता कौन-सी है?","o":["अंतर्विवाह","सामाजिक गतिशीलता","अर्जित प्रस्थिति","बहिर्विवाह"],"a":0}]},{"hi":"हिंदी","stream":"arts","qs":[{"q":"छायावाद के प्रमुख कवि कौन नहीं हैं?","o":["जयशंकर प्रसाद","सूर्यकांत त्रिपाठी 'निराला'","मैथिलीशरण गुप्त","सुमित्रानंदन पंत"],"a":2},{"q":"'तत्सम' शब्द किसे कहते हैं?","o":["विदेशी भाषा के शब्द","संस्कृत से ज्यों के त्यों आए शब्द","संस्कृत से बदलकर आए शब्द","देशी शब्द"],"a":1},{"q":"रसों की संख्या कितनी मानी जाती है?","o":["दस","नौ","सात","आठ"],"a":1},{"q":"'शृंगार रस' का स्थायी भाव क्या है?","o":["रति","शोक","क्रोध","हास"],"a":0},{"q":"'एकांकी' किसे कहते हैं?","o":["एक अंक वाला नाटक","एक कहानी वाला नाटक","एक पात्र वाला नाटक","एक दृश्य वाला नाटक"],"a":0},{"q":"'आषाढ़ का एक दिन' नाटक के लेखक कौन हैं?","o":["मोहन राकेश","भारतेन्दु हरिश्चंद्र","धर्मवीर भारती","जयशंकर प्रसाद"],"a":0},{"q":"'संधि' का अर्थ है:","o":["दो वाक्यों का मेल","दो छंदों का मेल","दो वर्णों का मेल","दो शब्दों का मेल"],"a":2},{"q":"'दिन-रात' में कौन-सा समास है?","o":["तत्पुरुष समास","बहुव्रीहि समास","अव्ययीभाव समास","द्वंद्व समास"],"a":3},{"q":"'नीलकंठ' में कौन-सा समास है?","o":["द्वंद्व समास","तत्पुरुष समास","कर्मधारय समास","बहुव्रीहि समास"],"a":3},{"q":"हिंदी दिवस कब मनाया जाता है?","o":["14 सितंबर","14 जनवरी","14 नवंबर","14 दिसंबर"],"a":0}]}],"pyq":[{"year":2023,"subject":"Biology","qs":[{"q":"After how many months of pregnancy, do limbs and digits of embryo develop ? Plants have herbicide-resistant genes.","o":["Bt","Ct","Mt","Gst"],"a":3},{"q":"“Golden rice” is a variety of rice that is rich in vitamin A.","o":["Iron","β-carotene","Lysine","Vitamin C '"],"a":1},{"q":"At what level is gene expression controlled?","o":["Transcription","Translation","DNA Replication","Both"],"a":3},{"q":"Which form of RNA has a clover-leaf–like structure?","o":["mRNA","rRNA","hnRNA","tRNA RNA"],"a":3},{"q":"Who discovered the nuclear transplantation technique?","o":["Griffith","Gurdon","Briggs","Ian Willmut"],"a":1},{"q":"DNA and RNA are similar","o":["Being capable of duplication","Having the same sugars","Being polymers of nucleotides","Having the same pyrimidine bases DNA"],"a":2},{"q":"The first mammal appeared in the Jurassic period.","o":["Permian","Triassic","Tertiary","None of these"],"a":1},{"q":"Satellite DNA is a useful tool.","o":["Sex determination","Organ culture","Forensic science","Tissue culture"],"a":2},{"q":"Variations are expressed during meiosis.","o":["Due to crossing over","Due to independent assortment","Due to linkage","Both"],"a":3},{"q":"Manas Sanctuary is located in Assam.","o":["In Assam","In Bihar","In Gujarat","In Rajasthan"],"a":0}]},{"year":2023,"subject":"Chemistry","qs":[{"q":"Which of the following ions of transition","o":["𝐴𝐴𝐴𝐴+ elements is paramagnetic?","𝐶𝐶𝐶𝐶2+","𝑍𝑍𝑍𝑍2+","𝐴𝐴𝐴𝐴+"],"a":0},{"q":"Which of the following is called coinage metals?","o":["Fe, Co and Ni","Cu and Zn","Cu, Ag and Au","Au and Pt"],"a":2},{"q":"Who gave the first important theory of coordination compounds?","o":["Slater","Pauling","Werner","Lewis"],"a":2},{"q":"Which of the following is an example of double","o":["Bleaching powder","𝐾𝐾4[𝐹𝐹𝐹𝐹(𝐶𝐶𝐶𝐶)6] salt?","Hypo","Potash alum"],"a":3},{"q":"Which of the following is a bidentate ligand?","o":["E.D.T. A","Ethylene diamine","Acetate ion","Pyridine"],"a":1},{"q":"Which of the following is Vinyl halid 𝐵𝐵𝐵𝐵 |","o":["𝐶𝐶𝐶𝐶2 = 𝐶𝐶𝐶𝐶−𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶3 𝐵𝐵𝐵𝐵 |","𝐶𝐶𝐻𝐻3 − 𝐶𝐶= 𝐶𝐶𝐻𝐻2","𝐶𝐶𝐶𝐶2 = 𝐶𝐶𝐶𝐶−𝐶𝐶𝐶𝐶2𝐶𝐶𝐶𝐶2𝐶𝐶𝐶𝐶","𝐻𝐻𝐻𝐻≡𝐶𝐶−𝐵𝐵𝐵𝐵"],"a":0},{"q":"(D) None of these","o":["Carbohydrates","Lipids","Proteins","None of these"],"a":2},{"q":"Which of the following is obtained on heating aqueous solution of benzene diazonium chloride?","o":["Benzene","Benzyl alcohol","Phenol","Chlorobenzene"],"a":2},{"q":"Which of the following is obtained when formic","o":["𝐶𝐶𝐶𝐶2","𝐶𝐶𝐶𝐶3𝐻𝐻𝐻𝐻𝐻𝐻4","Oxalic acid","𝐶𝐶𝐶𝐶"],"a":3},{"q":"Which of the following is Tollen's reagent?","o":["[𝐴𝐴𝐴𝐴(𝑁𝑁𝑁𝑁3)2]+","𝐶𝐶𝐶𝐶(𝑂𝑂𝑂𝑂)2","𝐴𝐴𝐴𝐴2𝑂𝑂","𝐶𝐶𝐶𝐶𝐶𝐶"],"a":0}]},{"year":2023,"subject":"English","qs":[{"q":"Which state did Mahatma Gandhi belong........?","o":["of","from","to","by"],"a":2},{"q":"My sister........as a steno in the past.","o":["works","working","worked","have worked"],"a":2},{"q":"Choose the correct sentence:","o":["I asked her for chocolates, but she didn't had any","I asked for chocolates, but she didn't had none","I asked her for chocolates, but she didn't none","I asked her for chocolates, but she didn't have any"],"a":3},{"q":"We........almost ready.","o":["am","is","was","are"],"a":3},{"q":"What type of sentence is this? We'll really miss the bus!","o":["Declarative","Interrogative","Exclamatory","Imperative"],"a":2},{"q":"The story is..........","o":["too good","only good","very good","already good"],"a":2},{"q":"A poem written on the death of loved one is known as..........","o":["Ode","Epic","Sonnet","Elegy"],"a":3},{"q":"I have to........... to the finish line and back.","o":["run away","run out of","run","run on"],"a":2},{"q":"Choose the correct spelling:","o":["Animate","Anumete","Anemate","Aniumate"],"a":0},{"q":"The girl........you saw was Sohan's sister.","o":["whom","what","which","when"],"a":0}]},{"year":2023,"subject":"Mathematics","qs":[{"q":"The solution of the differential equation 𝑑𝑑𝑑𝑑","o":["𝑥𝑥= 𝑘𝑘𝑘𝑘 𝑥𝑥+ 𝑦𝑦= 𝑘𝑘 1 1","𝑥𝑥+ 𝑦𝑦= 0 𝑑𝑑𝑑𝑑 𝑑𝑑𝑑𝑑","𝑥𝑥+ 𝑦𝑦= 𝑘𝑘","𝑥𝑥𝑥𝑥= 𝑘𝑘"],"a":3},{"q":"The integrating factor of the differential equation","o":["sin𝑥𝑥","𝑒𝑒−sin𝑥𝑥","𝑒𝑒sin𝑥𝑥","𝑒𝑒cos𝑥𝑥 𝑑𝑑𝑑𝑑−𝑦𝑦sin𝑥𝑥= cot𝑥𝑥 𝑑𝑑𝑑𝑑"],"a":3},{"q":"If the direction cosines of a line be 𝑥𝑥","o":["6","7 √77 , √77 4 5 𝑥𝑥","8","9 √77"],"a":0},{"q":"(D) none of these","o":["9","12","64","none of these"],"a":0},{"q":"The direction ratios of the straight line 𝑦𝑦−2 𝑧𝑧−5 6 are","o":["1, −2,5","3,2,5","3,3,6","1,3,5 3 = 3 = 𝑥𝑥+1 𝑦𝑦−2 𝑧𝑧−5 6"],"a":2},{"q":"Through which of the following points does the 103 pass ?","o":["(101,102,103)","(98,99,100) straight line","(100,99,98)","(99,100,101) 101 = 102 = 𝑥𝑥−100 𝑦𝑦−99 𝑧𝑧−98 103"],"a":2},{"q":"If the line","o":["𝑎𝑎+ 2𝑏𝑏+ 3𝑐𝑐= 0","−𝑎𝑎+ 2𝑏𝑏+ 3𝑐𝑐= 0","3𝑎𝑎+ 𝑏𝑏+ 2𝑐𝑐= 0 −1 = 𝑥𝑥","none of these 2 = 𝑦𝑦 𝑧𝑧 3"],"a":1},{"q":"If the direction ratios of two parallel lines are","o":["10","5","3","40 20,10,6"],"a":0},{"q":"If the direction ratios of two mutually 2𝑥𝑥+ 3𝑦𝑦=","o":["20","-20","30","-30 𝑥𝑥, 𝑦𝑦, 4"],"a":1}]},{"year":2023,"subject":"Physics","qs":[{"q":"When current in a coil changes from 5A to 2A in 0.1s then average voltage of 50V is produced. The self-inductance of the coil is","o":["1.67 henry","6 henry","3 henry","0.67 henry"],"a":0},{"q":"The concept of secondary wavelets was given by","o":["Fresnel","Maxwell","Huygens","Newton"],"a":2},{"q":"In photoelectric effect, the photoelectric current is independent of","o":["intensity of incident light","potential difference applied between two electrodes","the nature of emitter material","frequency of incident light"],"a":3},{"q":"In visible spectrum, which colour has larger wavelength?","o":["Red","Yellow","Blue","Violet ɠت ӟ"],"a":0},{"q":"The nucleus of any atom is made up of","o":["proton","proton and electron","α-particle","proton and neutron"],"a":3},{"q":"The phase-difference between current and voltage in only capacitive alternating current circuit is","o":["0°","90°","180°","45°"],"a":1},{"q":"Which one of the following electromagnetic radiations has minimum wavelength?","o":["Ultraviolet","X-rays","Microwaves","γ-rays Џ"],"a":3},{"q":"The binary equivalent of 25 is","o":["(1100)2","(1001)2","(11001)2","(11101)2 25"],"a":2},{"q":"The width of diffraction fringes is .......... to the width of interference fringes.","o":["equal","unequal","similar","none of these .........."],"a":1},{"q":"Light year is equal to","o":["9.46 × 1015 𝑚𝑚","9.46 × 1012 𝑚𝑚","9.46 × 108 𝑚𝑚","9.46 × 1010 𝑚𝑚"],"a":0}]},{"year":2024,"subject":"Biology","qs":[{"q":"After how many months of pregnancy, do limbs and digits of embryo develop?","o":["2 months","3 months","1 months","6 month"],"a":0},{"q":"Which of the following secretes large amount of progesterone ?","o":["Graafian follicle","Corpus albicans","Corpus luteum","Primary follicle"],"a":2},{"q":"After ovulation the ovum is surrounded by a group of cells called","o":["Corona radiata","Zona pellucida","Granulosa cells","Theca layer"],"a":0},{"q":"Which of the following cells is haploid ?","o":["Oogonia","Primary oocyte","Secondary oocyte","Zygote"],"a":2},{"q":"A new contraceptive pill which is non-steroidal is referred as","o":["LNG 20","Progestaset","Saheli","Lippes loop"],"a":2},{"q":"What is the population growth rate of India as","o":["1.1%","3.7% per 2001 census ?","Approximately 2%","3% 2001"],"a":2},{"q":"Which of the following IUDs is hormone releasing ?","o":["Multiload 375","LNG-20","Lippes loop","Cu −T"],"a":1},{"q":"Which of the following statements is incorrect about DNA replication?","o":["DNA replication is semi-conservative","Main enzyme for DNA replication is DNA polymerase","Mutation appears due to error in replication","Replication on both strands of DNA is continuous"],"a":3},{"q":"Which of the following enzymes is responsible for transcription of ribosomal RNA ?","o":["RNA polymerase","RNA polymerase I","RNA polymerase II","RNA polymerase III"],"a":1},{"q":"Some amino acids are coded by more than one codon. Such code is known as","o":["unambiguous","degenerate/redundant","universal","specific"],"a":1}]},{"year":2024,"subject":"Chemistry","qs":[{"q":"Which of the following metals is generally found in free state?","o":["Cu","Au","Al","Fe"],"a":1},{"q":"Which of the following statements is true?","o":["All ores are minerals","All minerals are ores","A mineral cannot be an ore","An ore cannot be a mineral"],"a":0},{"q":"Electrometallurgical process is used for the extraction of which of the following metals?","o":["Iron","Lead","Silver","Sodium"],"a":3},{"q":"An ore having two different metal atoms is","o":["Haematite","Galena","Magnetite","Copper pyrite ȭ"],"a":3},{"q":"Which of the following elements has electronic","o":["Oxygen","Hydrogen 1𝑠𝑠22𝑠𝑠22𝑝𝑝𝑥𝑥12𝑝𝑝𝑦𝑦12𝑝𝑝𝑧𝑧1","Nitrogen","Fluorine"],"a":2},{"q":"Which of the following oxides of nitrogen is called laughing gas?","o":["Nitric oxide","Nitrous oxide","Dinitrogen trioxide","Dinitrogen pentoxide"],"a":1},{"q":"Which of the following has highest bond energy?","o":[", O −O","S −S","Se −Se","Te −Te"],"a":1},{"q":"Which of the following has the highest molar","o":["[Pt(NH3)6]Cl4 electrical conductance in aqueous solution?","[Pt˙ (NH3)5Cl]Cl3","[Pt(NH3)4Cl2]Cl2","[Pt(NH3)3Cl3]Cl"],"a":0},{"q":"(D) None of these","o":["1-chloro-2-methyl butane","1-chloroisopentane","1-chloro-3-methyl butane CH3 −CH −CH2 −CH2Cl","None of these"],"a":0},{"q":"an is example of which of the following types of reaction?","o":["Electrophilic substitution","Nucleophilic substitution","Both","None of these"],"a":1}]},{"year":2024,"subject":"English","qs":[{"q":"Raju has helped Usha. (Choose the correct pasive voice)","o":["Usha has been helped by Raju.","Usha was help by Raju.","Usha has been helping by Raju.","Raju is helping Usha."],"a":0},{"q":"The college foundation day was cancelled as ____________ political workers tried to forcibly enter the campus.","o":["some","little","the few","the some"],"a":0},{"q":"Ranjan was accused ___________ theft.","o":["of","to","from","in"],"a":0},{"q":"The and bride bridegroom the ______________________ similar wearing colour outfits.","o":["was","has","were","have"],"a":2},{"q":"The builder finished the work in one week. (Choose the correct negative sentence)","o":["The builder had not finished the work in one week.","The builder did not finished the work in one week.","The builder did not finish the work in one weak.","The builder was not finish the work in one week."],"a":2},{"q":"I can help you _______ you stick to your words.","o":["as","but","if","so"],"a":2},{"q":"Radha is very _______","o":["talky","talking","talk","talkative"],"a":3},{"q":"Chose the odd one out:","o":["Jacket","Shirt","Shoes","coat"],"a":2},{"q":"Jitendra works at the new office building, __________ ?","o":["isn't he","doesn't he","doesn't it","hasn't he"],"a":1},{"q":"Choose the correct meaning of \"At the eleventh hour\":","o":["late","too early","immediate","at the last moment"],"a":3}]},{"year":2024,"subject":"Physics","qs":[{"q":"The dimensional formula of intensity of electric","o":["|𝑀𝑀𝑀𝑀𝑇𝑇2𝐴𝐴−1|","|𝑀𝑀𝑀𝑀𝑇𝑇−3𝐴𝐴−1| field is","|𝑀𝑀𝑀𝑀𝑇𝑇−3𝐴𝐴|","|𝑀𝑀𝐿𝐿2𝑇𝑇−3𝐴𝐴−1|"],"a":1},{"q":"Number of electrons present in 8 coulomb","o":["5 × 1019","2.5 × 1019 negative charge is","12.8 × 1019","1.6 × 1019"],"a":0},{"q":"Two equal and opposite charges of 5 coulomb are kept mutually at a distance of 5.0 cm . The","o":["5 × 10−2 coulomb-metre electric dipole moment of the system is","25 × 10−2 coulomb-metre","1 coulomb-metre","zero 5"],"a":1},{"q":"On moving from the surface of a charged metallic sphere to the centre of the sphere, the electric field","o":["decreases","increases","remains same as at the surface","zero at all places"],"a":0},{"q":"n electric dipoles are situated in a closed surface. Total electric flux coming out from closed","o":["𝑞𝑞/𝜖𝜖0","2𝑞𝑞/𝜖𝜖0 surface will be","𝑛𝑛𝑛𝑛/𝜖𝜖0","Zero"],"a":3},{"q":"An electron is accelerated to 5 volt potential difference. The energy gained by the electron will be","o":["5 joule","5 eV","5 erg","5 watt"],"a":1},{"q":"The relation between electric field (E) and","o":["𝐸𝐸= −ቀ 𝑑𝑑𝑑𝑑 𝑑𝑑𝑑𝑑 electric potential (V) is","𝐸𝐸= −ቀ 𝑑𝑑⋅𝑉𝑉ቁ 𝑑𝑑𝑑𝑑ቁ","𝐸𝐸= ቀ 𝑑𝑑𝑑𝑑 𝑑𝑑𝑑𝑑","𝐸𝐸= ቀ 𝑑𝑑𝑑𝑑ቁ 𝑑𝑑𝑑𝑑ቁ"],"a":0},{"q":"The electrostatic energy of the system made by two electric dipoles kept at a distance ' r ' is","o":["𝑟𝑟2","𝑟𝑟−3 proportional to","𝑟𝑟4","none of these 'r'"],"a":1},{"q":"Picofarad is the unit of","o":["electric charge","intensity of electric field","electric capacity.","electric flux"],"a":2},{"q":"Capacity of any condenser does not depend upon","o":["shape of plates","size of plates","charges on plates","distance between plates"],"a":2}]},{"year":2025,"subject":"Biology","qs":[{"q":"By which of the following is sugarcane sown ?","o":["Tubers","Cutting of stems","Bulbs","Seeds ?"],"a":1},{"q":"Which of the following is the period between birth and death?","o":["Life cycle","Lifẹ span","Birth rate","Propagation"],"a":0},{"q":"Sertoli cells are controlled by which of the following hormones?","o":["LH","FSH","Prolactin","GH"],"a":1},{"q":"Which of the following cannot pass through placenta ?","o":["Alcohol","Fatty acids","Iron","Maternal antibodies"],"a":3},{"q":"Which of the following is an important factor in the formation of new species?","o":["Isolation","Mutation","Variation","Competition"],"a":0},{"q":"The opening of which of the following is known as blastopore ?","o":["Gastrula","Morula","Blastula","Neural"],"a":0},{"q":"Which of the following is a correct pair ?","o":["𝐺𝐺≡𝑇𝑇","C=G","𝐺𝐺≡𝐶𝐶","𝐴𝐴≡𝑇𝑇"],"a":0},{"q":"Which of the following is a soluble RNA ?","o":["m-RNA","r-RNA","c-RNA","t-RNA"],"a":3},{"q":"By which of the following bonds are the nucleotides of DNA attached ?","o":["Hydrogen","Covalent","Electrovalent","All of these"],"a":0},{"q":"Which of the following is an example of analogous organs ?","o":["Wings of birds and butterfly","Tail of dog and cat","Wing of bat and hand of man","All of these"],"a":3}]},{"year":2025,"subject":"Chemistry","qs":[{"q":"Which of the following adsorptions forms multimolecular layer ?","o":["Physical adsorption","Chemical adsorption","Both","None of these"],"a":0},{"q":"Impurities present in an ore are called","o":["Flux","Gangue","Alloy","Slag"],"a":1},{"q":"The process of smelting involves reduction of metal oxide with","o":["Al","C","Mg","S"],"a":1},{"q":"Lutetium (Lu) is","o":["a transition element","a lanthanide","an actinide ҕ","a p-block element"],"a":1},{"q":"Elements of which atomic numbers belong to 3d transition series ?","o":["22 to 30","21 to 30","21 to 31","21 to 29 3d"],"a":1},{"q":"The process of purification of metal represented 1675 𝐾𝐾𝑇𝑇𝑇𝑇+ 2𝐼𝐼2 773 𝐾𝐾𝑇𝑇𝑇𝑇𝑇𝑇4 → → 𝑇𝑇𝑇𝑇+ 2𝐼𝐼2 by the following equation is called","o":["Cupellation","Poling","Van Arkel","Zone refining 𝑇𝑇𝑇𝑇+ 2𝐼𝐼2 1675 𝐾𝐾𝑇𝑇𝑇𝑇+ 2𝐼𝐼2 773 𝐾𝐾𝑇𝑇𝑇𝑇𝑇𝑇4 → →"],"a":2},{"q":"Which of the following metals is not obtained by electrolysis ?","o":["Na","Mg","Al","Fe"],"a":3},{"q":"Which of the following oxides is paramagnetic ?","o":["𝐶𝐶𝐶𝐶2","𝐶𝐶𝐶𝐶𝐶𝐶2","𝑆𝑆𝑆𝑆2","𝑆𝑆𝑆𝑆𝑆𝑆2"],"a":1},{"q":"Which of the following ions is diamagnetic?","o":["𝐶𝐶𝐶𝐶2+","𝑉𝑉2+","𝑆𝑆𝑆𝑆3+","𝑇𝑇𝑇𝑇3+"],"a":2},{"q":"The electronic configuration of copper (Z=29) is","o":["[𝐴𝐴𝐴𝐴]3𝑑𝑑94𝑠𝑠2","[𝐴𝐴𝐴𝐴]3𝑑𝑑104𝑠𝑠1","[𝐴𝐴𝐴𝐴]3𝑑𝑑84𝑠𝑠2","[𝐴𝐴𝐴𝐴]3𝑑𝑑104𝑠𝑠2"],"a":1}]},{"year":2025,"subject":"English","qs":[{"q":"Madhav is good ________ English.","o":["in","on","at","with"],"a":2},{"q":"The behaved in a __________ manner.","o":["friendly","manly","sickly","hardly"],"a":0},{"q":"Choose the correct sentence :","o":["Sangita is far beautiful than her friend","Sangita is far more beautiful than her friend","Sangita is far most beautiful than her friend","Sangita is far the most beautiful than her friend"],"a":1},{"q":"A lot of energy _________ wasted on finding the dog.","o":["was","were","can","will"],"a":0},{"q":"The work was done ________ haste.","o":["at","of","by","in"],"a":3},{"q":"Choose the correct spelling :","o":["Harmoney","Harmony","Hermoney","Hurmeny"],"a":1},{"q":"_______________ before you leap.","o":["Look","To look","Looking","Looked"],"a":0},{"q":"It remains a ___________ open question.","o":["complete","to complete","completely","complitely"],"a":2},{"q":"____________ rose has a thorn.","o":["Every","Either","None","Neither"],"a":0},{"q":"__________doesn't know you?","o":["What","When","Who","Where"],"a":2}]},{"year":2025,"subject":"Physics","qs":[{"q":"are kept at a distance of 1 metre in air. The electric potential energy of the system will be:","o":["1 joule","1 eV 1𝜇𝜇𝜇𝜇","9 × 10−3 joule","zero 1 Ȯә"],"a":2},{"q":"Which one of the following is unit of capacity","o":["coulomb","ampere","volt","coulomb/volt"],"a":3},{"q":"Capacity of any condenser does not depend upon","o":["shape of plates","size of plates","charges on plates","distance between plates"],"a":2},{"q":"The electric field on the outer surface of a charged conductor is","o":["parallel to the surface","perpendicular to the surface","at 45∘ angle to the surface","zero"],"a":1},{"q":"If a conductor is placed in an external electric field, the field inside the conductor will be:","o":["zero","equal to the external field","twice the external field","half the external field"],"a":0},{"q":"Which of the following statements is true opposite sign?","o":["The potential energy is always negative","The potential energy is always positive","The potential energy can be either positive or negative","The potential energy is zero"],"a":0},{"q":"Gauss's law states that the electric flux through a closed surface is","o":["proportional to the charge enclosed","inversely charge proportional the to enclosed","zero","proportional to the square of the charge enclosed"],"a":0},{"q":"Which of the following laws is based on the principle of energy conservation?","o":["Ampere's law","Faraday's law of electrolysis","Lenz's law","None of these"],"a":2},{"q":"In a step up transformer the value of current in secondary coil in comparison to primary coil is :","o":["Equal","Less","More","There is no relation"],"a":1},{"q":"When ammeter an is its shunted then measurement limit","o":["increases","decreases","remains unchanged","none of these"],"a":0}]}]};
 
-      /* ================= स्थिति (state) ================= */
-      var state = {
-        user: null,
-        testsGiven: 12,
-        accSum: 68 * 12, accCount: 12,
-        myScore: 0, myAnswered: 0, myCorrect: 0,
-        lastResult: null,
-        test: null
+      /* ================= जानकारी पेज ================= */
+      var PAGES = {
+        about: {
+          title: "हमारे बारे में",
+          html: "<h3>अभ्यास केंद्र क्या है?</h3>" +
+            "<p>अभ्यास केंद्र <b>बिहार बोर्ड (BSEB) कक्षा 9 से 12</b> के छात्रों के लिए बना मुफ़्त अभ्यास मंच है। यहाँ मॉक टेस्ट, विषयवार टेस्ट, पूर्ण लंबाई टेस्ट और पिछले वर्षों के प्रश्न (PYQ) क्विज़ के रूप में मिलते हैं — हर प्रश्न के साथ सही उत्तर, ताकि गलती वहीं सुधर जाए।</p>" +
+            "<h3>प्रश्न कहाँ से आते हैं?</h3>" +
+            "<p>कक्षा 12 के विषयवार टेस्ट और पूर्ण लंबाई टेस्ट बिहार बोर्ड के प्रश्न-बैंक के असली प्रश्नों से बनते हैं। कक्षा 12 के PYQ सेक्शन में 2023–2025 के पिछले वर्षों के असली प्रश्न हैं। कक्षा 9–11 के पेपर PYQ पैटर्न पर आधारित अभ्यास पेपर हैं, जो पेज पर साफ़ तौर पर लिखे गए हैं।</p>" +
+            "<h3>हमारा लक्ष्य</h3>" +
+            "<p>रोज़ थोड़ा-थोड़ा अभ्यास ही परीक्षा में सफलता की कुंजी है। हम चाहते हैं कि हर छात्र — चाहे वह किसी भी शहर या गाँव से हो — बिना पैसे खर्च किए परीक्षा जैसे माहौल में अभ्यास कर सके।</p>"
+        },
+        contact: {
+          title: "संपर्क करें",
+          html: "<h3>हमसे संपर्क करें</h3>" +
+            "<p>कोई प्रश्न, सुझाव या किसी प्रश्न में गलती दिखे — हमें ईमेल करें:</p>" +
+            "<p><b>ईमेल:</b> <a href='mailto:anilx576@hotmail.com' style='color:var(--blue);'>anilx576@hotmail.com</a></p>" +
+            "<p>ईमेल में अपना नाम, कक्षा और टेस्ट का नाम ज़रूर लिखें, ताकि हम जल्दी मदद कर सकें। आम तौर पर 2–3 दिनों में जवाब मिल जाता है।</p>" +
+            "<h3>गलत प्रश्न की सूचना</h3>" +
+            "<p>अगर किसी प्रश्न का उत्तर गलत लगे, तो टेस्ट का नाम और प्रश्न नंबर लिखकर ऊपर दिए ईमेल पर भेजें। जाँच के बाद प्रश्न ठीक कर दिया जाएगा।</p>"
+        },
+        privacy: {
+          title: "गोपनीयता नीति (Privacy Policy)",
+          html: "<p class='muted'>अंतिम अद्यतन: 5 दिसंबर 2026</p>" +
+            "<h3>हम कौन-सी जानकारी लेते हैं?</h3>" +
+            "<ul><li><b>खाता जानकारी:</b> लॉगिन के लिए आपका नाम और ईमेल पता (Google या ईमेल/पासवर्ड से)। पासवर्ड हमारे पास नहीं रहता — वह सुरक्षित लॉगिन सेवा (Firebase Authentication) द्वारा संभाला जाता है।</li>" +
+            "<li><b>टेस्ट जानकारी:</b> दिए गए टेस्ट, स्कोर, सही/गलत उत्तर और सटीकता — ताकि आपका डैशबोर्ड, इतिहास और लीडरबोर्ड बन सके।</li></ul>" +
+            "<h3>जानकारी का उपयोग किसलिए होता है?</h3>" +
+            "<ul><li>आपकी प्रगति, रिवीजन सूची और रैंक दिखाने के लिए।</li><li>लीडरबोर्ड पर आपका नाम और स्कोर दिखाने के लिए (सिर्फ़ लॉगिन किए छात्रों का)।</li><li>सेवा सुधारने के लिए।</li></ul>" +
+            "<h3>जानकारी किसके साथ साझा होती है?</h3>" +
+            "<p>हम आपकी जानकारी <b>किसी तीसरे पक्ष को बेचते नहीं</b> और विज्ञापन के लिए उपयोग नहीं करते। लॉगिन और स्कोर रखने के लिए Google Firebase सेवा का उपयोग होता है, जो अपनी सुरक्षा नीतियों के अनुसार डेटा संभालती है।</p>" +
+            "<h3>आपके अधिकार</h3>" +
+            "<ul><li>आप कभी भी लॉगआउट कर सकते हैं।</li><li>अपना खाता या स्कोर हटवाना हो तो <a href='mailto:anilx576@hotmail.com' style='color:var(--blue);'>anilx576@hotmail.com</a> पर ईमेल करें — अनुरोध पर डेटा हटा दिया जाएगा।</li></ul>" +
+            "<h3>बच्चों की सुरक्षा</h3>" +
+            "<p>यह सेवा स्कूली छात्रों के लिए है। हम छात्रों से सिर्फ़ वही जानकारी लेते हैं जो अभ्यास के लिए ज़रूरी है — कोई पता, फ़ोन नंबर या भुगतान जानकारी नहीं ली जाती।</p>"
+        },
+        terms: {
+          title: "नियम व शर्तें (Terms)",
+          html: "<p class='muted'>अंतिम अद्यतन: 5 दिसंबर 2026</p>" +
+            "<h3>सेवा का उपयोग</h3>" +
+            "<ul><li>अभ्यास केंद्र का उपयोग सिर्फ़ पढ़ाई और परीक्षा की तैयारी के लिए करें।</li><li>खाता बनाते समय सही ईमेल दें; अपना पासवर्ड किसी के साथ साझा न करें।</li></ul>" +
+            "<h3>स्कोर और लीडरबोर्ड</h3>" +
+            "<ul><li>स्कोर आपके खाते से जुड़कर सर्वर पर दर्ज होता है। गलत तरीके से स्कोर बढ़ाने की कोशिश करने पर खाता रोका जा सकता है।</li><li>टेस्ट के प्रश्न अभ्यास के लिए हैं; किसी प्रश्न के उत्तर में त्रुटि हो तो हमें सूचित करें।</li></ul>" +
+            "<h3>सामग्री</h3>" +
+            "<p>प्रश्न बिहार बोर्ड के पाठ्यक्रम और पिछले वर्षों के प्रश्न-पत्रों पर आधारित हैं। अभ्यास पेपरों को आधिकारिक प्रश्न-पत्र न समझें — आधिकारिक जानकारी के लिए बिहार बोर्ड की वेबसाइट देखें।</p>" +
+            "<h3>सेवा में बदलाव</h3>" +
+            "<p>हम समय-समय पर टेस्ट और सुविधाएँ जोड़ या बदल सकते हैं। सेवा मुफ़्त है और 'जैसी है' के आधार पर दी जाती है।</p>"
+        }
+      };
+
+      /* ================= भाषा (हिंदी / English) ================= */
+      var I18N = {
+        en: {
+          nav_dash: "Dashboard", nav_mock: "Mock Tests", nav_pyq: "PYQ Papers",
+          nav_revision: "Wrong-Question Revision", nav_result: "Result", nav_history: "Past Results",
+          nav_board: "Leaderboard", nav_profile: "Profile",
+          dash_sub: "Start today's practice and strengthen your preparation. The numbers below come only from tests you have taken.",
+          stat_tests: "Tests Taken", stat_acc: "Average Accuracy", stat_streak: "Practice Streak", stat_rank: "My Rank",
+          subj_progress: "Subject-wise Progress",
+          subj_progress_sub: "All Class 9–12 subjects — percentages come from your own answers. A subject you have not attempted shows 0%.",
+          today_test: "Today's Test",
+          mock_sub: "+2 marks for a correct answer, −0.5 for a wrong one. Every test auto-saves — even after changing pages or refreshing, you can resume where you left off."
+        },
+        hi: {
+          nav_dash: "डैशबोर्ड", nav_mock: "मॉक टेस्ट", nav_pyq: "PYQ पेपर",
+          nav_revision: "गलत प्रश्न रिवीजन", nav_result: "रिज़ल्ट", nav_history: "पुराने रिज़ल्ट",
+          nav_board: "लीडरबोर्ड", nav_profile: "प्रोफ़ाइल",
+          dash_sub: "आज का अभ्यास शुरू करें और अपनी तैयारी को मज़बूत बनाएँ। नीचे के आँकड़े सिर्फ़ आपके दिए गए टेस्टों से बनते हैं।",
+          stat_tests: "दिए गए टेस्ट", stat_acc: "औसत सटीकता", stat_streak: "लगातार अभ्यास", stat_rank: "मेरी रैंक",
+          subj_progress: "विषयवार प्रगति",
+          subj_progress_sub: "कक्षा 9–12 के सभी विषय — प्रतिशत आपके उत्तरों से बनता है। जिस विषय का टेस्ट नहीं दिया, वह 0% दिखेगा।",
+          today_test: "आज का टेस्ट",
+          mock_sub: "सही उत्तर पर +2 अंक, गलत पर −0.5 अंक। हर टेस्ट अपने आप सेव होता रहता है — पेज बदलने या refresh होने पर भी वहीं से फिर शुरू कर सकते हैं।"
+        }
       };
 
       var $ = function (id) { return document.getElementById(id); };
@@ -757,51 +1060,602 @@
         var t = $("toast");
         t.textContent = msg;
         t.classList.add("show");
-        setTimeout(function () { t.classList.remove("show"); }, 2600);
+        setTimeout(function () { t.classList.remove("show"); }, 2800);
       }
-
       function fmtTime(sec) {
+        sec = Math.max(0, Math.round(sec));
         var m = Math.floor(sec / 60), s = sec % 60;
         return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
       }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
 
-      /* ================= लॉगिन ================= */
-      function doLogin(name, email) {
-        state.user = { name: name || "छात्र", email: email || "" };
+      /* ================= स्थायी स्थिति (इस सत्र के लिए) ================= */
+      var store = {
+        get: function (k, d) {
+          try { var v = sessionStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+        },
+        set: function (k, v) {
+          try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+        },
+        del: function (k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+      };
+
+      var ALL_SUBJECTS = ["हिंदी", "अंग्रेज़ी", "गणित", "विज्ञान", "सामाजिक विज्ञान",
+        "भौतिकी", "रसायन विज्ञान", "जीव विज्ञान", "इतिहास", "राजनीति विज्ञान", "भूगोल",
+        "समाजशास्त्र", "मनोविज्ञान", "दर्शनशास्त्र", "गृह विज्ञान", "लेखाशास्त्र",
+        "व्यवसाय अध्ययन", "अर्थशास्त्र", "उद्यमिता", "संगीत"];
+
+      var state = {
+        user: null,          /* {name, email, uid, demo} */
+        lang: "hi",
+        profile: store.get("ak_profile", { goal: "बिहार बोर्ड — कक्षा 10 (मैट्रिक)" }),
+        history: store.get("ak_history", []),        /* [{title, subject, date, ts, score, max, correct, wrong, skipped, acc, used, total}] */
+        wrong: store.get("ak_wrong", []),            /* [{q, options, answer, exp, subject}] */
+        subjStats: store.get("ak_subj", {}),         /* subject -> {answered, correct} */
+        days: store.get("ak_days", []),              /* ["2026-12-5", ...] */
+        lastResult: store.get("ak_last", null),
+        test: null,
+        boardRows: null,
+        myRank: 0
+      };
+
+      function persistProgress() {
+        store.set("ak_profile", state.profile);
+        store.set("ak_history", state.history.slice(-60));
+        store.set("ak_wrong", state.wrong.slice(-200));
+        store.set("ak_subj", state.subjStats);
+        store.set("ak_days", state.days);
+        store.set("ak_last", state.lastResult);
+      }
+
+      /* ================= Firebase (Hum Tum Padhe वाला ही प्रोजेक्ट) ================= */
+      var firebaseConfig = {
+        apiKey: "AIzaSyAxWXpA3u1XlnVgk525Zd0y7q8TYlbDU0U",
+        authDomain: "test-e52b3.firebaseapp.com",
+        projectId: "test-e52b3",
+        storageBucket: "test-e52b3.firebasestorage.app",
+        messagingSenderId: "292243195412",
+        appId: "1:292243195412:web:f7ff2b59d034ea29f0c901",
+        measurementId: "G-DVE502YPQ0"
+      };
+      var fbAuth = null, fbDb = null, fbUser = null, fbReady = false, fbFailed = false, boardUnsub = null;
+
+      function fbErrMsg(err) {
+        var code = err && err.code ? String(err.code) : "";
+        if (code.indexOf("unauthorized-domain") >= 0) return "Google login इस वेबसाइट के लिए अभी चालू नहीं है — कृपया ईमेल और पासवर्ड से लॉगिन करें।";
+        if (code.indexOf("user-not-found") >= 0 || code.indexOf("wrong-password") >= 0 || code.indexOf("invalid-credential") >= 0) return "ईमेल या पासवर्ड गलत है। फिर से जाँचकर लिखें, या 'पासवर्ड भूल गए?' से नया पासवर्ड बनाएँ।";
+        if (code.indexOf("email-already-in-use") >= 0) return "इस ईमेल से खाता पहले से बना है — कृपया लॉगिन करें।";
+        if (code.indexOf("weak-password") >= 0) return "पासवर्ड कम से कम 6 अक्षरों का रखें।";
+        if (code.indexOf("invalid-email") >= 0) return "कृपया सही ईमेल लिखें।";
+        if (code.indexOf("popup-closed") >= 0 || code.indexOf("cancelled-popup") >= 0) return "Google लॉगिन खिड़की बंद हो गई — फिर से कोशिश करें।";
+        if (code.indexOf("network") >= 0) return "इंटरनेट कनेक्शन में दिक्कत है — जाँचकर फिर कोशिश करें।";
+        if (code.indexOf("too-many-requests") >= 0) return "बहुत बार कोशिश हो गई — थोड़ी देर बाद फिर प्रयास करें।";
+        return "कुछ गड़बड़ हो गई — कृपया फिर से कोशिश करें।";
+      }
+
+      function fbInit() {
+        try {
+          if (typeof firebase === "undefined" || !firebase.initializeApp) throw new Error("sdk");
+          if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          fbAuth.onAuthStateChanged(function (user) {
+            fbUser = user || null;
+            fbReady = true; fbFailed = false;
+            if (fbUser && !state.user) {
+              enterApp({
+                name: fbUser.displayName || nameFromEmail(fbUser.email),
+                email: fbUser.email || "",
+                uid: fbUser.uid, demo: false
+              });
+            }
+            fbWatchBoard();
+          }, function () { fbFailed = true; renderLeaderboard(); });
+          setTimeout(function () { if (!fbReady) { fbFailed = true; renderLeaderboard(); } }, 9000);
+          setTimeout(function () { fbWatchBoard(); }, 1500);
+        } catch (e) {
+          fbFailed = true;
+        }
+      }
+
+      function nameFromEmail(email) {
+        if (!email) return "छात्र";
+        var p = email.split("@")[0].replace(/[._-]+/g, " ").trim();
+        return p ? p.charAt(0).toUpperCase() + p.slice(1) : "छात्र";
+      }
+
+      /* लीडरबोर्ड: Firestore "scores" — हर छात्र के सभी टेस्ट जोड़कर रैंक */
+      function fbWatchBoard() {
+        if (!fbDb || boardUnsub) return;
+        try {
+          boardUnsub = fbDb.collection("scores").orderBy("tsMs", "desc").limit(300).onSnapshot(function (snap) {
+            var byUser = {};
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              var key = d.uid && d.uid !== "guest-local" ? "u:" + d.uid : "n:" + (d.name || "विद्यार्थी");
+              if (!byUser[key]) byUser[key] = { name: d.name || "विद्यार्थी", uid: d.uid || "", right: 0, total: 0 };
+              byUser[key].right += (d.right || 0);
+              byUser[key].total += (d.total || 0);
+              if (d.name) byUser[key].name = d.name;
+            });
+            var rows = [];
+            for (var k in byUser) {
+              var r = byUser[k];
+              r.acc = r.total ? Math.round((r.right / r.total) * 100) : 0;
+              rows.push(r);
+            }
+            rows.sort(function (a, b) { return b.right - a.right || b.acc - a.acc; });
+            state.boardRows = rows;
+            fbFailed = false;
+            renderLeaderboard();
+            renderDashboard();
+          }, function () {
+            fbFailed = true; boardUnsub = null;
+            renderLeaderboard();
+          });
+        } catch (e) { fbFailed = true; renderLeaderboard(); }
+      }
+
+      function fbSaveScore(entry) {
+        if (!fbDb || !fbUser) return;
+        var payload = {
+          name: entry.name, right: entry.right, total: entry.total, pct: entry.pct,
+          label: entry.label, level: "", tsMs: entry.ts, date: entry.date, uid: fbUser.uid
+        };
+        fbDb.collection("scores").add(payload).then(function () {
+          if (!boardUnsub) fbWatchBoard();
+        }).catch(function () {});
+      }
+
+      /* ================= लॉगिन / साइन अप ================= */
+      var authMode = "login";
+      function setAuthMode(mode) {
+        authMode = mode;
+        $("tabLogin").classList.toggle("active", mode === "login");
+        $("tabSignup").classList.toggle("active", mode === "signup");
+        $("nameField").style.display = mode === "signup" ? "block" : "none";
+        $("forgotRow").style.display = mode === "signup" ? "none" : "block";
+        $("authTitle").textContent = mode === "signup" ? "नया खाता बनाएँ" : "लॉगिन करें";
+        $("authHint").textContent = mode === "signup"
+          ? "नाम, ईमेल और पासवर्ड लिखकर अपना छात्र खाता बनाएँ — फिर आप टेस्ट देकर लीडरबोर्ड पर आ सकेंगे।"
+          : "अपने खाते से लॉगिन करके अभ्यास जारी रखें। नया खाता बनाना हो तो ऊपर \"नया खाता बनाएँ\" चुनें।";
+        $("authSubmitBtn").textContent = mode === "signup" ? "खाता बनाएँ" : "लॉगिन करें";
+        $("googleBtnText").textContent = mode === "signup" ? "Google से खाता बनाएँ" : "Google से लॉगिन करें";
+        $("loginPass").setAttribute("autocomplete", mode === "signup" ? "new-password" : "current-password");
+        showAuthMsg("", "");
+      }
+      function showAuthMsg(err, ok) {
+        var e = $("loginError"), o = $("loginOk");
+        e.textContent = err || ""; e.classList.toggle("show", !!err);
+        o.textContent = ok || ""; o.classList.toggle("show", !!ok);
+      }
+      $("tabLogin").addEventListener("click", function () { setAuthMode("login"); });
+      $("tabSignup").addEventListener("click", function () { setAuthMode("signup"); });
+
+      function enterApp(user) {
+        state.user = user;
         $("loginView").style.display = "none";
+        $("pageView").style.display = "none";
         $("appView").classList.add("show");
-        $("topUserName").textContent = state.user.name;
-        $("topAvatar").textContent = state.user.name.charAt(0);
-        $("dashGreeting").textContent = "नमस्ते, " + state.user.name + "!";
-        $("profName").value = state.user.name;
-        $("profEmail").value = state.user.email;
+        $("topUserName").textContent = user.name;
+        $("topAvatar").textContent = user.name.charAt(0);
+        $("demoChip").style.display = user.demo ? "inline-block" : "none";
+        $("dashGreeting").textContent = (state.lang === "en" ? "Hello, " : "नमस्ते, ") + user.name + "!";
+        $("profName").value = user.name;
+        $("profEmail").value = user.email || (user.demo ? "डेमो मोड — बिना खाते के" : "");
+        $("profGoal").value = state.profile.goal || "बिहार बोर्ड — कक्षा 10 (मैट्रिक)";
+        renderDashboard();
+        renderLists();
+        updateResumeBanners();
+        updateWrongBadge();
+        renderRevision();
+        renderHistory();
+        renderLeaderboard();
+        if (state.lastResult) renderResult();
         switchView("dashboard");
-        toast("लॉगिन सफल — स्वागत है, " + state.user.name + "!");
+        if (!user.demo) toast("स्वागत है, " + user.name + "!");
       }
 
       $("googleLoginBtn").addEventListener("click", function () {
-        doLogin("छात्र", "");
+        if (!fbAuth) { showAuthMsg("Google लॉगिन अभी जुड़ नहीं पाया — कृपया ईमेल और पासवर्ड से " + (authMode === "signup" ? "खाता बनाएँ।" : "लॉगिन करें।"), ""); return; }
+        var provider = new firebase.auth.GoogleAuthProvider();
+        fbAuth.signInWithPopup(provider).catch(function (err) { showAuthMsg(fbErrMsg(err), ""); });
       });
 
       $("loginForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var email = $("loginEmail").value.trim();
         var pass = $("loginPass").value;
-        var err = $("loginError");
-        if (!email || email.indexOf("@") < 0 || email.indexOf(".") < 0) {
-          err.textContent = "कृपया सही ईमेल लिखें।";
-          err.classList.add("show");
+        var name = $("loginName").value.trim();
+        if (!email || email.indexOf("@") < 0 || email.indexOf(".") < 0) { showAuthMsg("कृपया सही ईमेल लिखें।", ""); return; }
+        if (authMode === "signup" && !name) { showAuthMsg("कृपया अपना नाम लिखें।", ""); return; }
+        if (!pass || pass.length < 6) { showAuthMsg("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", ""); return; }
+        showAuthMsg("", "");
+        if (!fbAuth) {
+          /* Firebase न जुड़े तो इस डिवाइस पर स्थानीय प्रवेश (स्कोर सर्वर पर नहीं जाएगा) */
+          enterApp({ name: authMode === "signup" ? name : nameFromEmail(email), email: email, uid: "", demo: false });
+          toast("स्थानीय लॉगिन हो गया — सर्वर से जुड़ने पर स्कोर लीडरबोर्ड पर भी दिखेगा।");
           return;
         }
-        if (!pass || pass.length < 4) {
-          err.textContent = "पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।";
-          err.classList.add("show");
-          return;
+        if (authMode === "signup") {
+          fbAuth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
+            if (cred.user && cred.user.updateProfile) cred.user.updateProfile({ displayName: name }).catch(function () {});
+            enterApp({ name: name, email: email, uid: cred.user ? cred.user.uid : "", demo: false });
+          }).catch(function (err) { showAuthMsg(fbErrMsg(err), ""); });
+        } else {
+          fbAuth.signInWithEmailAndPassword(email, pass).then(function (cred) {
+            enterApp({
+              name: (cred.user && cred.user.displayName) || nameFromEmail(email),
+              email: email, uid: cred.user ? cred.user.uid : "", demo: false
+            });
+          }).catch(function (err) { showAuthMsg(fbErrMsg(err), ""); });
         }
-        err.classList.remove("show");
-        var namePart = email.split("@")[0].replace(/[._-]+/g, " ").trim();
-        var name = namePart ? namePart.charAt(0).toUpperCase() + namePart.slice(1) : "छात्र";
-        doLogin(name, email);
+      });
+
+      /* पासवर्ड रीसेट */
+      $("forgotBtn").addEventListener("click", function () {
+        $("resetEmail").value = $("loginEmail").value.trim();
+        $("resetError").classList.remove("show");
+        $("resetOk").classList.remove("show");
+        $("resetModal").classList.add("show");
+      });
+      $("cancelResetBtn").addEventListener("click", function () { $("resetModal").classList.remove("show"); });
+      $("sendResetBtn").addEventListener("click", function () {
+        var email = $("resetEmail").value.trim();
+        var err = $("resetError"), ok = $("resetOk");
+        err.classList.remove("show"); ok.classList.remove("show");
+        if (!email || email.indexOf("@") < 0) { err.textContent = "कृपया सही ईमेल लिखें।"; err.classList.add("show"); return; }
+        if (!fbAuth) { err.textContent = "रीसेट सेवा अभी जुड़ नहीं पाई — थोड़ी देर बाद फिर कोशिश करें।"; err.classList.add("show"); return; }
+        fbAuth.sendPasswordResetEmail(email).then(function () {
+          ok.textContent = "पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है। ईमेल खोलकर नया पासवर्ड बनाएँ।";
+          ok.classList.add("show");
+        }).catch(function (e2) {
+          err.textContent = fbErrMsg(e2);
+          err.classList.add("show");
+        });
+      });
+
+      /* डेमो टेस्ट (बिना लॉगिन) */
+      $("demoBtn").addEventListener("click", function () {
+        enterApp({ name: "मेहमान छात्र", email: "", uid: "", demo: true });
+        var t = buildMixedTest("डेमो टेस्ट — कक्षा 12 प्रश्न-बैंक झलक", ["भौतिकी", "रसायन विज्ञान", "जीव विज्ञान", "इतिहास", "हिंदी"], 10);
+        startTest(t);
+        toast("डेमो टेस्ट शुरू — लॉगिन करने पर स्कोर सेव होगा।");
+      });
+
+      /* ================= टेस्ट बनाना ================= */
+      function normQ(q, subject) {
+        return { q: q.q, options: q.o ? q.o.slice() : q.options.slice(), answer: (q.a !== undefined ? q.a : q.answer), exp: q.exp || "", subject: subject || q.subject || "" };
+      }
+      function bankSubject(hi) {
+        if (!BANK) return null;
+        for (var i = 0; i < BANK.subjects.length; i++) if (BANK.subjects[i].hi === hi) return BANK.subjects[i];
+        return null;
+      }
+      function shuffled(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+        return a;
+      }
+      /* ============ अध्यायवार विभाजन — हर विषय के अध्याय और उनमें आने वाले प्रश्न-बैंक प्रश्न (क्रमांक) ============ */
+      var CHAPTERS = {
+        "अंग्रेज़ी": [
+          { "n": "The Last Lesson", "i": [2] },
+          { "n": "Lost Spring", "i": [4, 5] },
+          { "n": "The Rattrap", "i": [6] },
+          { "n": "Going Places", "i": [3] },
+          { "n": "A Thing of Beauty", "i": [1, 8, 9] },
+          { "n": "The Third Level", "i": [0] },
+          { "n": "The Enemy", "i": [7] }
+        ],
+        "अर्थशास्त्र": [
+          { "n": "राष्ट्रीय आय का लेखांकन", "i": [3, 8] },
+          { "n": "मुद्रा और बैंकिंग", "i": [1, 2] },
+          { "n": "सरकारी बजट और अर्थव्यवस्था", "i": [5, 6, 7] },
+          { "n": "भुगतान संतुलन", "i": [0] },
+          { "n": "ग्रामीण विकास व रोजगार", "i": [4, 9] }
+        ],
+        "इतिहास": [
+          { "n": "ईंटें, मनके तथा अस्थियाँ — हड़प्पा सभ्यता", "i": [8] },
+          { "n": "राजा, किसान और नगर", "i": [7] },
+          { "n": "बंधुत्व, जाति तथा वर्ग", "i": [2] },
+          { "n": "विचारक, विश्वास और इमारतें", "i": [3] },
+          { "n": "मुग़ल दरबार", "i": [1] },
+          { "n": "औपनिवेशिक शहर", "i": [0, 6] },
+          { "n": "महात्मा गांधी और राष्ट्रीय आंदोलन", "i": [4, 5] },
+          { "n": "संविधान का निर्माण", "i": [9] }
+        ],
+        "उद्यमिता": [
+          { "n": "बाज़ार मूल्यांकन", "i": [0, 1] },
+          { "n": "व्यवसाय योजना", "i": [7] },
+          { "n": "उद्यम के प्रकार व स्वरूप", "i": [3, 6] },
+          { "n": "उद्यम प्रबंधन", "i": [2] },
+          { "n": "वित्तीय प्रबंधन व पूंजी", "i": [5, 8] },
+          { "n": "वृद्धि व विपणन", "i": [4, 9] }
+        ],
+        "गणित": [
+          { "n": "संबंध एवं फलन", "i": [9] },
+          { "n": "सारणिक", "i": [3] },
+          { "n": "अवकलज के अनुप्रयोग", "i": [5] },
+          { "n": "समाकलन", "i": [6] },
+          { "n": "अवकल समीकरण", "i": [0, 1] },
+          { "n": "सदिश बीजगणित", "i": [2] },
+          { "n": "त्रि-विमीय ज्यामिति", "i": [7, 8] },
+          { "n": "रैखिक प्रोग्रामन", "i": [4] }
+        ],
+        "गृह विज्ञान": [
+          { "n": "खाद्य व पोषण", "i": [3, 8, 9] },
+          { "n": "गृह प्रबंधन — समय व कार्य", "i": [4, 5] },
+          { "n": "बाल विकास", "i": [6] },
+          { "n": "उपभोक्ता शिक्षा व खाद्य सुरक्षा", "i": [2, 7] },
+          { "n": "संचार व जनसंचार", "i": [0, 1] }
+        ],
+        "जीव विज्ञान": [
+          { "n": "वंशागति व आणविक आधार", "i": [0, 2] },
+          { "n": "विकास (Evolution)", "i": [1] },
+          { "n": "मानव स्वास्थ्य तथा रोग", "i": [6, 8, 9] },
+          { "n": "मानव कल्याण में सूक्ष्मजीव", "i": [3, 5] },
+          { "n": "पारिस्थितिकी व जैव विविधता", "i": [4, 7] }
+        ],
+        "दर्शनशास्त्र": [
+          { "n": "तर्कशास्त्र — निगमन व न्यायवाक्य", "i": [0, 2, 7, 9] },
+          { "n": "जैन दर्शन", "i": [1, 3] },
+          { "n": "बौद्ध दर्शन", "i": [4] },
+          { "n": "सांख्य व योग दर्शन", "i": [6, 8] },
+          { "n": "वेदांत दर्शन", "i": [5] }
+        ],
+        "भूगोल": [
+          { "n": "प्राथमिक क्रियाएँ — कृषि", "i": [0, 4, 8] },
+          { "n": "द्वितीयक व तृतीयक क्रियाएँ", "i": [6, 9] },
+          { "n": "परिवहन तथा संचार", "i": [2, 3, 7] },
+          { "n": "खनिज व ऊर्जा संसाधन", "i": [1] },
+          { "n": "मानव भूगोल व जनसंख्या", "i": [5] }
+        ],
+        "भौतिकी": [
+          { "n": "विद्युत आवेश एवं क्षेत्र", "i": [9] },
+          { "n": "विद्युत धारा", "i": [6] },
+          { "n": "प्रत्यावर्ती धारा", "i": [7] },
+          { "n": "ऊष्मागतिकी", "i": [0, 4] },
+          { "n": "विकिरण तथा द्रव्य की द्वैत प्रकृति", "i": [1] },
+          { "n": "नाभिक", "i": [5] },
+          { "n": "अर्धचालक इलेक्ट्रॉनिकी", "i": [3, 8] },
+          { "n": "संचार व्यवस्था", "i": [2] }
+        ],
+        "मनोविज्ञान": [
+          { "n": "बुद्धि", "i": [4] },
+          { "n": "व्यक्तित्व", "i": [5, 6, 7, 9] },
+          { "n": "अभिवृत्ति व सामाजिक संज्ञान", "i": [0, 1, 3, 8] },
+          { "n": "मनोवैज्ञानिक विकार", "i": [2] }
+        ],
+        "रसायन विज्ञान": [
+          { "n": "विद्युत रसायन", "i": [2, 6] },
+          { "n": "रासायनिक बलगतिकी", "i": [1] },
+          { "n": "उपसहसंयोजन यौगिक", "i": [5] },
+          { "n": "हैलोऐल्केन व हैलोऐरीन", "i": [9] },
+          { "n": "ऐल्डिहाइड व कीटोन", "i": [0] },
+          { "n": "ऐमीन", "i": [3, 4, 8] },
+          { "n": "जैव अणु", "i": [7] }
+        ],
+        "राजनीति विज्ञान": [
+          { "n": "शीत युद्ध व सोवियत विघटन", "i": [3, 7] },
+          { "n": "शक्ति के वैकल्पिक केंद्र व दक्षिण एशिया", "i": [1, 2] },
+          { "n": "अंतर्राष्ट्रीय संगठन", "i": [0] },
+          { "n": "भारत के विदेश संबंध", "i": [5, 9] },
+          { "n": "आपातकाल व क्षेत्रीय आकांक्षाएँ", "i": [4, 6] },
+          { "n": "1991 के आर्थिक सुधार", "i": [8] }
+        ],
+        "लेखाशास्त्र": [
+          { "n": "साझेदारी — आधारभूत व पुनर्गठन", "i": [0, 2] },
+          { "n": "साझेदार का अवकाश व मृत्यु", "i": [3, 6, 9] },
+          { "n": "साझेदारी फर्म का समापन", "i": [4] },
+          { "n": "कंपनी खाते — अंश व ऋणपत्र", "i": [1, 5, 8] },
+          { "n": "वित्तीय विश्लेषण — अनुपात", "i": [7] }
+        ],
+        "व्यवसाय अध्ययन": [
+          { "n": "प्रबंधन के सिद्धांत", "i": [9] },
+          { "n": "संगठन", "i": [3, 4, 6] },
+          { "n": "निर्देशन — संचार व अभिप्रेरणा", "i": [0, 5, 8] },
+          { "n": "विपणन प्रबंधन", "i": [1] },
+          { "n": "वित्तीय बाजार", "i": [7] },
+          { "n": "उपभोक्ता संरक्षण", "i": [2] }
+        ],
+        "संगीत": [
+          { "n": "राग व थाट", "i": [5, 8, 9] },
+          { "n": "ताल", "i": [6] },
+          { "n": "संगीत शब्दावली व गायन शैली", "i": [1, 7] },
+          { "n": "वाद्य व प्रसिद्ध कलाकार", "i": [0, 2, 4] },
+          { "n": "संगीत का इतिहास", "i": [3] }
+        ],
+        "समाजशास्त्र": [
+          { "n": "भारतीय समाज — जाति, परिवार व विविधता", "i": [0, 4, 9] },
+          { "n": "जनसांख्यिकीय संरचना व प्रवास", "i": [3, 8] },
+          { "n": "सामाजिक परिवर्तन — संविधान, शहरीकरण व औद्योगीकरण", "i": [1, 2, 5] },
+          { "n": "सामाजिक असमानता व आंदोलन", "i": [6, 7] }
+        ],
+        "हिंदी": [
+          { "n": "व्याकरण — संधि, समास व शब्द", "i": [1, 6, 7, 8] },
+          { "n": "काव्य खंड — छायावाद व रस", "i": [0, 2, 3] },
+          { "n": "गद्य खंड — नाटक व एकांकी", "i": [4, 5] },
+          { "n": "हिंदी भाषा परिचय", "i": [9] }
+        ]
+      };
+      function buildChapterTest(si, ci) {
+        if (!BANK || !BANK.subjects[si]) return null;
+        var s = BANK.subjects[si];
+        var chs = CHAPTERS[s.hi] || [];
+        var ch = chs[ci];
+        if (!ch || !ch.i.length) return null;
+        var qs = ch.i.map(function (ix) { return normQ(s.qs[ix], s.hi); });
+        qs = shuffled(qs);
+        return { id: "chap-" + si + "-" + ci, title: "अध्यायवार टेस्ट — " + s.hi + " • " + ch.n + " (कक्षा 12)", subject: s.hi, questions: qs, seconds: qs.length * 60 };
+      }
+      function buildSubjectTest(hi) {
+        var s = bankSubject(hi);
+        if (!s) return null;
+        var qs = shuffled(s.qs).map(function (q) { return normQ(q, hi); });
+        return { id: "subj-" + hi, title: "विषयवार टेस्ट — " + hi + " (कक्षा 12)", subject: hi, questions: qs, seconds: qs.length * 60 };
+      }
+      function buildFullTest(streamKey, streamHi, subjects) {
+        var pool = [];
+        subjects.forEach(function (hi) {
+          var s = bankSubject(hi);
+          if (s) s.qs.forEach(function (q) { pool.push(normQ(q, hi)); });
+        });
+        var qs = shuffled(pool).slice(0, 30);
+        return { id: "full-" + streamKey, title: "पूर्ण लंबाई टेस्ट — कक्षा 12 (" + streamHi + ")", subject: "मिश्रित", questions: qs, seconds: qs.length * 60 };
+      }
+      function buildMixedTest(title, subjects, count) {
+        var pool = [];
+        subjects.forEach(function (hi) {
+          var s = bankSubject(hi);
+          if (s) s.qs.forEach(function (q) { pool.push(normQ(q, hi)); });
+        });
+        var qs = shuffled(pool).slice(0, count);
+        return { id: "mixed-" + Date.now(), title: title, subject: "मिश्रित", questions: qs, seconds: qs.length * 60 };
+      }
+      function buildPyqReal(p) {
+        var qs = p.qs.map(function (q) { return normQ(q, p.subject); });
+        var subjHi = { Physics: "भौतिकी", Chemistry: "रसायन विज्ञान", Biology: "जीव विज्ञान", Mathematics: "गणित", English: "अंग्रेज़ी" }[p.subject] || p.subject;
+        return { id: "pyq-" + p.year + "-" + p.subject, title: "कक्षा 12 PYQ " + p.year + " — " + subjHi, subject: subjHi, cls: 12, questions: qs, seconds: qs.length * 60 };
+      }
+      function allTests() {
+        var list = [];
+        MOCK_TESTS.forEach(function (t) {
+          list.push({ id: t.id, title: t.title, subject: t.subject, questions: t.questions.map(function (q) { return normQ(q, t.subject); }), seconds: t.questions.length * 60 });
+        });
+        PYQ_PATTERN.forEach(function (t) {
+          list.push({ id: t.id, title: t.title, subject: "", cls: t.cls, questions: t.questions.map(function (q) { return normQ(q, ""); }), seconds: t.questions.length * 60 });
+        });
+        if (BANK) BANK.pyq.forEach(function (p) { list.push(buildPyqReal(p)); });
+        return list;
+      }
+      function findTest(id) {
+        if (id.indexOf("chap-") === 0) {
+          var cp = id.slice(5).split("-");
+          return buildChapterTest(parseInt(cp[0], 10), parseInt(cp[1], 10));
+        }
+        if (id.indexOf("subj-") === 0) return buildSubjectTest(id.slice(5));
+        if (id.indexOf("full-") === 0) {
+          var streams = {
+            science: ["विज्ञान संकाय", ["भौतिकी", "रसायन विज्ञान", "जीव विज्ञान", "गणित"]],
+            arts: ["कला संकाय", ["इतिहास", "राजनीति विज्ञान", "भूगोल", "समाजशास्त्र", "मनोविज्ञान", "दर्शनशास्त्र", "हिंदी"]],
+            commerce: ["वाणिज्य संकाय", ["लेखाशास्त्र", "व्यवसाय अध्ययन", "अर्थशास्त्र", "उद्यमिता"]]
+          };
+          var st = streams[id.slice(5)];
+          return st ? buildFullTest(id.slice(5), st[0], st[1]) : null;
+        }
+        if (id === "today") return buildMixedTest("आज का टेस्ट — मिश्रित अभ्यास (कक्षा 12)", ["भौतिकी", "रसायन विज्ञान", "जीव विज्ञान", "इतिहास", "हिंदी"], 10);
+        var list = allTests();
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+        return null;
+      }
+
+      /* ================= सूचियाँ ================= */
+      var listsRendered = false;
+      function testCardHTML(t, tagHTML) {
+        var n = t.questions ? t.questions.length : (t.n || 0);
+        var mins = Math.round((t.seconds || n * 60) / 60);
+        return '<div class="card test-item"><div><h3>' + esc(t.title) + '</h3>' +
+          '<div class="meta"><span>' + n + ' प्रश्न</span><span>' + mins + ' मिनट</span><span>कुल ' + (n * 2) + ' अंक</span>' +
+          (tagHTML || "") + '</div></div>' +
+          '<button class="btn btn-primary" type="button" data-start="' + esc(t.id) + '">टेस्ट शुरू करें</button></div>';
+      }
+      function renderLists() {
+        if (listsRendered) return;
+        listsRendered = true;
+        /* पूर्ण लंबाई */
+        var full = [
+          { id: "full-science", title: "पूर्ण लंबाई टेस्ट — विज्ञान संकाय", n: 30, seconds: 1800, tag: '<span class="tag science">भौतिकी • रसायन • जीव विज्ञान • गणित</span>' },
+          { id: "full-arts", title: "पूर्ण लंबाई टेस्ट — कला संकाय", n: 30, seconds: 1800, tag: '<span class="tag arts">इतिहास • राजनीति विज्ञान • भूगोल • समाजशास्त्र • हिंदी</span>' },
+          { id: "full-commerce", title: "पूर्ण लंबाई टेस्ट — वाणिज्य संकाय", n: 30, seconds: 1800, tag: '<span class="tag commerce">लेखाशास्त्र • व्यवसाय अध्ययन • अर्थशास्त्र • उद्यमिता</span>' }
+        ];
+        $("fullList").innerHTML = full.map(function (t) { return testCardHTML(t, t.tag); }).join("");
+        /* विषयवार */
+        if (BANK) {
+          $("subjectList").innerHTML = BANK.subjects.map(function (s) {
+            var streamTag = s.stream === "science" ? '<span class="tag science">विज्ञान</span>' : s.stream === "arts" ? '<span class="tag arts">कला</span>' : s.stream === "commerce" ? '<span class="tag commerce">वाणिज्य</span>' : '<span class="tag">सामान्य</span>';
+            return testCardHTML({ id: "subj-" + s.hi, title: s.hi + " — कक्षा 12", n: s.qs.length, seconds: s.qs.length * 60 }, streamTag);
+          }).join("");
+        }
+        /* अध्यायवार — हर विषय के अंदर उसके अध्यायों की सूची */
+        if (BANK) {
+          $("chapterBox").innerHTML = BANK.subjects.map(function (s, si) {
+            var chs = CHAPTERS[s.hi] || [];
+            var streamTag = s.stream === "science" ? '<span class="tag science">विज्ञान</span>' : s.stream === "arts" ? '<span class="tag arts">कला</span>' : s.stream === "commerce" ? '<span class="tag commerce">वाणिज्य</span>' : '<span class="tag">सामान्य</span>';
+            var rows = chs.map(function (ch, ci) {
+              var n = ch.i.length;
+              return '<div class="chap-item"><div><div class="chap-name">' + (ci + 1) + ". " + esc(ch.n) + '</div>' +
+                '<div class="chap-meta">' + n + ' प्रश्न • ' + n + ' मिनट • कुल ' + (n * 2) + ' अंक</div></div>' +
+                '<button class="btn btn-primary" type="button" data-start="chap-' + si + '-' + ci + '">टेस्ट शुरू करें</button></div>';
+            }).join("");
+            return '<div class="card subj-block"><button class="subj-head" type="button" data-chaptoggle="' + si + '" aria-expanded="false">' +
+              '<span class="subj-head-left"><span class="subj-name">' + esc(s.hi) + '</span>' + streamTag + '</span>' +
+              '<span class="subj-head-right"><span>' + chs.length + ' अध्याय</span>' +
+              '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>' +
+              '<div class="chap-list">' + rows + '</div></div>';
+          }).join("");
+          var toggles = $("chapterBox").querySelectorAll("[data-chaptoggle]");
+          for (var ti = 0; ti < toggles.length; ti++) {
+            toggles[ti].addEventListener("click", function () {
+              var block = this.parentNode;
+              var open = block.classList.toggle("open");
+              this.setAttribute("aria-expanded", open ? "true" : "false");
+            });
+          }
+        }
+        /* कक्षा 9–10 */
+        $("mockList").innerHTML = MOCK_TESTS.map(function (t) {
+          return testCardHTML({ id: t.id, title: t.title, n: t.questions.length, seconds: t.questions.length * 60 }, '<span class="tag">' + esc(t.subject) + '</span>');
+        }).join("");
+        renderPyqList("all");
+        bindStartButtons(document);
+      }
+      function renderPyqList(cls) {
+        var html = "";
+        if (BANK) {
+          BANK.pyq.forEach(function (p) {
+            if (cls !== "all" && cls !== "12") return;
+            var t = buildPyqReal(p);
+            html += testCardHTML({ id: t.id, title: t.title, n: t.questions.length, seconds: t.seconds }, '<span class="tag science">असली PYQ • ' + p.year + '</span>');
+          });
+        }
+        PYQ_PATTERN.forEach(function (t) {
+          if (cls !== "all" && String(t.cls) !== String(cls)) return;
+          html += testCardHTML({ id: t.id, title: t.title, n: t.questions.length, seconds: t.questions.length * 60 }, '<span class="tag">कक्षा ' + t.cls + '</span>');
+        });
+        if (!html) html = '<div class="card empty-note"><h3>इस कक्षा के पेपर जल्द आ रहे हैं</h3></div>';
+        $("pyqList").innerHTML = html;
+        bindStartButtons($("pyqList"));
+      }
+      var filterBtns = document.querySelectorAll("#pyqFilters .filter-btn");
+      for (var f = 0; f < filterBtns.length; f++) {
+        filterBtns[f].addEventListener("click", function () {
+          for (var k = 0; k < filterBtns.length; k++) filterBtns[k].classList.remove("active");
+          this.classList.add("active");
+          renderPyqList(this.getAttribute("data-class"));
+        });
+      }
+      function bindStartButtons(container) {
+        var btns = container.querySelectorAll("[data-start]");
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i]._bound) continue;
+          btns[i]._bound = true;
+          btns[i].addEventListener("click", function () {
+            var t = findTest(this.getAttribute("data-start"));
+            if (t && t.questions.length) startTest(t);
+            else toast("यह टेस्ट अभी उपलब्ध नहीं है।");
+          });
+        }
+      }
+      $("todayTestBtn").addEventListener("click", function () {
+        var t = findTest("today");
+        if (t) startTest(t);
       });
 
       /* ================= नेविगेशन ================= */
@@ -810,12 +1664,17 @@
         _currentView = name;
         var views = document.querySelectorAll(".view");
         for (var i = 0; i < views.length; i++) views[i].classList.remove("active");
-        $("view-" + name).classList.add("active");
+        var el = $("view-" + name);
+        if (el) el.classList.add("active");
         var btns = document.querySelectorAll(".nav-btn");
         for (var j = 0; j < btns.length; j++) {
           btns[j].classList.toggle("active", btns[j].getAttribute("data-view") === name);
         }
         if (name === "leaderboard") renderLeaderboard();
+        if (name === "dashboard") { renderDashboard(); updateResumeBanners(); }
+        if (name === "mock") updateResumeBanners();
+        if (name === "revision") renderRevision();
+        if (name === "history") renderHistory();
         window.scrollTo(0, 0);
       }
       var _pendingNav = null;
@@ -837,116 +1696,161 @@
       });
       $("confirmLeaveBtn").addEventListener("click", function () {
         $("leaveModal").classList.remove("show");
-        cancelTest();
+        pauseTest();
         if (_pendingNav) switchView(_pendingNav);
         _pendingNav = null;
       });
 
-      /* ================= सूची बनाना ================= */
-      function testCardHTML(t, kind) {
-        return '<div class="card test-item"><div><h3>' + t.title + '</h3>' +
-          '<div class="meta"><span>5 प्रश्न</span><span>5 मिनट</span><span>कुल 10 अंक</span>' +
-          (kind === "mock" ? '<span class="tag">' + t.subject + '</span>' : '<span class="tag">कक्षा ' + t.cls + '</span>') +
-          '</div></div>' +
-          '<button class="btn btn-primary" type="button" data-start="' + t.id + '">टेस्ट शुरू करें</button></div>';
-      }
-      function renderMockList() {
-        var html = "";
-        for (var i = 0; i < MOCK_TESTS.length; i++) html += testCardHTML(MOCK_TESTS[i], "mock");
-        $("mockList").innerHTML = html;
-      }
-      function renderPyqList(cls) {
-        var html = "";
-        for (var i = 0; i < PYQ_PAPERS.length; i++) {
-          if (cls !== "all" && String(PYQ_PAPERS[i].cls) !== String(cls)) continue;
-          html += testCardHTML(PYQ_PAPERS[i], "pyq");
+      /* ================= जानकारी पेज दिखाना ================= */
+      function openPage(key) {
+        var p = PAGES[key];
+        if (!p) return;
+        if (state.user) {
+          $("pageTitle").textContent = p.title;
+          $("pageBody").innerHTML = p.html;
+          if (state.test) pauseTest();
+          switchView("page");
+        } else {
+          $("loginView").style.display = "none";
+          $("pageView").style.display = "flex";
+          $("pageTitle2").textContent = p.title;
+          $("pageBody2").innerHTML = p.html;
+          window.scrollTo(0, 0);
         }
-        if (!html) html = '<div class="card empty-note"><h3>इस कक्षा के पेपर जल्द आ रहे हैं</h3></div>';
-        $("pyqList").innerHTML = html;
       }
-      renderMockList();
-      renderPyqList("all");
+      var pageBtns = document.querySelectorAll("[data-page]");
+      for (var pb = 0; pb < pageBtns.length; pb++) {
+        pageBtns[pb].addEventListener("click", function () { openPage(this.getAttribute("data-page")); });
+      }
+      $("pageBackBtn").addEventListener("click", function () {
+        $("pageView").style.display = "none";
+        $("loginView").style.display = "flex";
+      });
 
-      var filterBtns = document.querySelectorAll("#pyqFilters .filter-btn");
-      for (var f = 0; f < filterBtns.length; f++) {
-        filterBtns[f].addEventListener("click", function () {
-          for (var k = 0; k < filterBtns.length; k++) filterBtns[k].classList.remove("active");
-          this.classList.add("active");
-          renderPyqList(this.getAttribute("data-class"));
-          bindStartButtons($("pyqList"));
+      /* ================= टेस्ट इंजन (ऑटो-सेव के साथ) ================= */
+      function saveTestState() {
+        if (!state.test) return;
+        var t = state.test;
+        store.set("ak_test", {
+          data: t.data, cur: t.cur, answers: t.answers, review: t.review, visited: t.visited,
+          deadline: Date.now() + t.left * 1000, totalSeconds: t.totalSeconds, savedAt: Date.now()
         });
       }
-
-      function findTest(id) {
-        var i;
-        for (i = 0; i < MOCK_TESTS.length; i++) if (MOCK_TESTS[i].id === id) return MOCK_TESTS[i];
-        for (i = 0; i < PYQ_PAPERS.length; i++) if (PYQ_PAPERS[i].id === id) return PYQ_PAPERS[i];
-        return null;
-      }
-      function bindStartButtons(container) {
-        var btns = container.querySelectorAll("[data-start]");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].addEventListener("click", function () {
-            var t = findTest(this.getAttribute("data-start"));
-            if (t) startTest(t);
-          });
-        }
-      }
-      bindStartButtons($("mockList"));
-      bindStartButtons($("pyqList"));
-      $("todayTestBtn").addEventListener("click", function () { startTest(MOCK_TESTS[0]); });
-
-      /* ================= टेस्ट इंजन ================= */
-      var TEST_SECONDS = 300;
+      function clearSavedTest() { store.del("ak_test"); }
       function startTest(t) {
+        var n = t.questions.length;
         state.test = {
-          data: t,
-          cur: 0,
-          answers: [null, null, null, null, null],
-          review: [false, false, false, false, false],
-          visited: [true, false, false, false, false],
-          left: TEST_SECONDS,
+          data: t, cur: 0,
+          answers: new Array(n).fill(null),
+          review: new Array(n).fill(false),
+          visited: new Array(n).fill(false),
+          left: t.seconds || n * 60,
+          totalSeconds: t.seconds || n * 60,
           timerId: null
         };
+        state.test.visited[0] = true;
         $("testTitle").textContent = t.title;
-        $("testMeta").textContent = "सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (t.questions.length * 2) + " अंक";
+        $("testMeta").textContent = "सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (n * 2) + " अंक";
         switchView("test");
         renderQuestion();
         updateTimerBox();
+        startTimer();
+        saveTestState();
+      }
+      function startTimer() {
+        stopTimer();
         state.test.timerId = setInterval(function () {
+          if (!state.test) return;
           state.test.left--;
           updateTimerBox();
+          if (state.test.left % 5 === 0) saveTestState();
           if (state.test.left <= 0) {
-            clearInterval(state.test.timerId);
+            stopTimer();
             toast("समय समाप्त! टेस्ट अपने आप जमा हो गया।");
             finishTest();
           }
         }, 1000);
       }
-      function cancelTest() {
-        if (state.test && state.test.timerId) clearInterval(state.test.timerId);
-        state.test = null;
+      function stopTimer() {
+        if (state.test && state.test.timerId) { clearInterval(state.test.timerId); state.test.timerId = null; }
       }
+      function pauseTest() {
+        if (!state.test) return;
+        stopTimer();
+        saveTestState();
+        state.test = null;
+        updateResumeBanners();
+      }
+      function resumeSavedTest() {
+        var s = store.get("ak_test", null);
+        if (!s || !s.data || !s.data.questions || !s.data.questions.length) { toast("कोई अधूरा टेस्ट नहीं मिला।"); return; }
+        var left = Math.round((s.deadline - Date.now()) / 1000);
+        if (left <= 0) {
+          /* समय बीत चुका — उसी हालत में जमा कर दें */
+          state.test = { data: s.data, cur: s.cur || 0, answers: s.answers, review: s.review, visited: s.visited, left: 0, totalSeconds: s.totalSeconds || s.data.questions.length * 60, timerId: null };
+          finishTest();
+          toast("अधूरे टेस्ट का समय बीत चुका था — वह जमा कर दिया गया है।");
+          return;
+        }
+        state.test = { data: s.data, cur: s.cur || 0, answers: s.answers, review: s.review, visited: s.visited, left: left, totalSeconds: s.totalSeconds || s.data.questions.length * 60, timerId: null };
+        $("testTitle").textContent = s.data.title;
+        $("testMeta").textContent = "सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (s.data.questions.length * 2) + " अंक";
+        switchView("test");
+        renderQuestion();
+        updateTimerBox();
+        startTimer();
+        toast("टेस्ट वहीं से शुरू हो गया जहाँ छोड़ा था।");
+      }
+      function updateResumeBanners() {
+        var s = store.get("ak_test", null);
+        var has = !!(s && s.data && s.data.questions && s.data.questions.length) && !state.test;
+        ["Dash", "Mock"].forEach(function (sfx) {
+          var b = $("resumeBanner" + sfx);
+          if (!b) return;
+          b.classList.toggle("show", has);
+          if (has) {
+            var answered = 0;
+            (s.answers || []).forEach(function (a) { if (a !== null && a !== undefined) answered++; });
+            $("resumeTitle" + sfx).textContent = "अधूरा टेस्ट: " + s.data.title;
+            $("resumeInfo" + sfx).textContent = answered + " / " + s.data.questions.length + " प्रश्नों के उत्तर दिए गए हैं • बचा समय " + fmtTime(Math.max(0, Math.round((s.deadline - Date.now()) / 1000)));
+          }
+        });
+      }
+      var resumeBtns = document.querySelectorAll("[data-resume]");
+      for (var rb = 0; rb < resumeBtns.length; rb++) resumeBtns[rb].addEventListener("click", resumeSavedTest);
+      var discardBtns = document.querySelectorAll("[data-discard]");
+      for (var db = 0; db < discardBtns.length; db++) {
+        discardBtns[db].addEventListener("click", function () {
+          clearSavedTest();
+          updateResumeBanners();
+          toast("अधूरा टेस्ट हटा दिया गया।");
+        });
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && state.test) saveTestState();
+      });
+      window.addEventListener("beforeunload", function () { if (state.test) saveTestState(); });
+
       function updateTimerBox() {
+        if (!state.test) return;
         var box = $("timerBox");
-        box.textContent = "⏱ " + fmtTime(Math.max(0, state.test.left));
+        box.textContent = "⏱ " + fmtTime(state.test.left);
         box.classList.toggle("low", state.test.left <= 60);
       }
       function renderQuestion() {
         var t = state.test, q = t.data.questions[t.cur];
-        $("qCounter").textContent = "प्रश्न " + (t.cur + 1) + " / " + t.data.questions.length;
+        $("qCounter").textContent = "प्रश्न " + (t.cur + 1) + " / " + t.data.questions.length + (q.subject ? " • " + q.subject : "");
         $("qText").textContent = q.q;
         var letters = ["A", "B", "C", "D"];
-        var html = "";
-        for (var i = 0; i < q.options.length; i++) {
-          html += '<button class="option' + (t.answers[t.cur] === i ? " selected" : "") + '" type="button" data-opt="' + i + '">' +
-            '<span class="letter">' + letters[i] + '</span><span>' + q.options[i] + '</span></button>';
-        }
-        $("optionsBox").innerHTML = html;
+        $("optionsBox").innerHTML = q.options.map(function (opt, i) {
+          return '<button class="option' + (t.answers[t.cur] === i ? " selected" : "") + '" type="button" data-opt="' + i + '">' +
+            '<span class="letter">' + letters[i] + '</span><span>' + esc(opt) + '</span></button>';
+        }).join("");
         var opts = $("optionsBox").querySelectorAll(".option");
         for (var j = 0; j < opts.length; j++) {
           opts[j].addEventListener("click", function () {
             state.test.answers[state.test.cur] = parseInt(this.getAttribute("data-opt"), 10);
+            saveTestState();
             renderQuestion();
           });
         }
@@ -956,53 +1860,48 @@
         renderPalette();
       }
       function renderPalette() {
-        var t = state.test, html = "";
-        for (var i = 0; i < t.data.questions.length; i++) {
+        var t = state.test;
+        $("paletteGrid").innerHTML = t.data.questions.map(function (_, i) {
           var cls = "pal-btn";
           if (t.review[i]) cls += " review";
           else if (t.answers[i] !== null) cls += " answered";
           else if (t.visited[i]) cls += " skipped";
           if (i === t.cur) cls += " current";
-          html += '<button class="' + cls + '" type="button" data-q="' + i + '">' + (i + 1) + '</button>';
-        }
-        $("paletteGrid").innerHTML = html;
+          return '<button class="' + cls + '" type="button" data-q="' + i + '">' + (i + 1) + '</button>';
+        }).join("");
         var btns = $("paletteGrid").querySelectorAll(".pal-btn");
         for (var j = 0; j < btns.length; j++) {
-          btns[j].addEventListener("click", function () {
-            gotoQuestion(parseInt(this.getAttribute("data-q"), 10));
-          });
+          btns[j].addEventListener("click", function () { gotoQuestion(parseInt(this.getAttribute("data-q"), 10)); });
         }
       }
       function gotoQuestion(i) {
         state.test.cur = i;
         state.test.visited[i] = true;
+        saveTestState();
         renderQuestion();
       }
-      $("prevBtn").addEventListener("click", function () {
-        if (state.test && state.test.cur > 0) gotoQuestion(state.test.cur - 1);
-      });
-      $("nextBtn").addEventListener("click", function () {
-        if (state.test && state.test.cur < state.test.data.questions.length - 1) gotoQuestion(state.test.cur + 1);
-      });
+      $("prevBtn").addEventListener("click", function () { if (state.test && state.test.cur > 0) gotoQuestion(state.test.cur - 1); });
+      $("nextBtn").addEventListener("click", function () { if (state.test && state.test.cur < state.test.data.questions.length - 1) gotoQuestion(state.test.cur + 1); });
       $("clearBtn").addEventListener("click", function () {
         if (!state.test) return;
         state.test.answers[state.test.cur] = null;
+        saveTestState();
         renderQuestion();
         toast("उत्तर हटा दिया गया।");
       });
       $("reviewBtn").addEventListener("click", function () {
         if (!state.test) return;
         state.test.review[state.test.cur] = !state.test.review[state.test.cur];
+        saveTestState();
         renderQuestion();
       });
 
       /* ================= जमा करना ================= */
       $("submitBtn").addEventListener("click", function () {
         if (!state.test) return;
-        var t = state.test, ans = 0, rev = 0, left = 0, i;
+        var t = state.test, ans = 0, rev = 0, i;
         for (i = 0; i < t.answers.length; i++) {
           if (t.answers[i] !== null) ans++;
-          else if (t.visited[i]) left++;
           if (t.review[i]) rev++;
         }
         $("submitCounts").innerHTML =
@@ -1012,18 +1911,16 @@
           "<span>बचा समय: " + fmtTime(t.left) + "</span>";
         $("submitModal").classList.add("show");
       });
-      $("cancelSubmitBtn").addEventListener("click", function () {
-        $("submitModal").classList.remove("show");
-      });
+      $("cancelSubmitBtn").addEventListener("click", function () { $("submitModal").classList.remove("show"); });
       $("confirmSubmitBtn").addEventListener("click", function () {
         $("submitModal").classList.remove("show");
-        if (state.test && state.test.timerId) clearInterval(state.test.timerId);
         finishTest();
       });
 
       function finishTest() {
         var t = state.test;
         if (!t) return;
+        stopTimer();
         var correct = 0, wrong = 0, skipped = 0, i;
         for (i = 0; i < t.data.questions.length; i++) {
           if (t.answers[i] === null) skipped++;
@@ -1032,112 +1929,244 @@
         }
         var score = correct * 2 - wrong * 0.5;
         var max = t.data.questions.length * 2;
-        var used = TEST_SECONDS - Math.max(0, t.left);
+        var used = (t.totalSeconds || t.data.questions.length * 60) - Math.max(0, t.left);
         var answered = correct + wrong;
         var acc = answered ? Math.round((correct / answered) * 100) : 0;
 
         state.lastResult = {
           title: t.data.title, questions: t.data.questions, answers: t.answers.slice(),
           correct: correct, wrong: wrong, skipped: skipped, score: score, max: max,
-          acc: acc, used: used
+          acc: acc, used: used, date: todayStr()
         };
-        state.testsGiven++;
-        state.myScore += Math.max(0, Math.round(score));
-        state.myAnswered += answered;
-        state.myCorrect += correct;
-        if (answered) { state.accSum += acc; state.accCount++; }
-        state.test = null;
 
-        $("statTests").textContent = state.testsGiven;
-        $("statAccuracy").textContent = Math.round(state.accSum / state.accCount) + "%";
+        if (!state.user || !state.user.demo) {
+          /* इतिहास, विषय-आँकड़े, गलत प्रश्न */
+          state.history.push({
+            title: t.data.title, date: todayStr(), ts: Date.now(), score: score, max: max,
+            correct: correct, wrong: wrong, skipped: skipped, acc: acc, used: used, total: t.data.questions.length
+          });
+          for (i = 0; i < t.data.questions.length; i++) {
+            var q = t.data.questions[i];
+            if (q.subject) {
+              var ss = state.subjStats[q.subject] || { answered: 0, correct: 0 };
+              if (t.answers[i] !== null) { ss.answered++; if (t.answers[i] === q.answer) ss.correct++; }
+              state.subjStats[q.subject] = ss;
+            }
+            if (t.answers[i] !== null && t.answers[i] !== q.answer) {
+              var exists = false;
+              for (var w = 0; w < state.wrong.length; w++) if (state.wrong[w].q === q.q) { exists = true; break; }
+              if (!exists) state.wrong.push({ q: q.q, options: q.options, answer: q.answer, exp: q.exp || "", subject: q.subject || "", mine: t.answers[i] });
+            }
+          }
+          if (state.days.indexOf(todayStr()) < 0) state.days.push(todayStr());
+          persistProgress();
+          /* सर्वर पर स्कोर (सिर्फ़ लॉगिन छात्र का, खाते से जुड़ा) */
+          if (state.user && fbUser) {
+            fbSaveScore({ name: state.user.name, right: correct, total: t.data.questions.length, pct: acc, label: t.data.title, ts: Date.now(), date: todayStr() });
+          }
+        }
+        state.test = null;
+        clearSavedTest();
         renderResult();
-        renderLeaderboard();
+        renderDashboard();
+        updateWrongBadge();
         switchView("result");
       }
 
       /* ================= रिज़ल्ट ================= */
+      function reviewHTML(r) {
+        var letters = ["A", "B", "C", "D"];
+        return r.questions.map(function (q, i) {
+          var mine = r.answers[i], badge, mineLine;
+          if (mine === null || mine === undefined) {
+            badge = '<span class="badge skip">छोड़ा</span>';
+            mineLine = "आपका उत्तर: कोई नहीं";
+          } else if (mine === q.answer) {
+            badge = '<span class="badge ok">✓ सही (+2)</span>';
+            mineLine = "आपका उत्तर: " + letters[mine] + ". " + esc(q.options[mine]);
+          } else {
+            badge = '<span class="badge bad">✗ गलत (−0.5)</span>';
+            mineLine = "आपका उत्तर: " + letters[mine] + ". " + esc(q.options[mine]);
+          }
+          return '<div class="card review-item"><p class="q">प्रश्न ' + (i + 1) + ". " + esc(q.q) + " " + badge + "</p>" +
+            '<div class="ans-line"><span>' + mineLine + "</span></div>" +
+            '<div class="ans-line"><span><b>सही उत्तर:</b> ' + letters[q.answer] + ". " + esc(q.options[q.answer]) + "</span></div>" +
+            (q.exp ? '<div class="expl"><b>हल:</b> ' + esc(q.exp) + "</div>" : "") + "</div>";
+        }).join("");
+      }
       function renderResult() {
         var r = state.lastResult;
-        if (!r) return;
+        if (!r) { $("resultEmpty").style.display = "block"; $("resultBody").style.display = "none"; return; }
         $("resultEmpty").style.display = "none";
         $("resultBody").style.display = "block";
         $("scoreTestName").textContent = r.title;
         $("scoreNum").textContent = (r.score % 1 === 0 ? r.score : r.score.toFixed(1)) + " / " + r.max;
-        var pct = Math.round((r.score / r.max) * 100);
-        $("scoreMsg").textContent = pct >= 80 ? "बहुत बढ़िया! तैयारी मज़बूत है।" : pct >= 50 ? "अच्छा प्रयास! थोड़ा और अभ्यास करें।" : "कोई बात नहीं — हल पढ़कर फिर से कोशिश करें।";
+        var pct = r.max ? Math.round((r.score / r.max) * 100) : 0;
+        $("scoreMsg").textContent = pct >= 80 ? "बहुत बढ़िया! तैयारी मज़बूत है।" : pct >= 50 ? "अच्छा प्रयास! थोड़ा और अभ्यास करें।" : "कोई बात नहीं — सही उत्तर पढ़कर फिर से कोशिश करें।";
         $("resCorrect").textContent = r.correct;
         $("resWrong").textContent = r.wrong;
         $("resSkipped").textContent = r.skipped;
         $("resAccuracy").textContent = r.acc + "%";
         $("resTime").textContent = fmtTime(r.used);
-        var letters = ["A", "B", "C", "D"];
-        var html = "";
-        for (var i = 0; i < r.questions.length; i++) {
-          var q = r.questions[i], mine = r.answers[i];
-          var badge, mineLine;
-          if (mine === null) {
-            badge = '<span class="badge skip">छोड़ा</span>';
-            mineLine = "आपका उत्तर: कोई नहीं";
-          } else if (mine === q.answer) {
-            badge = '<span class="badge ok">✓ सही (+2)</span>';
-            mineLine = "आपका उत्तर: " + letters[mine] + ". " + q.options[mine];
-          } else {
-            badge = '<span class="badge bad">✗ गलत (−0.5)</span>';
-            mineLine = "आपका उत्तर: " + letters[mine] + ". " + q.options[mine];
-          }
-          html += '<div class="card review-item"><p class="q">प्रश्न ' + (i + 1) + ". " + q.q + " " + badge + "</p>" +
-            '<div class="ans-line"><span>' + mineLine + "</span></div>" +
-            '<div class="ans-line"><span><b>सही उत्तर:</b> ' + letters[q.answer] + ". " + q.options[q.answer] + "</span></div>" +
-            '<div class="expl"><b>हल:</b> ' + q.exp + "</div></div>";
-        }
-        $("reviewList").innerHTML = html;
+        $("reviewList").innerHTML = reviewHTML(r);
       }
       $("goMockBtn").addEventListener("click", function () { switchView("mock"); });
+      $("goMockBtn2").addEventListener("click", function () { switchView("mock"); });
       $("againBtn").addEventListener("click", function () { switchView("mock"); });
+      $("goRevisionBtn").addEventListener("click", function () { switchView("revision"); });
+
+      /* ================= रिवीजन ================= */
+      function updateWrongBadge() {
+        var b = $("wrongBadge");
+        b.textContent = state.wrong.length;
+        b.style.display = state.wrong.length ? "inline-block" : "none";
+      }
+      function renderRevision() {
+        var has = state.wrong.length > 0;
+        $("revisionEmpty").style.display = has ? "none" : "block";
+        $("revisionBody").style.display = has ? "block" : "none";
+        if (!has) return;
+        var letters = ["A", "B", "C", "D"];
+        $("revisionList").innerHTML = state.wrong.map(function (w, i) {
+          return '<div class="card review-item"><p class="q">प्रश्न ' + (i + 1) + ". " + esc(w.q) + (w.subject ? ' <span class="badge skip">' + esc(w.subject) + "</span>" : "") + "</p>" +
+            (w.mine !== undefined && w.mine !== null ? '<div class="ans-line"><span><b>आपका उत्तर था:</b> ' + letters[w.mine] + ". " + esc(w.options[w.mine]) + "</span></div>" : "") +
+            '<div class="ans-line"><span><b>सही उत्तर:</b> ' + letters[w.answer] + ". " + esc(w.options[w.answer]) + "</span></div>" +
+            (w.exp ? '<div class="expl"><b>हल:</b> ' + esc(w.exp) + "</div>" : "") + "</div>";
+        }).join("");
+      }
+      $("revisionTestBtn").addEventListener("click", function () {
+        if (!state.wrong.length) return;
+        var qs = shuffled(state.wrong).slice(0, 20).map(function (w) {
+          return { q: w.q, options: w.options.slice(), answer: w.answer, exp: w.exp || "", subject: w.subject || "" };
+        });
+        startTest({ id: "revision-test", title: "रिवीजन टेस्ट — गलत किए गए प्रश्न", subject: "रिवीजन", questions: qs, seconds: qs.length * 60 });
+      });
+      $("clearWrongBtn").addEventListener("click", function () {
+        state.wrong = [];
+        persistProgress();
+        updateWrongBadge();
+        renderRevision();
+        toast("रिवीजन सूची साफ़ हो गई।");
+      });
+
+      /* ================= इतिहास ================= */
+      function renderHistory() {
+        var has = state.history.length > 0;
+        $("historyEmpty").style.display = has ? "none" : "block";
+        if (!has) { $("historyList").innerHTML = ""; return; }
+        var rows = state.history.slice().reverse();
+        $("historyList").innerHTML = rows.map(function (h) {
+          var d = h.date ? h.date.split("-") : [];
+          var dstr = d.length === 3 ? d[2] + "/" + d[1] + "/" + d[0] : h.date;
+          return '<div class="card history-item"><div><h3>' + esc(h.title) + '</h3>' +
+            '<div class="meta">' + dstr + ' • सही ' + h.correct + ' • गलत ' + h.wrong + ' • छोड़े ' + h.skipped + ' • समय ' + fmtTime(h.used) + '</div></div>' +
+            '<div style="text-align:right;"><div style="font-family:\'Baloo 2\',sans-serif;font-weight:700;font-size:1.25rem;color:var(--blue);">' +
+            (h.score % 1 === 0 ? h.score : h.score.toFixed(1)) + " / " + h.max + '</div>' +
+            '<div style="color:var(--muted);font-size:.9rem;">सटीकता ' + h.acc + '%</div></div></div>';
+        }).join("");
+      }
 
       /* ================= लीडरबोर्ड ================= */
       function renderLeaderboard() {
-        var rows = LEADERBOARD.slice();
-        if (state.user && state.testsGiven > 12) {
-          var myAcc = state.myAnswered ? Math.round((state.myCorrect / state.myAnswered) * 100) : 0;
-          rows.push({ name: state.user.name + " (आप)", score: 120 + state.myScore, acc: myAcc, me: true });
+        var body = $("leaderBody");
+        var rows = state.boardRows;
+        if (!rows) {
+          body.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">लीडरबोर्ड लोड हो रहा है…</td></tr>';
+          $("boardEmpty").style.display = "none";
+          return;
         }
-        rows.sort(function (a, b) { return b.score - a.score; });
+        var myKey = fbUser ? fbUser.uid : null;
         var html = "", myRank = 0;
-        for (var i = 0; i < rows.length; i++) {
-          if (rows[i].me) myRank = i + 1;
-          html += '<tr' + (rows[i].me ? ' class="me"' : "") + '><td' + (i === 0 ? ' class="rank-1"' : "") + '>#' + (i + 1) + "</td><td>" +
-            rows[i].name + "</td><td>" + rows[i].score + "</td><td>" + rows[i].acc + "%</td></tr>";
-        }
-        $("leaderBody").innerHTML = html;
-        if (myRank) $("statRank").textContent = "#" + myRank;
+        rows.slice(0, 50).forEach(function (r, i) {
+          var me = myKey && r.uid === myKey;
+          if (me) myRank = i + 1;
+          html += '<tr' + (me ? ' class="me"' : "") + '><td' + (i === 0 ? ' class="rank-1"' : "") + '>#' + (i + 1) + "</td><td>" +
+            esc(r.name) + (me ? " (आप)" : "") + "</td><td>" + r.right + "</td><td>" + r.acc + "%</td></tr>";
+        });
+        body.innerHTML = html;
+        $("boardEmpty").style.display = rows.length ? "none" : "block";
+        state.myRank = myRank;
+        if ($("statRank")) $("statRank").textContent = myRank ? "#" + myRank : "—";
       }
-      renderLeaderboard();
+
+      /* ================= डैशबोर्ड ================= */
+      function calcStreak() {
+        if (!state.days.length) return 0;
+        var set = {};
+        state.days.forEach(function (d) { set[d] = 1; });
+        var streak = 0;
+        var d = new Date();
+        if (!set[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()]) d.setDate(d.getDate() - 1);
+        while (set[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()]) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+      function renderDashboard() {
+        var totalAnswered = 0, totalCorrect = 0;
+        state.history.forEach(function (h) { totalAnswered += (h.correct + h.wrong); totalCorrect += h.correct; });
+        $("statTests").textContent = state.history.length;
+        $("statAccuracy").textContent = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) + "%" : "—";
+        $("statStreak").textContent = calcStreak() + " दिन";
+        $("statRank").textContent = state.myRank ? "#" + state.myRank : "—";
+        var barClasses = ["", "g", "y", "p", "r"];
+        $("progressBox").innerHTML = ALL_SUBJECTS.map(function (s, idx) {
+          var ss = state.subjStats[s];
+          var pct = ss && ss.answered ? Math.round((ss.correct / ss.answered) * 100) : 0;
+          return '<div class="progress-row"><div class="progress-top"><span>' + esc(s) + "</span><span>" + pct + "%" +
+            (ss && ss.answered ? " (" + ss.correct + "/" + ss.answered + ")" : "") + '</span></div>' +
+            '<div class="bar"><i class="' + barClasses[idx % barClasses.length] + '" style="width:' + pct + '%"></i></div></div>';
+        }).join("");
+      }
 
       /* ================= प्रोफ़ाइल ================= */
       $("saveProfileBtn").addEventListener("click", function () {
         var name = $("profName").value.trim();
         if (!name) { toast("कृपया नाम लिखें।"); return; }
-        state.user.name = name;
+        if (state.user) state.user.name = name;
+        state.profile.goal = $("profGoal").value;
+        persistProgress();
         $("topUserName").textContent = name;
         $("topAvatar").textContent = name.charAt(0);
-        $("dashGreeting").textContent = "नमस्ते, " + name + "!";
+        $("dashGreeting").textContent = (state.lang === "en" ? "Hello, " : "नमस्ते, ") + name + "!";
+        if (fbUser && fbUser.updateProfile) fbUser.updateProfile({ displayName: name }).catch(function () {});
         var ok = $("profileOk");
         ok.classList.add("show");
         setTimeout(function () { ok.classList.remove("show"); }, 2500);
-        renderLeaderboard();
       });
       $("logoutBtn").addEventListener("click", function () {
-        cancelTest();
+        if (state.test) pauseTest();
+        if (fbAuth && fbUser) fbAuth.signOut().catch(function () {});
+        fbUser = null;
         state.user = null;
-        state.lastResult = null;
-        $("resultEmpty").style.display = "block";
-        $("resultBody").style.display = "none";
         $("appView").classList.remove("show");
+        $("pageView").style.display = "none";
         $("loginView").style.display = "flex";
         $("loginPass").value = "";
-        switchView("dashboard");
+        showAuthMsg("", "");
       });
+
+      /* ================= भाषा बदलना ================= */
+      function applyLang(lang) {
+        state.lang = lang;
+        var dict = I18N[lang];
+        var els = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < els.length; i++) {
+          var key = els[i].getAttribute("data-i18n");
+          if (dict[key]) els[i].textContent = dict[key];
+        }
+        $("langBtn").textContent = lang === "hi" ? "EN" : "हिंदी";
+        if (state.user) $("dashGreeting").textContent = (lang === "en" ? "Hello, " : "नमस्ते, ") + state.user.name + "!";
+      }
+      $("langBtn").addEventListener("click", function () {
+        applyLang(state.lang === "hi" ? "en" : "hi");
+        toast(state.lang === "en" ? "Language changed to English (questions stay in their original language)." : "भाषा हिंदी हो गई।");
+      });
+
+      /* ================= शुरूआत ================= */
+      fbInit();
+      updateResumeBanners();
     </script>
   </body>
 </html>
