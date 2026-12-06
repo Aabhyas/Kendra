@@ -1,6 +1,6 @@
 /* अभ्यास केंद्र — ऑफ़लाइन सहायता: पेज और प्रश्न-बैंक कैश करता है */
-var CACHE = "abhyaas-kendra-v6";
-var CORE = ["../index.html", "./arts-database.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+var CACHE = "abhyaas-kendra-v7";
+var CORE = ["./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(

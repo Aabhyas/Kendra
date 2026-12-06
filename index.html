@@ -18,8 +18,9 @@
     <meta name="twitter:description" content="बिहार बोर्ड (BSEB) कक्षा 12 Arts के लिए मुफ़्त मॉक टेस्ट, विषयवार टेस्ट और PYQ-पैटर्न अभ्यास पेपर — पूरी तरह हिंदी में।" />
     <meta name="twitter:image" content="https://aabhyas.github.io/Kendra/icon-512.png" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="icon-512.png" />
-    <link rel="icon" type="image/png" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-512.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
     <title>अभ्यास केंद्र — बिहार बोर्ड कक्षा 12 Arts मॉक टेस्ट व PYQ-पैटर्न पेपर</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -431,7 +432,7 @@
           <p class="tagline">रोज़ अभ्यास करें,<br />परीक्षा में आगे रहें</p>
           <p class="sub">बिहार बोर्ड कक्षा 12 (कला संकाय / Arts) के लिए मॉक टेस्ट, विषयवार व पूर्ण लंबाई टेस्ट — सभी प्रश्न सिर्फ़ Arts प्रश्न-बैंक से, बिल्कुल परीक्षा जैसे माहौल में।</p>
           <ul>
-            <li id="loginBankLine">Arts प्रश्न-बैंक — 2,913 प्रश्न, 9 विषय (कक्षा 12 Arts)</li>
+            <li id="loginBankLine">Arts प्रश्न-बैंक — 2,315 प्रश्न, 9 विषय (कक्षा 12 Arts)</li>
             <li>पूर्ण लंबाई टेस्ट — 30 प्रश्न, 30 मिनट</li>
             <li>टेस्ट बीच में रुके तो वहीं से फिर शुरू करें</li>
             <li>गलत प्रश्नों का अलग रिवीजन सेक्शन</li>
@@ -498,7 +499,7 @@
         <span class="top-actions">
           <button class="lang-btn" id="langBtn" type="button" title="Language / भाषा">EN</button>
           <span class="user-chip">
-            <span class="demo-chip" id="demoChip" style="display:none;">डेमो मोड</span>
+            <span class="demo-chip" id="demoChip" style="display:none;" data-i18n="demo_chip">डेमो मोड</span>
             <span class="uname" id="topUserName">छात्र</span>
             <span class="avatar" id="topAvatar">छ</span>
           </span>
@@ -597,8 +598,8 @@
               <div class="today-card">
                 <h3 data-i18n="today_test">आज का टेस्ट</h3>
                 <p id="todayDesc">सिंक किए गए Arts प्रश्न-बैंक से मिश्रित अभ्यास — अर्थशास्त्र, भूगोल, इतिहास, राजनीति विज्ञान और हिंदी के प्रश्न।</p>
-                <div class="today-meta"><span>10 प्रश्न</span><span>10 मिनट</span><span>कुल 20 अंक</span></div>
-                <button class="btn btn-yellow" id="todayTestBtn" type="button">टेस्ट शुरू करें</button>
+                <div class="today-meta"><span data-i18n="tm_q">10 प्रश्न</span><span data-i18n="tm_m">10 मिनट</span><span data-i18n="tm_t">कुल 20 अंक</span></div>
+                <button class="btn btn-yellow" id="todayTestBtn" type="button" data-i18n="start_btn">टेस्ट शुरू करें</button>
               </div>
             </div>
           </section>
@@ -623,11 +624,11 @@
             <div class="sync-bar" id="syncBarMock" role="status"><span class="dot"></span><span id="syncTextMock">प्रश्न-बैंक सिंक हो रहा है…</span></div>
 
             <h3 class="section-title" id="fullHead">पूर्ण लंबाई टेस्ट — कक्षा 12 (कला संकाय / Arts)</h3>
-            <p class="section-sub" id="fullSub">30 प्रश्न, 30 मिनट — बोर्ड परीक्षा जैसे माहौल के लिए। सभी प्रश्न सिंक किए गए Arts प्रश्न-बैंक (2,913 प्रश्न) से आते हैं।</p>
+            <p class="section-sub" id="fullSub">30 प्रश्न, 30 मिनट — बोर्ड परीक्षा जैसे माहौल के लिए। सभी प्रश्न सिंक किए गए Arts प्रश्न-बैंक (2,315 प्रश्न) से आते हैं।</p>
             <div class="test-list" id="fullList"></div>
 
             <h3 class="section-title" id="subjHead">विषयवार टेस्ट — कक्षा 12 (Arts के सभी विषय)</h3>
-            <p class="section-sub" id="subjSub">हर विषय का टेस्ट उतने ही प्रश्नों का होता है जितने उस विषय में उपलब्ध हैं (अधिकतम 30)। अंग्रेज़ी (9) और हिंदी (27) में अभी कम प्रश्न हैं — उनके कार्ड पर यह साफ़ लिखा है। सभी प्रश्न सिंक किए गए Arts डेटाबेस से ही आते हैं।</p>
+            <p class="section-sub" id="subjSub">हर विषय का टेस्ट उतने ही प्रश्नों का होता है जितने उस विषय में उपलब्ध हैं (अधिकतम 30)। अंग्रेज़ी (9) और हिंदी (10) में अभी कम प्रश्न हैं — उनके कार्ड पर यह साफ़ लिखा है। सभी प्रश्न सिंक किए गए Arts डेटाबेस से ही आते हैं।</p>
             <div class="test-grid" id="subjectList"></div>
 
             <h3 class="section-title" id="chapHead">प्रश्न-सेट — टॉपिक के अनुसार (कक्षा 12)</h3>
@@ -643,8 +644,8 @@
               <p id="pyqDesc">ये असली पिछले वर्षों के पेपर <b>नहीं</b> हैं — ये Arts प्रश्न-बैंक से बने <b>PYQ-पैटर्न अभ्यास पेपर</b> हैं: बोर्ड परीक्षा के पैटर्न पर आधारित अभ्यास सेट, क्विज़ के रूप में। किसी वर्ष का दावा इन पर नहीं किया जाता।</p>
             </div>
             <div class="filter-row" id="pyqFilters">
-              <button class="filter-btn active" data-class="all" type="button">सभी पेपर</button>
-              <button class="filter-btn" data-class="12" type="button">कक्षा 12 (Arts)</button>
+              <button class="filter-btn active" data-class="all" type="button" data-i18n="pyq_all">सभी पेपर</button>
+              <button class="filter-btn" data-class="12" type="button" data-i18n="pyq_c12">कक्षा 12 (Arts)</button>
             </div>
             <div class="test-list" id="pyqList"></div>
           </section>
@@ -691,12 +692,12 @@
           <section class="view" id="view-result">
             <div class="view-head">
               <h2 data-i18n="nav_result">रिज़ल्ट</h2>
-              <p id="resultSub">आपके सबसे हाल के टेस्ट का परिणाम।</p>
+              <p id="resultSub" data-i18n="result_sub">आपके सबसे हाल के टेस्ट का परिणाम।</p>
             </div>
             <div id="resultEmpty" class="card empty-note">
-              <h3>अभी कोई रिज़ल्ट नहीं है</h3>
-              <p>पहले एक टेस्ट दें, फिर यहाँ अपना स्कोर और हर प्रश्न का सही उत्तर देखें।</p>
-              <button class="btn btn-primary" id="goMockBtn" type="button">मॉक टेस्ट दें</button>
+              <h3 data-i18n="result_empty_h">अभी कोई रिज़ल्ट नहीं है</h3>
+              <p data-i18n="result_empty_p">पहले एक टेस्ट दें, फिर यहाँ अपना स्कोर और हर प्रश्न का सही उत्तर देखें।</p>
+              <button class="btn btn-primary" id="goMockBtn" type="button" data-i18n="go_mock_btn">मॉक टेस्ट दें</button>
             </div>
             <div id="resultBody" style="display:none;">
               <div class="card score-big">
@@ -705,17 +706,17 @@
                 <p id="scoreMsg" style="font-weight:600;"></p>
               </div>
               <div class="result-summary">
-                <div class="stat-card"><div class="num" style="color:var(--green)" id="resCorrect">0</div><div class="lbl">सही उत्तर</div></div>
-                <div class="stat-card"><div class="num" style="color:var(--red)" id="resWrong">0</div><div class="lbl">गलत उत्तर</div></div>
-                <div class="stat-card"><div class="num" id="resSkipped">0</div><div class="lbl">छोड़े गए</div></div>
-                <div class="stat-card"><div class="num" id="resAccuracy">0%</div><div class="lbl">सटीकता</div></div>
-                <div class="stat-card"><div class="num" id="resTime">0:00</div><div class="lbl">लगा समय</div></div>
+                <div class="stat-card"><div class="num" style="color:var(--green)" id="resCorrect">0</div><div class="lbl" data-i18n="res_correct">सही उत्तर</div></div>
+                <div class="stat-card"><div class="num" style="color:var(--red)" id="resWrong">0</div><div class="lbl" data-i18n="res_wrong">गलत उत्तर</div></div>
+                <div class="stat-card"><div class="num" id="resSkipped">0</div><div class="lbl" data-i18n="res_skipped">छोड़े गए</div></div>
+                <div class="stat-card"><div class="num" id="resAccuracy">0%</div><div class="lbl" data-i18n="res_acc_l">सटीकता</div></div>
+                <div class="stat-card"><div class="num" id="resTime">0:00</div><div class="lbl" data-i18n="res_time_l">लगा समय</div></div>
               </div>
-              <h3 style="margin:6px 0 14px;font-size:1.25rem;">प्रश्नों की समीक्षा</h3>
+              <h3 style="margin:6px 0 14px;font-size:1.25rem;" data-i18n="review_h">प्रश्नों की समीक्षा</h3>
               <div id="reviewList"></div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-primary" id="againBtn" type="button">एक और टेस्ट दें</button>
-                <button class="btn btn-outline" id="goRevisionBtn" type="button">गलत प्रश्नों का रिवीजन करें</button>
+                <button class="btn btn-primary" id="againBtn" type="button" data-i18n="again_btn">एक और टेस्ट दें</button>
+                <button class="btn btn-outline" id="goRevisionBtn" type="button" data-i18n="go_rev_btn">गलत प्रश्नों का रिवीजन करें</button>
               </div>
             </div>
           </section>
@@ -724,17 +725,17 @@
           <section class="view" id="view-revision">
             <div class="view-head">
               <h2 data-i18n="nav_revision">गलत प्रश्न रिवीजन</h2>
-              <p>जो प्रश्न आपने गलत किए, वे यहाँ जमा होते हैं। इन्हीं को दोबारा हल करके अपनी कमज़ोरी दूर करें।</p>
+              <p data-i18n="rev_sub">जो प्रश्न आपने गलत किए, वे यहाँ जमा होते हैं। इन्हीं को दोबारा हल करके अपनी कमज़ोरी दूर करें।</p>
             </div>
             <div id="revisionEmpty" class="card empty-note">
-              <h3>अभी कोई गलत प्रश्न नहीं है</h3>
-              <p>टेस्ट देने पर गलत हुए प्रश्न अपने आप यहाँ आ जाएँगे।</p>
-              <button class="btn btn-primary" id="goMockBtn2" type="button">मॉक टेस्ट दें</button>
+              <h3 data-i18n="rev_empty_h">अभी कोई गलत प्रश्न नहीं है</h3>
+              <p data-i18n="rev_empty_p">टेस्ट देने पर गलत हुए प्रश्न अपने आप यहाँ आ जाएँगे।</p>
+              <button class="btn btn-primary" id="goMockBtn2" type="button" data-i18n="go_mock_btn">मॉक टेस्ट दें</button>
             </div>
             <div id="revisionBody" style="display:none;">
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
-                <button class="btn btn-primary" id="revisionTestBtn" type="button">इन्हीं प्रश्नों का रिवीजन टेस्ट दें</button>
-                <button class="btn btn-outline" id="clearWrongBtn" type="button">रिवीजन सूची साफ़ करें</button>
+                <button class="btn btn-primary" id="revisionTestBtn" type="button" data-i18n="rev_test_btn">इन्हीं प्रश्नों का रिवीजन टेस्ट दें</button>
+                <button class="btn btn-outline" id="clearWrongBtn" type="button" data-i18n="clear_wrong_btn">रिवीजन सूची साफ़ करें</button>
               </div>
               <div id="revisionList"></div>
             </div>
@@ -751,11 +752,11 @@
           <section class="view" id="view-history">
             <div class="view-head">
               <h2 data-i18n="nav_history">पुराने रिज़ल्ट</h2>
-              <p>अब तक दिए गए सभी टेस्टों का इतिहास — तारीख़, स्कोर और सटीकता के साथ।</p>
+              <p data-i18n="hist_sub">अब तक दिए गए सभी टेस्टों का इतिहास — तारीख़, स्कोर और सटीकता के साथ।</p>
             </div>
             <div id="historyEmpty" class="card empty-note">
-              <h3>अभी कोई इतिहास नहीं है</h3>
-              <p>पहला टेस्ट देते ही उसका रिज़ल्ट यहाँ दिखने लगेगा।</p>
+              <h3 data-i18n="hist_empty_h">अभी कोई इतिहास नहीं है</h3>
+              <p data-i18n="hist_empty_p">पहला टेस्ट देते ही उसका रिज़ल्ट यहाँ दिखने लगेगा।</p>
             </div>
             <div id="historyList"></div>
           </section>
@@ -764,19 +765,19 @@
           <section class="view" id="view-leaderboard">
             <div class="view-head">
               <h2 data-i18n="nav_board">लीडरबोर्ड</h2>
-              <p id="boardSub">लॉगिन किए छात्रों के स्कोर Firestore डेटाबेस से लाइव आते हैं — स्कोर सिर्फ़ आपके अपने खाते (uid) से जुड़कर ही दर्ज होता है।</p>
+              <p id="boardSub" data-i18n="board_sub">लॉगिन किए छात्रों के स्कोर Firestore डेटाबेस से लाइव आते हैं — स्कोर सिर्फ़ आपके अपने खाते (uid) से जुड़कर ही दर्ज होता है।</p>
             </div>
             <div class="honest-note" data-i18n="board_note">सुरक्षा नोट: यह एक static वेबसाइट है — स्कोर की अंतिम जाँच सर्वर पर नहीं होती। स्कोर Firestore में आपके खाते से जुड़कर सेव होता है और क्लाइंट-साइड जाँच (सही/कुल प्रश्नों की सीमा व मेल) के बाद ही भेजा जाता है, फिर भी पूरी तरह छेड़छाड़-रोक के लिए Firestore Security Rules में "हर छात्र सिर्फ़ अपने uid से ही स्कोर जोड़ सके" वाला नियम लगाना ज़रूरी है। उत्तर भी प्रश्न-फ़ाइल में खुले नहीं रखे गए हैं — वे कोड (hash) के रूप में रहते हैं और टेस्ट के दौरान ब्राउज़र में सही उत्तर कहीं नहीं दिखता; जमा करने के बाद ही सही उत्तर पता चलता है।</div>
             <div class="card table-wrap">
               <table>
                 <thead>
-                  <tr><th>रैंक</th><th>नाम</th><th>स्कोर (सही उत्तर)</th><th>सटीकता</th></tr>
+                  <tr><th data-i18n="board_rank">रैंक</th><th data-i18n="board_name">नाम</th><th data-i18n="board_score">स्कोर (सही उत्तर)</th><th data-i18n="board_acc">सटीकता</th></tr>
                 </thead>
                 <tbody id="leaderBody"></tbody>
               </table>
               <div class="empty-note" id="boardEmpty" style="display:none;">
-                <h3>अभी लीडरबोर्ड पर कोई स्कोर नहीं है</h3>
-                <p>लॉगिन करके पहला टेस्ट दें — आपका स्कोर यहाँ सबसे पहले दिखेगा।</p>
+                <h3 data-i18n="board_empty_h">अभी लीडरबोर्ड पर कोई स्कोर नहीं है</h3>
+                <p data-i18n="board_empty_p">लॉगिन करके पहला टेस्ट दें — आपका स्कोर यहाँ सबसे पहले दिखेगा।</p>
               </div>
             </div>
           </section>
@@ -785,20 +786,20 @@
           <section class="view" id="view-profile">
             <div class="view-head">
               <h2 data-i18n="nav_profile">प्रोफ़ाइल</h2>
-              <p>अपनी जानकारी यहाँ बदलें।</p>
+              <p data-i18n="prof_sub">अपनी जानकारी यहाँ बदलें।</p>
             </div>
             <div class="card profile-card">
               <div class="form-ok" id="profileOk">जानकारी सेव हो गई।</div>
               <div class="field">
-                <label for="profName">नाम</label>
+                <label for="profName" data-i18n="prof_name">नाम</label>
                 <input type="text" id="profName" placeholder="अपना नाम लिखें" />
               </div>
               <div class="field">
-                <label for="profEmail">ईमेल</label>
+                <label for="profEmail" data-i18n="prof_email">ईमेल</label>
                 <input type="email" id="profEmail" disabled />
               </div>
               <div class="field">
-                <label for="profGoal">लक्ष्य परीक्षा</label>
+                <label for="profGoal" data-i18n="prof_goal">लक्ष्य परीक्षा</label>
                 <select id="profGoal">
                   <option selected>बिहार बोर्ड — कक्षा 12 (इंटर)</option>
                   <option>बिहार बोर्ड — कक्षा 9</option>
@@ -842,18 +843,58 @@
             <h3 class="section-title">गलत प्रश्न की रिपोर्ट</h3>
             <p class="section-sub">छात्रों ने टेस्ट/रिज़ल्ट से भेजी रिपोर्टें। "प्रश्न छिपाएँ" दबाने पर वह प्रश्न इस डिवाइस पर प्रश्न-बैंक से हट जाएगा (सूची localStorage में रहती है)।</p>
             <div id="adminReportsList" style="display:grid;gap:10px;margin-bottom:18px;"></div>
+            <h3 class="section-title">तकनीकी Error Log (सिर्फ़ एडमिन)</h3>
+            <p class="section-sub">छात्रों को स्क्रीन पर कोई तकनीकी error कभी नहीं दिखता — उन्हें सिर्फ़ छोटा-सा दोस्ताना संदेश मिलता है। हर विफलता (लॉगिन, डेटाबेस, प्रश्न-बैंक लोड, सिंक, स्कोर सेव) का पूरा तकनीकी विवरण — error code और संदेश सहित — सिर्फ़ यहाँ, एडमिन पैनल में दर्ज होता है।</p>
+            <div id="adminErrLog" style="display:grid;gap:10px;margin-bottom:12px;"></div>
+            <button class="btn btn-outline" id="clearErrLogBtn" type="button" style="margin-bottom:18px;">Error Log साफ़ करें</button>
             <div class="honest-note">
-              <b>Firestore Rules (ज़रूरी):</b> स्कोर की असली सुरक्षा के लिए Firebase Console → Firestore → Rules में यह नियम लगाएँ — हर छात्र सिर्फ़ अपने uid से स्कोर जोड़ सके और कोई स्कोर बदल/हटा न सके (एडमिन को छोड़कर):<br />
-              <code style="display:block;white-space:pre-wrap;margin-top:8px;font-size:.85rem;">match /scores/{id} {
-  allow read: if true;
-  allow create: if request.auth != null
-    &amp;&amp; request.resource.data.uid == request.auth.uid
-    &amp;&amp; request.resource.data.right &gt;= 0
-    &amp;&amp; request.resource.data.right &lt;= request.resource.data.total;
-  allow update: if false;
-  allow delete: if request.auth != null &amp;&amp; request.auth.token.email == "anilx576@hotmail.com";
+              <b>Firestore Rules (ज़रूरी — least-privilege):</b> Firebase Console → Firestore → Rules में यह नियम लगाएँ। सिद्धांत: जितनी अनुमति ज़रूरी है, उतनी ही — scores सब पढ़ सकें (public लीडरबोर्ड के लिए) पर लिख सिर्फ़ signed-in छात्र अपने ही uid से सके; users/{uid} सिर्फ़ उसी छात्र का; reports सिर्फ़ signed-in छात्र बना सके और पढ़/हटा सिर्फ़ एडमिन सके:<br />
+              <code style="display:block;white-space:pre-wrap;margin-top:8px;font-size:.85rem;">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        &amp;&amp; request.auth.token.email == "anilx576@hotmail.com";
+    }
+
+    /* स्कोर: पढ़ना सबके लिए खुला (लीडरबोर्ड public है);
+       बनाना सिर्फ़ signed-in छात्र, सिर्फ़ अपने uid से;
+       बदलना किसी को नहीं; हटाना सिर्फ़ एडमिन को। */
+    match /scores/{scoreId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.uid == request.auth.uid
+        &amp;&amp; request.resource.data.right &gt;= 0
+        &amp;&amp; request.resource.data.right &lt;= request.resource.data.total
+        &amp;&amp; request.resource.data.total &gt;= 1
+        &amp;&amp; request.resource.data.total &lt;= 200;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    /* छात्र का निजी डेटा: सिर्फ़ वही छात्र, जिसका uid है */
+    match /users/{uid} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+
+    /* प्रश्न रिपोर्ट: बनाना कोई भी signed-in छात्र;
+       पढ़ना और हटाना सिर्फ़ एडमिन */
+    match /reports/{reportId} {
+      allow create: if request.auth != null;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    /* फ़ीडबैक: बनाना कोई भी signed-in छात्र; पढ़ना/हटाना सिर्फ़ एडमिन */
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+  }
 }</code>
-              <span style="display:block;margin-top:8px;">ईमानदार सीमा: यह static साइट है — ब्राउज़र में बना स्कोर पूरी तरह सर्वर-जाँचा नहीं जा सकता। असली समाधान Cloudflare Worker + D1 API है, जहाँ उत्तर सर्वर पर रहते हैं और स्कोर वहीं बनता है। अभी उत्तर प्रश्न-फ़ाइल में खुले नहीं हैं — साइट में वे hash कोड के रूप में रहते हैं, और टेस्ट के दौरान सही उत्तर ब्राउज़र में कहीं नहीं होता।</span>
+              <span style="display:block;margin-top:8px;">ईमानदार सीमा: ये नियम सिर्फ़ यह रोकते हैं कि कोई छात्र <b>किसी और के uid से</b> स्कोर न लिख सके — लेकिन client-side (ब्राउज़र में) बना स्कोर server पर verify नहीं होता, इसलिए अपने ही uid से भी झूठा स्कोर भेजना तकनीकी रूप से संभव रहता है। असली और पूरा fix <b>Cloudflare Worker + D1 server-side scoring</b> है — उत्तर server पर रहेंगे और स्कोर वहीं बनेगा, ब्राउज़र सिर्फ़ चुने हुए विकल्प भेजेगा। अभी उत्तर प्रश्न-फ़ाइल में खुले नहीं हैं — साइट में वे hash कोड के रूप में रहते हैं, और टेस्ट के दौरान सही उत्तर ब्राउज़र में कहीं नहीं होता।</span>
             </div>
           </section>
 
@@ -993,7 +1034,7 @@
           html: "<h3>अभ्यास केंद्र क्या है?</h3>" +
             "<p>अभ्यास केंद्र <b>बिहार बोर्ड (BSEB) कक्षा 12 (कला संकाय / Arts)</b> के छात्रों के लिए बना मुफ़्त अभ्यास मंच है। यहाँ मॉक टेस्ट, विषयवार टेस्ट, पूर्ण लंबाई टेस्ट और विषयवार पेपर क्विज़ के रूप में मिलते हैं — हर प्रश्न के साथ सही उत्तर, ताकि गलती वहीं सुधर जाए।</p>" +
             "<h3>प्रश्न कहाँ से आते हैं?</h3>" +
-            "<p>साइट के सभी टेस्ट — मॉक, विषयवार, प्रश्न-सेट, पूर्ण लंबाई, PYQ-पैटर्न पेपर, डेमो और आज का टेस्ट — सिर्फ़ Arts प्रश्न-बैंक के 2,913 प्रश्नों से बनते हैं (कक्षा 12, कला संकाय के 9 विषय)। इसके अलावा कोई और प्रश्न-स्रोत साइट पर नहीं है। ध्यान दें: साइट पर इस समय <b>सिर्फ़ कक्षा 12 Arts</b> की सामग्री है — कक्षा 9, 10, 11 या अन्य संकायों के प्रश्न अभी उपलब्ध नहीं हैं।</p>" +
+            "<p>साइट के सभी टेस्ट — मॉक, विषयवार, प्रश्न-सेट, पूर्ण लंबाई, PYQ-पैटर्न पेपर, डेमो और आज का टेस्ट — सिर्फ़ Arts प्रश्न-बैंक के 2,315 प्रश्नों से बनते हैं (कक्षा 12, कला संकाय के 9 विषय)। इसके अलावा कोई और प्रश्न-स्रोत साइट पर नहीं है। ध्यान दें: साइट पर इस समय <b>सिर्फ़ कक्षा 12 Arts</b> की सामग्री है — कक्षा 9, 10, 11 या अन्य संकायों के प्रश्न अभी उपलब्ध नहीं हैं।</p>" +
             "<h3>हमारा लक्ष्य</h3>" +
             "<p>रोज़ थोड़ा-थोड़ा अभ्यास ही परीक्षा में सफलता की कुंजी है। हम चाहते हैं कि हर छात्र — चाहे वह किसी भी शहर या गाँव से हो — बिना पैसे खर्च किए परीक्षा जैसे माहौल में अभ्यास कर सके।</p>"
         },
@@ -1067,6 +1108,21 @@
           bm_h: "Bookmarked Questions", bm_empty_h: "No bookmarks yet",
           bm_sub: "Questions you bookmarked in the result review stay here — after login they also save to your account (Firestore).",
           bm_empty_p: "In the result review, tap “Bookmark” on any question — it will appear here.",
+          result_sub: "The result of your most recent test.",
+          res_correct: "Correct Answers", res_wrong: "Wrong Answers", res_skipped: "Skipped", res_acc_l: "Accuracy", res_time_l: "Time Taken",
+          review_h: "Question Review", again_btn: "Take Another Test", go_rev_btn: "Revise Wrong Questions",
+          result_empty_h: "No result yet", result_empty_p: "Take a test first — then see your score and the correct answer to every question here.", go_mock_btn: "Take a Mock Test",
+          board_sub: "Logged-in students' scores come live from the Firestore database — a score is recorded only under your own account (uid).",
+          board_rank: "Rank", board_name: "Name", board_score: "Score (correct answers)", board_acc: "Accuracy",
+          board_empty_h: "No scores on the leaderboard yet", board_empty_p: "Log in and take your first test — your score will appear here first.",
+          pyq_all: "All Papers", pyq_c12: "Class 12 (Arts)",
+          rev_sub: "Questions you answered wrong collect here. Solve these again to fix your weak spots.",
+          rev_empty_h: "No wrong questions yet", rev_empty_p: "When you take a test, the questions you get wrong will appear here automatically.",
+          rev_test_btn: "Take a Revision Test of These Questions", clear_wrong_btn: "Clear Revision List",
+          hist_sub: "History of all the tests you have taken — with date, score and accuracy.",
+          hist_empty_h: "No history yet", hist_empty_p: "As soon as you take your first test, its result will start appearing here.",
+          prof_sub: "Change your details here.", prof_name: "Name", prof_email: "Email", prof_goal: "Target Exam",
+          tm_q: "10 questions", tm_m: "10 min", tm_t: "Total 20 marks", start_btn: "Start Test", demo_chip: "Demo Mode",
           sync_note: "A logged-in student's data (tests, scores, history, wrong questions, bookmarks, progress) is saved in Firestore — log in on any device and the same data appears. When offline, data stays on this device (localStorage) and syncs when the internet returns.",
           board_note: "Security note: this is a static website — scores are not finally verified on a server. Scores save in Firestore linked to your own account and are sent only after client-side checks (correct/total limits and consistency); still, full tamper protection needs a Firestore Security Rule that each student can add scores only under their own uid. Answers are not kept open in the question file either — they stay as hash codes, and during a test the correct answer is nowhere in the browser; it is revealed only after you submit."
         },
@@ -1094,6 +1150,21 @@
           bm_h: "बुकमार्क किए गए प्रश्न", bm_empty_h: "अभी कोई बुकमार्क नहीं है",
           bm_sub: "जो प्रश्न आपने रिज़ल्ट में बुकमार्क किए, वे यहाँ रहते हैं — लॉगिन करने पर ये आपके खाते (Firestore) में भी सेव हो जाते हैं।",
           bm_empty_p: "रिज़ल्ट की समीक्षा में किसी प्रश्न पर “बुकमार्क” दबाएँ — वह यहाँ आ जाएगा।",
+          result_sub: "आपके सबसे हाल के टेस्ट का परिणाम।",
+          res_correct: "सही उत्तर", res_wrong: "गलत उत्तर", res_skipped: "छोड़े गए", res_acc_l: "सटीकता", res_time_l: "लगा समय",
+          review_h: "प्रश्नों की समीक्षा", again_btn: "एक और टेस्ट दें", go_rev_btn: "गलत प्रश्नों का रिवीजन करें",
+          result_empty_h: "अभी कोई रिज़ल्ट नहीं है", result_empty_p: "पहले एक टेस्ट दें, फिर यहाँ अपना स्कोर और हर प्रश्न का सही उत्तर देखें।", go_mock_btn: "मॉक टेस्ट दें",
+          board_sub: "लॉगिन किए छात्रों के स्कोर Firestore डेटाबेस से लाइव आते हैं — स्कोर सिर्फ़ आपके अपने खाते (uid) से जुड़कर ही दर्ज होता है।",
+          board_rank: "रैंक", board_name: "नाम", board_score: "स्कोर (सही उत्तर)", board_acc: "सटीकता",
+          board_empty_h: "अभी लीडरबोर्ड पर कोई स्कोर नहीं है", board_empty_p: "लॉगिन करके पहला टेस्ट दें — आपका स्कोर यहाँ सबसे पहले दिखेगा।",
+          pyq_all: "सभी पेपर", pyq_c12: "कक्षा 12 (Arts)",
+          rev_sub: "जो प्रश्न आपने गलत किए, वे यहाँ जमा होते हैं। इन्हीं को दोबारा हल करके अपनी कमज़ोरी दूर करें।",
+          rev_empty_h: "अभी कोई गलत प्रश्न नहीं है", rev_empty_p: "टेस्ट देने पर गलत हुए प्रश्न अपने आप यहाँ आ जाएँगे।",
+          rev_test_btn: "इन्हीं प्रश्नों का रिवीजन टेस्ट दें", clear_wrong_btn: "रिवीजन सूची साफ़ करें",
+          hist_sub: "अब तक दिए गए सभी टेस्टों का इतिहास — तारीख़, स्कोर और सटीकता के साथ।",
+          hist_empty_h: "अभी कोई इतिहास नहीं है", hist_empty_p: "पहला टेस्ट देते ही उसका रिज़ल्ट यहाँ दिखने लगेगा।",
+          prof_sub: "अपनी जानकारी यहाँ बदलें।", prof_name: "नाम", prof_email: "ईमेल", prof_goal: "लक्ष्य परीक्षा",
+          tm_q: "10 प्रश्न", tm_m: "10 मिनट", tm_t: "कुल 20 अंक", start_btn: "टेस्ट शुरू करें", demo_chip: "डेमो मोड",
           sync_note: "लॉगिन किए छात्रों का डेटा (टेस्ट, स्कोर, इतिहास, गलत प्रश्न, बुकमार्क, प्रगति) Firestore में सेव होता है — किसी भी डिवाइस से लॉगिन करने पर वही डेटा दिखता है। ऑफ़लाइन होने पर डेटा इस डिवाइस (localStorage) में रहता है और इंटरनेट आते ही सिंक हो जाता है।",
           board_note: "सुरक्षा नोट: यह एक static वेबसाइट है — स्कोर की अंतिम जाँच सर्वर पर नहीं होती। स्कोर Firestore में आपके खाते से जुड़कर सेव होता है और क्लाइंट-साइड जाँच (सही/कुल प्रश्नों की सीमा व मेल) के बाद ही भेजा जाता है, फिर भी पूरी तरह छेड़छाड़-रोक के लिए Firestore Security Rules में ‘हर छात्र सिर्फ़ अपने uid से ही स्कोर जोड़ सके’ वाला नियम लगाना ज़रूरी है। उत्तर भी प्रश्न-फ़ाइल में खुले नहीं रखे गए हैं — वे कोड (hash) के रूप में रहते हैं और टेस्ट के दौरान ब्राउज़र में सही उत्तर कहीं नहीं दिखता; जमा करने के बाद ही सही उत्तर पता चलता है।"
         }
@@ -1138,6 +1209,45 @@
         del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
       };
 
+      /* ================= तकनीकी Error Log — सिर्फ़ एडमिन के लिए =================
+         नियम: छात्र को स्क्रीन पर कोई तकनीकी error (code, Firebase संदेश, लोड-विवरण)
+         कभी नहीं दिखता — उसे सिर्फ़ छोटा दोस्ताना हिंदी संदेश मिलता है। हर विफलता का
+         पूरा विवरण (कौन-सा कदम, error code, संदेश) यहाँ दर्ज होता है और सिर्फ़
+         Admin Panel (anilx576@hotmail.com) में दिखता है। */
+      var errLog = store.get("ak_errlog", []);
+      function logError(where, err) {
+        try {
+          var entry = {
+            t: new Date().toLocaleString("en-IN"),
+            where: String(where || ""),
+            code: err && err.code ? String(err.code) : "",
+            msg: err && err.message ? String(err.message) : String(err == null ? "" : err)
+          };
+          errLog.push(entry);
+          if (errLog.length > 100) errLog = errLog.slice(-100);
+          store.set("ak_errlog", errLog);
+        } catch (e) {}
+        if (typeof renderErrLog === "function") { try { renderErrLog(); } catch (e) {} }
+      }
+
+      /* ================= छात्र-वार स्थानीय डेटा (uid-scoped keys) =================
+         एक ही डिवाइस पर दो छात्रों का डेटा कभी नहीं मिलता: टेस्ट, स्कोर-इतिहास,
+         गलत प्रश्न, बुकमार्क, विषय-प्रगति, दिन और अधूरा टेस्ट — सब Firebase uid
+         के हिसाब से अलग key में रहते हैं। मेहमान (guest/demo) के लिए अलग 'guest'
+         key है। स्थानीय (Firebase के बिना) लॉगिन में ईमेल से अलग key बनती है।
+         लॉगआउट पर in-memory डेटा पूरी तरह साफ़ होता है; लॉगिन पर सिर्फ़ उसी
+         छात्र का डेटा लोड होता है। */
+      var curUidKey = "guest";
+      var guestSessionActive = false; /* इसी सत्र में demo/guest चल रहा था — लॉगिन पर guest डेटा उसी खाते से जुड़ता है */
+      function keyFor(base, k) { return base + "::" + k; }
+      function uk(base) { return keyFor(base, curUidKey); }
+      function uidKeyFor(user) {
+        if (!user || user.demo) return "guest";
+        if (user.uid) return "u:" + user.uid;
+        return "e:" + String(user.email || "local").toLowerCase();
+      }
+      var USER_KEYS = ["ak_profile", "ak_history", "ak_wrong", "ak_bookmarks", "ak_subj", "ak_days", "ak_last", "ak_test"];
+
       var ARTS_SUBJECTS = ["अर्थशास्त्र", "भूगोल", "गृह विज्ञान", "मनोविज्ञान", "राजनीति विज्ञान",
         "इतिहास", "समाजशास्त्र", "हिंदी", "अंग्रेज़ी"];
 
@@ -1145,28 +1255,86 @@
       var state = {
         user: null,          /* {name, email, uid, demo} */
         lang: store.get("ak_lang", "hi"),
-        profile: store.get("ak_profile", { goal: DEFAULT_GOAL }),
-        history: store.get("ak_history", []),        /* [{title, subject, date, ts, score, max, correct, wrong, skipped, acc, used, total}] */
-        wrong: store.get("ak_wrong", []),            /* [{q, options, h, exp, subject, mine}] */
-        bookmarks: store.get("ak_bookmarks", []),    /* [{q, options, h, exp, subject}] */
-        blocked: store.get("ak_blocked", []),        /* एडमिन द्वारा छिपाए गए प्रश्नों के पाठ */
-        subjStats: store.get("ak_subj", {}),         /* subject -> {answered, correct} */
-        days: store.get("ak_days", []),              /* ["2026-12-5", ...] */
-        lastResult: store.get("ak_last", null),
+        profile: store.get(uk("ak_profile"), { goal: DEFAULT_GOAL }),
+        history: store.get(uk("ak_history"), []),        /* [{title, subject, date, ts, score, max, correct, wrong, skipped, acc, used, total}] */
+        wrong: store.get(uk("ak_wrong"), []),            /* [{q, options, h, exp, subject, mine}] */
+        bookmarks: store.get(uk("ak_bookmarks"), []),    /* [{q, options, h, exp, subject}] */
+        blocked: store.get("ak_blocked", []),        /* एडमिन द्वारा छिपाए गए प्रश्नों के पाठ (डिवाइस-स्तरीय) */
+        subjStats: store.get(uk("ak_subj"), {}),         /* subject -> {answered, correct} */
+        days: store.get(uk("ak_days"), []),              /* ["2026-12-5", ...] */
+        lastResult: store.get(uk("ak_last"), null),
         test: null,
         boardRows: null,
         myRank: 0
       };
 
       function persistProgress() {
-        store.set("ak_profile", state.profile);
-        store.set("ak_history", state.history.slice(-60));
-        store.set("ak_wrong", state.wrong.slice(-200));
-        store.set("ak_bookmarks", state.bookmarks.slice(-200));
-        store.set("ak_subj", state.subjStats);
-        store.set("ak_days", state.days);
-        store.set("ak_last", state.lastResult);
+        store.set(uk("ak_profile"), state.profile);
+        store.set(uk("ak_history"), state.history.slice(-60));
+        store.set(uk("ak_wrong"), state.wrong.slice(-200));
+        store.set(uk("ak_bookmarks"), state.bookmarks.slice(-200));
+        store.set(uk("ak_subj"), state.subjStats);
+        store.set(uk("ak_days"), state.days);
+        store.set(uk("ak_last"), state.lastResult);
         cloudSave();
+      }
+
+      /* मौजूदा छात्र का सारा in-memory डेटा खाली करना — लॉगआउट पर और खाता बदलने पर,
+         ताकि अगले छात्र को पिछले का "1 टेस्ट" जैसा कुछ भी न दिखे। */
+      function resetUserMemory() {
+        state.profile = { goal: DEFAULT_GOAL };
+        state.history = [];
+        state.wrong = [];
+        state.bookmarks = [];
+        state.subjStats = {};
+        state.days = [];
+        state.lastResult = null;
+        state.test = null;
+        state.myRank = 0;
+      }
+      /* सिर्फ़ curUidKey वाले छात्र का सहेजा डेटा मेमोरी में लोड करना */
+      function loadUserData() {
+        state.profile = store.get(uk("ak_profile"), { goal: DEFAULT_GOAL });
+        if (!state.profile || !state.profile.goal) state.profile = { goal: DEFAULT_GOAL };
+        state.history = store.get(uk("ak_history"), []);
+        state.wrong = store.get(uk("ak_wrong"), []);
+        state.bookmarks = store.get(uk("ak_bookmarks"), []);
+        state.subjStats = store.get(uk("ak_subj"), {});
+        state.days = store.get(uk("ak_days"), []);
+        state.lastResult = store.get(uk("ak_last"), null);
+      }
+      /* इसी सत्र में guest/demo से आए छात्र का guest डेटा उसके अपने खाते में जोड़ना
+         (पुरानी सुविधा) — फिर guest key साफ़, ताकि किसी और खाते में वह डेटा न जाए। */
+      function mergeGuestInto(newKey) {
+        var G = "guest";
+        var any = false;
+        USER_KEYS.forEach(function (b) { if (store.get(keyFor(b, G), null) !== null) any = true; });
+        if (!any) return;
+        var gh = store.get(keyFor("ak_history", G), []), uh = store.get(keyFor("ak_history", newKey), []);
+        store.set(keyFor("ak_history", newKey), mergeByKey(uh, gh, function (h) { return (h.ts || 0) + "|" + (h.title || ""); }, 60));
+        store.set(keyFor("ak_wrong", newKey), mergeByKey(store.get(keyFor("ak_wrong", newKey), []), store.get(keyFor("ak_wrong", G), []), function (w) { return w.q || ""; }, 200));
+        store.set(keyFor("ak_bookmarks", newKey), mergeByKey(store.get(keyFor("ak_bookmarks", newKey), []), store.get(keyFor("ak_bookmarks", G), []), function (w) { return w.q || ""; }, 200));
+        var gd = store.get(keyFor("ak_days", G), []), ud = store.get(keyFor("ak_days", newKey), []);
+        store.set(keyFor("ak_days", newKey), mergeByKey(ud.map(function (x) { return { d: x }; }), gd.map(function (x) { return { d: x }; }), function (o) { return o.d; }, 400).map(function (o) { return o.d; }));
+        var gs = store.get(keyFor("ak_subj", G), {}), us = store.get(keyFor("ak_subj", newKey), {});
+        for (var k in gs) { if (!us[k] || (gs[k].answered || 0) > (us[k].answered || 0)) us[k] = gs[k]; }
+        store.set(keyFor("ak_subj", newKey), us);
+        var gt = store.get(keyFor("ak_test", G), null);
+        if (gt && !store.get(keyFor("ak_test", newKey), null)) store.set(keyFor("ak_test", newKey), gt);
+        var gl = store.get(keyFor("ak_last", G), null);
+        if (gl && !store.get(keyFor("ak_last", newKey), null)) store.set(keyFor("ak_last", newKey), gl);
+        USER_KEYS.forEach(function (b) { store.del(keyFor(b, G)); });
+      }
+      /* खाता सक्रिय करना: पहले पुराना in-memory डेटा साफ़, फिर सिर्फ़ उसी uid का डेटा */
+      function setActiveUser(user) {
+        var newKey = uidKeyFor(user);
+        if (newKey !== curUidKey) {
+          if (guestSessionActive && newKey !== "guest") mergeGuestInto(newKey);
+          curUidKey = newKey;
+        }
+        guestSessionActive = newKey === "guest";
+        resetUserMemory();
+        loadUserData();
       }
 
       /* ================= Firebase (Hum Tum Padhe वाला ही प्रोजेक्ट) ================= */
@@ -1212,10 +1380,11 @@
             }
             if (fbUser) cloudLoadMerge();
             fbWatchBoard();
-          }, function () { fbFailed = true; renderLeaderboard(); });
+          }, function (err) { logError("auth-state", err); fbFailed = true; renderLeaderboard(); });
           setTimeout(function () { if (!fbReady) { fbFailed = true; renderLeaderboard(); } }, 9000);
           setTimeout(function () { fbWatchBoard(); }, 1500);
         } catch (e) {
+          logError("firebase-init", e);
           fbFailed = true;
         }
       }
@@ -1251,7 +1420,8 @@
             fbFailed = false;
             renderLeaderboard();
             renderDashboard();
-          }, function () {
+          }, function (err) {
+            logError("leaderboard-watch", err);
             fbFailed = true; boardUnsub = null;
             renderLeaderboard();
           });
@@ -1276,7 +1446,7 @@
         };
         fbDb.collection("scores").add(payload).then(function () {
           if (!boardUnsub) fbWatchBoard();
-        }).catch(function () {});
+        }).catch(function (err) { logError("score-save", err); });
       }
 
       /* ============ छात्र का पूरा डेटा Firestore में (users/{uid}) ============
@@ -1301,7 +1471,7 @@
             days: state.days.slice(-400),
             updatedAt: Date.now()
           };
-          fbDb.collection("users").doc(fbUser.uid).set(doc, { merge: true }).catch(function () {});
+          fbDb.collection("users").doc(fbUser.uid).set(doc, { merge: true }).catch(function (err) { logError("cloud-save", err); });
         }, 700);
       }
       function mergeByKey(localArr, remoteArr, keyFn, cap) {
@@ -1318,7 +1488,10 @@
       function cloudLoadMerge() {
         if (!fbDb || !fbUser || _cloudLoadedFor === fbUser.uid) return;
         _cloudLoadedFor = fbUser.uid;
-        fbDb.collection("users").doc(fbUser.uid).get().then(function (snap) {
+        var forUid = fbUser.uid;
+        fbDb.collection("users").doc(forUid).get().then(function (snap) {
+          /* इस बीच लॉगआउट/खाता बदल गया हो तो पुराने छात्र का डेटा नए सत्र में न मिले */
+          if (!fbUser || fbUser.uid !== forUid || curUidKey !== "u:" + forUid) return;
           if (!snap.exists) { cloudSave(); return; }
           var d = snap.data() || {};
           state.history = mergeByKey(state.history, d.history, function (h) { return (h.ts || 0) + "|" + (h.title || ""); }, 60);
@@ -1336,7 +1509,7 @@
           renderDashboard(); renderHistory(); renderRevision(); updateWrongBadge();
           if (state.lastResult) renderResult();
           toast("आपका सहेजा हुआ डेटा इस डिवाइस से जुड़ गया है।");
-        }).catch(function () {});
+        }).catch(function (err) { logError("cloud-load", err); });
       }
 
       /* ================= लॉगिन / साइन अप ================= */
@@ -1369,6 +1542,7 @@
       function isAdmin() { return !!(state.user && !state.user.demo && (state.user.email || "").toLowerCase() === ADMIN_EMAIL); }
 
       function enterApp(user) {
+        setActiveUser(user);
         state.user = user;
         $("loginView").style.display = "none";
         $("pageView").style.display = "none";
@@ -1381,7 +1555,7 @@
         $("profName").value = user.name;
         $("profEmail").value = user.email || (user.demo ? "डेमो मोड — बिना खाते के" : "");
         $("profGoal").value = state.profile.goal || DEFAULT_GOAL;
-        if (state.profile.goal !== $("profGoal").value) { state.profile.goal = $("profGoal").value; store.set("ak_profile", state.profile); }
+        if (state.profile.goal !== $("profGoal").value) { state.profile.goal = $("profGoal").value; store.set(uk("ak_profile"), state.profile); }
         renderDashboard();
         renderLists();
         updateResumeBanners();
@@ -1392,15 +1566,15 @@
         if (state.lastResult) renderResult();
         switchView("dashboard");
         if (!user.demo) toast("स्वागत है, " + user.name + "!");
-        var sv = store.get("ak_test", null);
-        if (sv && sv.data && sv.data.title) setTimeout(function () { toast("एक अधूरा टेस्ट मिला: " + sv.data.title + " — डैशबोर्ड से वहीं से जारी करें।"); }, 600);
+        var sv = store.get(uk("ak_test"), null);
+        if (sv && sv.data && sv.data.title) setTimeout(function () { toast(L("एक अधूरा टेस्ट मिला: ", "An unfinished test was found: ") + sv.data.title + L(" — डैशबोर्ड से वहीं से जारी करें।", " — resume it from the dashboard.")); }, 600);
         if (fbUser) cloudLoadMerge();
       }
 
       $("googleLoginBtn").addEventListener("click", function () {
         if (!fbAuth) { showAuthMsg("Google लॉगिन अभी जुड़ नहीं पाया — कृपया ईमेल और पासवर्ड से " + (authMode === "signup" ? "खाता बनाएँ।" : "लॉगिन करें।"), ""); return; }
         var provider = new firebase.auth.GoogleAuthProvider();
-        fbAuth.signInWithPopup(provider).catch(function (err) { showAuthMsg(fbErrMsg(err), ""); });
+        fbAuth.signInWithPopup(provider).catch(function (err) { logError("google-login", err); showAuthMsg(fbErrMsg(err), ""); });
       });
 
       $("loginForm").addEventListener("submit", function (e) {
@@ -1420,16 +1594,16 @@
         }
         if (authMode === "signup") {
           fbAuth.createUserWithEmailAndPassword(email, pass).then(function (cred) {
-            if (cred.user && cred.user.updateProfile) cred.user.updateProfile({ displayName: name }).catch(function () {});
+            if (cred.user && cred.user.updateProfile) cred.user.updateProfile({ displayName: name }).catch(function (err2) { logError("signup-name", err2); });
             enterApp({ name: name, email: email, uid: cred.user ? cred.user.uid : "", demo: false });
-          }).catch(function (err) { showAuthMsg(fbErrMsg(err), ""); });
+          }).catch(function (err) { logError("email-signup", err); showAuthMsg(fbErrMsg(err), ""); });
         } else {
           fbAuth.signInWithEmailAndPassword(email, pass).then(function (cred) {
             enterApp({
               name: (cred.user && cred.user.displayName) || nameFromEmail(email),
               email: email, uid: cred.user ? cred.user.uid : "", demo: false
             });
-          }).catch(function (err) { showAuthMsg(fbErrMsg(err), ""); });
+          }).catch(function (err) { logError("email-login", err); showAuthMsg(fbErrMsg(err), ""); });
         }
       });
 
@@ -1451,6 +1625,7 @@
           ok.textContent = "पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है। ईमेल खोलकर नया पासवर्ड बनाएँ।";
           ok.classList.add("show");
         }).catch(function (e2) {
+          logError("password-reset", e2);
           err.textContent = fbErrMsg(e2);
           err.classList.add("show");
         });
@@ -1462,7 +1637,7 @@
           if (!bankSynced || !BANK) { toast("Arts प्रश्न-बैंक अभी लोड नहीं हुआ है — इंटरनेट जाँचकर पेज फिर खोलें।"); return; }
           enterApp({ name: "मेहमान छात्र", email: "", uid: "", demo: true });
           var subs = ["अर्थशास्त्र", "भूगोल", "इतिहास", "राजनीति विज्ञान", "हिंदी"];
-          var t = buildMixedTest("डेमो टेस्ट — Arts प्रश्न-बैंक (सिंक किया गया)", subs, 10);
+          var t = buildMixedTest(L("डेमो टेस्ट — Arts प्रश्न-बैंक (सिंक किया गया)", "Demo Test — Arts Question Bank (Synced)"), subs, 10);
           if (!t.questions.length) { toast("Arts प्रश्न-बैंक अभी लोड नहीं हुआ है।"); return; }
           requestStartTest(t);
           toast("डेमो टेस्ट शुरू — लॉगिन करने पर स्कोर लीडरबोर्ड पर भी जाएगा; डेमो का डेटा इस डिवाइस पर सेव रहता है।");
@@ -1512,20 +1687,52 @@
         return a;
       }
 
-      /* ============ Arts प्रश्न-बैंक सिंक — GitHub (Aabhyas/Kendra) arts-database.json ============
-         साइट खुलते ही लाइव फ़ाइल से 2,913 प्रश्न (9 विषय, कक्षा 12 Arts, बिहार बोर्ड) लोड होते हैं।
-         लाइव फ़ाइल न मिले तो साथ रखी प्रति (assets) चलती है। दोनों न मिलें तो कोई प्रश्न नहीं
-         दिखाया जाता — साइट पर कोई और (पुराना/बिल्ट-इन) प्रश्न-स्रोत नहीं है।
+      /* ============ Arts प्रश्न-बैंक सिंक — सिर्फ़ रूट वाली arts-database.json ============
+         साइट खुलते ही रूट की लाइव फ़ाइल से 2,315 प्रश्न (9 विषय, कक्षा 12 Arts, बिहार बोर्ड)
+         लोड होते हैं। फ़ाइल की कोई दूसरी प्रति (assets वाली) और कोई fallback नहीं है —
+         export में bank की कोई embedded copy नहीं रहती। लाइव फ़ाइल न मिले तो सिर्फ़
+         "लोड नहीं हो पाया" दिखता है, पुराने प्रश्न कभी नहीं दिखाए जाते।
          सिंक होते ही BANK भरता है — इसलिए मॉक, प्रश्न-सेट, विषयवार, पूर्ण लंबाई, PYQ, डेमो,
          आज का टेस्ट, डैशबोर्ड प्रगति और स्कोर — सब सिंक किए गए प्रश्नों से ही बनते हैं। */
       var ARTS_DB_URLS = [
-        "https://aabhyas.github.io/Kendra/arts-database.json",
-        "assets/arts-database.json"
+        "arts-database.json",
+        "https://aabhyas.github.io/Kendra/arts-database.json"
       ];
       var ARTS_SUBJECT_HI = {
         "ECONOMICS": "अर्थशास्त्र", "GEOGRAPHY": "भूगोल", "HOME SCIENCE": "गृह विज्ञान",
         "PSYCHOLOGY": "मनोविज्ञान", "POLITICAL SCIENCE": "राजनीति विज्ञान", "HISTORY": "इतिहास",
         "SOCIOLOGY": "समाजशास्त्र", "HINDI": "हिंदी", "ENGLISH": "अंग्रेज़ी"
+      };
+      /* English नाम — EN चुनने पर हर गतिशील हिस्सा (विषय, टॉपिक, पेपर के नाम) भी English में दिखता है */
+      var SUBJ_EN_BY_HI = {
+        "अर्थशास्त्र": "Economics", "भूगोल": "Geography", "गृह विज्ञान": "Home Science",
+        "मनोविज्ञान": "Psychology", "राजनीति विज्ञान": "Political Science", "इतिहास": "History",
+        "समाजशास्त्र": "Sociology", "हिंदी": "Hindi", "अंग्रेज़ी": "English", "मिश्रित": "Mixed", "रिवीजन": "Revision"
+      };
+      function subjName(hi) { return state.lang === "en" ? (SUBJ_EN_BY_HI[hi] || hi) : hi; }
+      var TOPIC_EN = {
+        "मांग और पूर्ति": "Demand and Supply", "उत्पादन और लागत": "Production and Cost", "बाज़ार और कीमत": "Market and Price",
+        "राष्ट्रीय आय": "National Income", "मुद्रा और बैंकिंग": "Money and Banking", "सरकारी बजट और कर": "Government Budget and Tax",
+        "उपभोक्ता व्यवहार": "Consumer Behaviour", "रोज़गार और गरीबी": "Employment and Poverty", "विदेशी व्यापार": "Foreign Trade",
+        "आर्थिक सुधार और विकास": "Economic Reforms and Development",
+        "पृथ्वी और सौरमंडल": "Earth and the Solar System", "चट्टानें और भू-आकृतियाँ": "Rocks and Landforms", "जलवायु और मौसम": "Climate and Weather",
+        "नदियाँ और जल संसाधन": "Rivers and Water Resources", "मिट्टी और वनस्पति": "Soil and Vegetation", "कृषि": "Agriculture",
+        "खनिज और उद्योग": "Minerals and Industry", "जनसंख्या": "Population", "परिवहन और व्यापार": "Transport and Trade", "भारत का भूगोल": "Geography of India",
+        "प्राचीन भारत": "Ancient India", "मध्यकालीन भारत": "Medieval India", "ब्रिटिश शासन": "British Rule", "स्वतंत्रता आंदोलन": "Freedom Movement",
+        "भारतीय संविधान की पृष्ठभूमि": "Background of the Indian Constitution", "विश्व इतिहास": "World History", "बिहार का इतिहास": "History of Bihar",
+        "भारतीय संविधान": "Indian Constitution", "संसद और कार्यपालिका": "Parliament and Executive", "न्यायपालिका": "Judiciary",
+        "संघवाद और स्थानीय शासन": "Federalism and Local Governance", "राजनीतिक दल और चुनाव": "Political Parties and Elections",
+        "अंतरराष्ट्रीय संबंध": "International Relations", "लोकतंत्र और शासन": "Democracy and Governance",
+        "मनोविज्ञान का परिचय": "Introduction to Psychology", "अधिगम (सीखना)": "Learning", "स्मृति और विस्मृति": "Memory and Forgetting",
+        "बुद्धि और योग्यता": "Intelligence and Aptitude", "व्यक्तित्व": "Personality", "प्रेरणा और संवेग": "Motivation and Emotion",
+        "मानसिक स्वास्थ्य और विकार": "Mental Health and Disorders", "धारणा और ध्यान": "Perception and Attention",
+        "आहार और पोषण": "Food and Nutrition", "मानव विकास": "Human Development", "स्वास्थ्य और रोग": "Health and Disease",
+        "वस्त्र और परिधान": "Clothing and Textiles", "गृह प्रबंधन": "Home Management", "प्राथमिक चिकित्सा और सुरक्षा": "First Aid and Safety",
+        "शरीर क्रिया विज्ञान": "Human Physiology",
+        "समाजशास्त्र का परिचय": "Introduction to Sociology", "परिवार और विवाह": "Family and Marriage", "जाति और वर्ग": "Caste and Class",
+        "धर्म और संस्कृति": "Religion and Culture", "सामाजिक परिवर्तन": "Social Change", "सामाजिक समस्याएँ": "Social Problems",
+        "जनजाति और ग्रामीण समाज": "Tribes and Rural Society",
+        "हिंदी साहित्य का इतिहास": "History of Hindi Literature", "कवि और रचनाएँ": "Poets and Works", "व्याकरण": "Grammar", "रस और छंद": "Rasa and Prosody"
       };
       var ARTS_SET_SIZE = 25;   /* प्रश्न-सेट (अध्यायवार सूची) में प्रश्नों की संख्या */
       var SUBJ_TEST_SIZE = 30;  /* विषयवार टेस्ट में प्रश्नों की संख्या */
@@ -1561,6 +1768,14 @@
         for (var i = 0; i < bl.length; i++) if (bl[i] === text) return true;
         return false;
       }
+      /* "इनमें से सभी / उपर्युक्त सभी / उपरोक्त सभी" वाले विकल्प वाला प्रश्न बिना पढ़े
+         अंदाज़ा लगाने योग्य होता है — ऐसे प्रश्न bank से हटाए जा चुके हैं (bank अब 2,315);
+         सुरक्षा के लिए लोड होते समय भी कोई ऐसा प्रश्न आ जाए तो वह यहीं रुक जाता है। */
+      var ALL_ABOVE_PAT = /इनमें से सभी|उपर्युक्त सभी|उपरोक्त सभी|सभी उपर्युक्त/;
+      function hasAllAboveOption(opts) {
+        for (var i = 0; i < opts.length; i++) if (ALL_ABOVE_PAT.test(String(opts[i]))) return true;
+        return false;
+      }
       function convertArtsDb(data) {
         if (!data || !data.papers || !data.papers.length) return null;
         var subjects = [], total = 0;
@@ -1575,6 +1790,7 @@
             if (!q || !q.question || !q.options || q.options.length !== 4) continue;
             var qText = String(q.question);
             if (questionBlocked(qText, en)) continue;
+            if (hasAllAboveOption(q.options)) continue;
             var h = "";
             if (q.k) h = String(q.k);
             else {
@@ -1617,7 +1833,11 @@
           });
           if (hits > bestHits) { bestHits = hits; best = tp[0]; }
         });
-        if (best && bestHits >= 3) return best + " — प्रश्न-सेट " + setNo;
+        if (best && bestHits >= 3) {
+          if (state.lang === "en") return (TOPIC_EN[best] || "Question Set") + " — Question Set " + setNo;
+          return best + " — प्रश्न-सेट " + setNo;
+        }
+        if (state.lang === "en") return "Question Set " + setNo + " (Questions " + from + "–" + to + ")";
         return "प्रश्न-सेट " + setNo + " (प्रश्न " + from + "–" + to + ")";
       }
       function buildDynChapters(subjects) {
@@ -1638,12 +1858,15 @@
         if (s.qs.length <= n) picked = s.qs.slice();
         else { var step = s.qs.length / n; for (i = 0; i < n; i++) picked.push(s.qs[Math.floor(i * step)]); }
         var qs = picked.map(function (q) { return normQ(q, s.hi); });
-        return { id: "arts-paper-" + s.en, title: "PYQ-पैटर्न अभ्यास पेपर — कक्षा 12 " + s.hi + " (Arts)", subject: s.hi, cls: 12, questions: qs, seconds: qs.length * 60 };
+        return { id: "arts-paper-" + s.en, title: L("PYQ-पैटर्न अभ्यास पेपर — कक्षा 12 " + s.hi + " (Arts)", "PYQ-Pattern Practice Paper — Class 12 " + subjName(s.hi) + " (Arts)"), subject: s.hi, cls: 12, questions: qs, seconds: qs.length * 60 };
       }
       function syncText() {
-        if (syncState === "synced") return "<b>प्रश्न-बैंक सिंक हो गया ✓</b> — Arts डेटाबेस से <b>" + syncTotal.toLocaleString("en-IN") + " प्रश्न</b>, 9 विषय (कक्षा 12, बिहार बोर्ड)। मॉक, प्रश्न-सेट, विषयवार, पूर्ण लंबाई, PYQ-पैटर्न और डेमो — सभी टेस्ट इन्हीं प्रश्नों से बन रहे हैं।";
-        if (syncState === "fallback") return "<b>प्रश्न-बैंक लोड नहीं हो पाया</b> — Arts डेटाबेस नहीं मिल पाया, इसलिए इस समय कोई प्रश्न नहीं दिखाया जा रहा है। प्रश्न सिर्फ़ सिंक किए गए Arts डेटाबेस (2,913 प्रश्न) से ही आते हैं — इंटरनेट जाँचकर पेज फिर खोलें।";
-        return "<b>प्रश्न-बैंक सिंक हो रहा है…</b> Arts डेटाबेस (2,913 प्रश्न) लोड हो रहा है — एक क्षण रुकें।";
+        if (syncState === "synced") return L("<b>प्रश्न-बैंक सिंक हो गया ✓</b> — Arts डेटाबेस से <b>" + syncTotal.toLocaleString("en-IN") + " प्रश्न</b>, 9 विषय (कक्षा 12, बिहार बोर्ड)। मॉक, प्रश्न-सेट, विषयवार, पूर्ण लंबाई, PYQ-पैटर्न और डेमो — सभी टेस्ट इन्हीं प्रश्नों से बन रहे हैं।",
+          "<b>Question bank synced ✓</b> — <b>" + syncTotal.toLocaleString("en-IN") + " questions</b> from the Arts database, 9 subjects (Class 12, Bihar Board). Mock tests, question sets, subject tests, full-length tests, PYQ-pattern papers and the demo — all are built from these questions.");
+        if (syncState === "fallback") return L("<b>प्रश्न-बैंक लोड नहीं हो पाया</b> — इस समय कोई प्रश्न नहीं दिखाया जा रहा है। इंटरनेट जाँचकर पेज फिर खोलें।",
+          "<b>The question bank could not be loaded</b> — no questions are being shown right now. Please check your internet connection and reopen the page.");
+        return L("<b>प्रश्न-बैंक सिंक हो रहा है…</b> Arts डेटाबेस (2,315 प्रश्न) लोड हो रहा है — एक क्षण रुकें।",
+          "<b>Syncing the question bank…</b> The Arts database (2,315 questions) is loading — please wait a moment.");
       }
       function updateSyncUI() {
         var html = syncText();
@@ -1657,13 +1880,15 @@
       }
       function updateSyncedTexts() {
         var n = syncTotal.toLocaleString("en-IN");
-        var lb = $("loginBankLine"); if (lb) lb.textContent = "सिंक किया गया Arts प्रश्न-बैंक — " + n + " प्रश्न, 9 विषय (कक्षा 12)";
-        var td = $("todayDesc"); if (td) td.textContent = "सिंक किए गए Arts प्रश्न-बैंक से मिश्रित अभ्यास — अर्थशास्त्र, भूगोल, इतिहास, राजनीति विज्ञान और हिंदी के प्रश्न।";
-        var fh = $("fullHead"); if (fh) fh.textContent = "पूर्ण लंबाई टेस्ट — कक्षा 12 (कला संकाय / Arts)";
-        var fs = $("fullSub"); if (fs) fs.textContent = "बोर्ड परीक्षा जैसे माहौल के लिए। सभी प्रश्न सिंक किए गए Arts प्रश्न-बैंक (" + n + " प्रश्न) से आते हैं।";
-        var ss = $("subjSub"); if (ss) ss.textContent = "हर विषय का टेस्ट उतने ही प्रश्नों का होता है जितने उस विषय में उपलब्ध हैं (अधिकतम 30); कार्ड पर उस विषय में कुल उपलब्ध प्रश्नों की संख्या भी दी है। अंग्रेज़ी और हिंदी में अभी कम प्रश्न हैं — यह कार्ड पर साफ़ लिखा है। सभी प्रश्न Arts डेटाबेस से ही आते हैं।";
-        var cs = $("chapSub"); if (cs) cs.textContent = "किसी भी विषय को खोलें — उसके प्रश्न 25–25 के सेटों में बँटे हैं। हर सेट का नाम उसके प्रश्नों के मुख्य टॉपिक पर रखा गया है; जहाँ टॉपिक साफ़ न हो, वहाँ ईमानदारी से सिर्फ़ ‘प्रश्न-सेट’ लिखा है — ये असली पाठ्यपुस्तक अध्याय नहीं हैं।";
-        var pd = $("pyqDesc"); if (pd) pd.innerHTML = "ये असली पिछले वर्षों के पेपर <b>नहीं</b> हैं — ये Arts प्रश्न-बैंक (" + n + " प्रश्न) से बने <b>PYQ-पैटर्न अभ्यास पेपर</b> हैं: बोर्ड परीक्षा के पैटर्न पर आधारित अभ्यास सेट। किसी वर्ष का दावा इन पर नहीं किया जाता।";
+        var lb = $("loginBankLine"); if (lb) lb.textContent = L("सिंक किया गया Arts प्रश्न-बैंक — " + n + " प्रश्न, 9 विषय (कक्षा 12)", "Synced Arts question bank — " + n + " questions, 9 subjects (Class 12)");
+        var td = $("todayDesc"); if (td) td.textContent = L("सिंक किए गए Arts प्रश्न-बैंक से मिश्रित अभ्यास — अर्थशास्त्र, भूगोल, इतिहास, राजनीति विज्ञान और हिंदी के प्रश्न।", "Mixed practice from the synced Arts question bank — questions from Economics, Geography, History, Political Science and Hindi.");
+        var fh = $("fullHead"); if (fh) fh.textContent = L("पूर्ण लंबाई टेस्ट — कक्षा 12 (कला संकाय / Arts)", "Full-Length Tests — Class 12 (Arts Faculty)");
+        var fs = $("fullSub"); if (fs) fs.textContent = L("बोर्ड परीक्षा जैसे माहौल के लिए। सभी प्रश्न सिंक किए गए Arts प्रश्न-बैंक (" + n + " प्रश्न) से आते हैं।", "For a board-exam-like feel. All questions come from the synced Arts question bank (" + n + " questions).");
+        var sh = $("subjHead"); if (sh) sh.textContent = L("विषयवार टेस्ट — कक्षा 12 (Arts के सभी विषय)", "Subject-wise Tests — Class 12 (All Arts Subjects)");
+        var ss = $("subjSub"); if (ss) ss.textContent = L("हर विषय का टेस्ट उतने ही प्रश्नों का होता है जितने उस विषय में उपलब्ध हैं (अधिकतम 30); कार्ड पर उस विषय में कुल उपलब्ध प्रश्नों की संख्या भी दी है। अंग्रेज़ी (9) और हिंदी (10) में अभी कम प्रश्न हैं — यह कार्ड पर साफ़ लिखा है। सभी प्रश्न Arts डेटाबेस से ही आते हैं।", "Each subject test has as many questions as are available in that subject (maximum 30); the card also shows the total questions available in the subject. English (9) and Hindi (10) have fewer questions for now — this is clearly noted on their cards. All questions come only from the Arts database.");
+        var ch = $("chapHead"); if (ch) ch.textContent = L("प्रश्न-सेट — टॉपिक के अनुसार (कक्षा 12)", "Question Sets — By Topic (Class 12)");
+        var cs = $("chapSub"); if (cs) cs.textContent = L("किसी भी विषय को खोलें — उसके प्रश्न 25–25 के सेटों में बँटे हैं। हर सेट का नाम उसके प्रश्नों के मुख्य टॉपिक पर रखा गया है; जहाँ टॉपिक साफ़ न हो, वहाँ ईमानदारी से सिर्फ़ ‘प्रश्न-सेट’ लिखा है — ये असली पाठ्यपुस्तक अध्याय नहीं हैं।", "Open any subject — its questions are divided into sets of 25. Each set is named after the main topic of its questions; where the topic is not clear, it honestly just says ‘Question Set’ — these are not real textbook chapters.");
+        var pd = $("pyqDesc"); if (pd) pd.innerHTML = L("ये असली पिछले वर्षों के पेपर <b>नहीं</b> हैं — ये Arts प्रश्न-बैंक (" + n + " प्रश्न) से बने <b>PYQ-पैटर्न अभ्यास पेपर</b> हैं: बोर्ड परीक्षा के पैटर्न पर आधारित अभ्यास सेट। किसी वर्ष का दावा इन पर नहीं किया जाता।", "These are <b>not</b> real previous-year papers — they are <b>PYQ-pattern practice papers</b> built from the Arts question bank (" + n + " questions): practice sets based on the board exam pattern. No year is claimed for them.");
       }
       function applySyncedBank(conv) {
         BANK = { subjects: conv.subjects, pyq: [] };
@@ -1682,26 +1907,30 @@
         syncState = "loading";
         updateSyncUI();
         if (typeof fetch === "undefined") {
+          logError("bank-load", new Error("fetch उपलब्ध नहीं है"));
           syncState = "fallback";
           updateSyncUI();
           syncPromise = Promise.resolve(false);
           return syncPromise;
         }
+        var lastErr = null;
         var attempt = function (i) {
-          if (i >= ARTS_DB_URLS.length) return Promise.reject(new Error("no-source"));
+          if (i >= ARTS_DB_URLS.length) return Promise.reject(lastErr || new Error("no-source"));
           return fetch(ARTS_DB_URLS[i], { cache: "no-store" }).then(function (r) {
-            if (!r.ok) throw new Error("http-" + r.status);
+            if (!r.ok) throw new Error("http-" + r.status + " @ " + ARTS_DB_URLS[i]);
             return r.json();
           }).then(function (data) {
             var conv = convertArtsDb(data);
-            if (!conv) throw new Error("bad-format");
+            if (!conv) throw new Error("bad-format @ " + ARTS_DB_URLS[i]);
             return conv;
-          }).catch(function () { return attempt(i + 1); });
+          }).catch(function (err) { lastErr = err; return attempt(i + 1); });
         };
         syncPromise = attempt(0).then(function (conv) {
           applySyncedBank(conv);
           return true;
-        }).catch(function () {
+        }).catch(function (err) {
+          /* छात्र को सिर्फ़ दोस्ताना "लोड नहीं हो पाया" दिखता है — तकनीकी विवरण सिर्फ़ एडमिन लॉग में */
+          logError("bank-load", err);
           syncState = "fallback";
           bankSynced = false;
           updateSyncUI();
@@ -1720,7 +1949,7 @@
         if (!ch || !ch.i.length) return null;
         var qs = ch.i.map(function (ix) { return normQ(s.qs[ix], s.hi); });
         qs = shuffled(qs);
-        return { id: "chap-" + si + "-" + ci, title: "प्रश्न-सेट टेस्ट — " + s.hi + " • " + ch.n + " (कक्षा 12)", subject: s.hi, questions: qs, seconds: qs.length * 60 };
+        return { id: "chap-" + si + "-" + ci, title: L("प्रश्न-सेट टेस्ट — " + s.hi + " • " + ch.n + " (कक्षा 12)", "Question-Set Test — " + subjName(s.hi) + " • " + ch.n + " (Class 12)"), subject: s.hi, questions: qs, seconds: qs.length * 60 };
       }
       function buildSubjectTest(hi) {
         var s = bankSubject(hi);
@@ -1728,7 +1957,7 @@
         var pool = shuffled(s.qs);
         if (bankSynced && pool.length > SUBJ_TEST_SIZE) pool = pool.slice(0, SUBJ_TEST_SIZE);
         var qs = pool.map(function (q) { return normQ(q, hi); });
-        return { id: "subj-" + hi, title: "विषयवार टेस्ट — " + hi + " (कक्षा 12)", subject: hi, questions: qs, seconds: qs.length * 60 };
+        return { id: "subj-" + hi, title: L("विषयवार टेस्ट — " + hi + " (कक्षा 12)", "Subject Test — " + subjName(hi) + " (Class 12)"), subject: hi, questions: qs, seconds: qs.length * 60 };
       }
       function buildFullTest(streamKey, streamHi, subjects, count) {
         var pool = [];
@@ -1737,7 +1966,7 @@
           if (s) s.qs.forEach(function (q) { pool.push(normQ(q, hi)); });
         });
         var qs = shuffled(pool).slice(0, count || 30);
-        return { id: "full-" + streamKey, title: "पूर्ण लंबाई टेस्ट — कक्षा 12 (" + streamHi + ")", subject: "मिश्रित", questions: qs, seconds: qs.length * 60 };
+        return { id: "full-" + streamKey, title: L("पूर्ण लंबाई टेस्ट — कक्षा 12 (" + streamHi + ")", "Full-Length Test — Class 12 (Arts Faculty)"), subject: "मिश्रित", questions: qs, seconds: qs.length * 60 };
       }
       function buildMixedTest(title, subjects, count) {
         var pool = [];
@@ -1771,7 +2000,7 @@
         }
         if (id === "today") {
           if (!bankSynced || !BANK) return null;
-          return buildMixedTest("आज का टेस्ट — मिश्रित अभ्यास (कक्षा 12)", ["अर्थशास्त्र", "भूगोल", "इतिहास", "राजनीति विज्ञान", "हिंदी"], 10);
+          return buildMixedTest(L("आज का टेस्ट — मिश्रित अभ्यास (कक्षा 12)", "Today's Test — Mixed Practice (Class 12)"), ["अर्थशास्त्र", "भूगोल", "इतिहास", "राजनीति विज्ञान", "हिंदी"], 10);
         }
         var list = allTests();
         for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
@@ -1784,46 +2013,58 @@
         var n = t.questions ? t.questions.length : (t.n || 0);
         var mins = Math.round((t.seconds || n * 60) / 60);
         return '<div class="card test-item"><div><h3>' + esc(t.title) + '</h3>' +
-          '<div class="meta"><span>' + n + ' प्रश्न</span><span>' + mins + ' मिनट</span><span>कुल ' + (n * 2) + ' अंक</span>' +
+          '<div class="meta"><span>' + n + L(' प्रश्न', ' questions') + '</span><span>' + mins + L(' मिनट', ' min') + '</span><span>' + L('कुल ', 'Total ') + (n * 2) + L(' अंक', ' marks') + '</span>' +
           (tagHTML || "") + '</div></div>' +
-          '<button class="btn btn-primary" type="button" data-start="' + esc(t.id) + '">टेस्ट शुरू करें</button></div>';
+          '<button class="btn btn-primary" type="button" data-start="' + esc(t.id) + '">' + L('टेस्ट शुरू करें', 'Start Test') + '</button></div>';
+      }
+      function streamTagHTML(stream) {
+        if (stream === "science") return '<span class="tag science">' + L('विज्ञान', 'Science') + '</span>';
+        if (stream === "arts") return '<span class="tag arts">' + L('कला', 'Arts') + '</span>';
+        if (stream === "commerce") return '<span class="tag commerce">' + L('वाणिज्य', 'Commerce') + '</span>';
+        return '<span class="tag">' + L('सामान्य', 'General') + '</span>';
+      }
+      function bankPendingHTML() {
+        return '<div class="card empty-note"><h3>' + (syncState === "fallback" ? L("प्रश्न-बैंक लोड नहीं हो पाया", "The question bank could not be loaded") : L("प्रश्न-बैंक सिंक हो रहा है", "Syncing the question bank")) + '</h3><p>' +
+          (syncState === "fallback" ? L("कुछ गड़बड़ हुई — इंटरनेट जाँचकर पेज फिर खोलें।", "Something went wrong — please check your internet connection and reopen the page.")
+                                    : L("टेस्ट सिर्फ़ सिंक किए गए Arts डेटाबेस से बनते हैं।", "Tests are built only from the synced Arts database.")) + '</p></div>';
       }
       function renderLists() {
         if (listsRendered) return;
         listsRendered = true;
         if (bankSynced) {
+          var fullTag = '<span class="tag arts">' + L('सभी 9 Arts विषय • सिंक किया गया प्रश्न-बैंक', 'All 9 Arts subjects • Synced question bank') + '</span>';
           var full = [
-            { id: "full-arts", title: "पूर्ण लंबाई टेस्ट — कला संकाय (Arts)", n: 30, seconds: 1800, tag: '<span class="tag arts">सभी 9 Arts विषय • सिंक किया गया प्रश्न-बैंक</span>' },
-            { id: "full-arts50", title: "पूर्ण लंबाई टेस्ट — कला संकाय (Arts) • बड़ा पेपर", n: 50, seconds: 3000, tag: '<span class="tag arts">सभी 9 Arts विषय • सिंक किया गया प्रश्न-बैंक</span>' }
+            { id: "full-arts", title: L("पूर्ण लंबाई टेस्ट — कला संकाय (Arts)", "Full-Length Test — Arts Faculty"), n: 30, seconds: 1800, tag: fullTag },
+            { id: "full-arts50", title: L("पूर्ण लंबाई टेस्ट — कला संकाय (Arts) • बड़ा पेपर", "Full-Length Test — Arts Faculty • Bigger Paper"), n: 50, seconds: 3000, tag: fullTag }
           ];
           $("fullList").innerHTML = full.map(function (t) { return testCardHTML(t, t.tag); }).join("");
         } else {
-          $("fullList").innerHTML = '<div class="card empty-note"><h3>' + (syncState === "fallback" ? "प्रश्न-बैंक लोड नहीं हो पाया" : "प्रश्न-बैंक सिंक हो रहा है") + '</h3><p>टेस्ट सिर्फ़ सिंक किए गए Arts डेटाबेस (2,913 प्रश्न) से बनते हैं।</p></div>';
+          $("fullList").innerHTML = bankPendingHTML();
         }
         /* विषयवार */
         if (BANK) {
           $("subjectList").innerHTML = BANK.subjects.map(function (s) {
-            var streamTag = s.stream === "science" ? '<span class="tag science">विज्ञान</span>' : s.stream === "arts" ? '<span class="tag arts">कला</span>' : s.stream === "commerce" ? '<span class="tag commerce">वाणिज्य</span>' : '<span class="tag">सामान्य</span>';
+            var streamTag = streamTagHTML(s.stream);
             var tn = bankSynced ? Math.min(s.qs.length, SUBJ_TEST_SIZE) : s.qs.length;
-            var extra = bankSynced ? '<span class="tag">कुल ' + s.qs.length + ' प्रश्न उपलब्ध</span>' : "";
-            if (s.qs.length < SUBJ_TEST_SIZE) extra += '<span class="tag commerce">इस विषय में अभी सिर्फ़ ' + s.qs.length + ' प्रश्न हैं — टेस्ट भी ' + tn + ' प्रश्नों का ही होगा</span>';
-            return testCardHTML({ id: "subj-" + s.hi, title: s.hi + " — कक्षा 12", n: tn, seconds: tn * 60 }, streamTag + extra);
+            var extra = bankSynced ? '<span class="tag">' + L('कुल ' + s.qs.length + ' प्रश्न उपलब्ध', s.qs.length + ' questions available in total') + '</span>' : "";
+            if (s.qs.length < SUBJ_TEST_SIZE) extra += '<span class="tag commerce">' + L('इस विषय में अभी सिर्फ़ ' + s.qs.length + ' प्रश्न हैं — टेस्ट भी ' + tn + ' प्रश्नों का ही होगा', 'This subject has only ' + s.qs.length + ' questions so far — the test will also have ' + tn + ' questions') + '</span>';
+            return testCardHTML({ id: "subj-" + s.hi, title: subjName(s.hi) + L(" — कक्षा 12", " — Class 12"), n: tn, seconds: tn * 60 }, streamTag + extra);
           }).join("");
         }
         /* अध्यायवार / प्रश्न-सेट — हर विषय के अंदर उसके समूहों की सूची */
         if (BANK) {
           $("chapterBox").innerHTML = BANK.subjects.map(function (s, si) {
             var chs = getChapters(s.hi);
-            var streamTag = s.stream === "science" ? '<span class="tag science">विज्ञान</span>' : s.stream === "arts" ? '<span class="tag arts">कला</span>' : s.stream === "commerce" ? '<span class="tag commerce">वाणिज्य</span>' : '<span class="tag">सामान्य</span>';
+            var streamTag = streamTagHTML(s.stream);
             var rows = chs.map(function (ch, ci) {
               var n = ch.i.length;
               return '<div class="chap-item"><div><div class="chap-name">' + (ci + 1) + ". " + esc(ch.n) + '</div>' +
-                '<div class="chap-meta">' + n + ' प्रश्न • ' + n + ' मिनट • कुल ' + (n * 2) + ' अंक</div></div>' +
-                '<button class="btn btn-primary" type="button" data-start="chap-' + si + '-' + ci + '">टेस्ट शुरू करें</button></div>';
+                '<div class="chap-meta">' + n + L(' प्रश्न • ', ' questions • ') + n + L(' मिनट • कुल ', ' min • Total ') + (n * 2) + L(' अंक', ' marks') + '</div></div>' +
+                '<button class="btn btn-primary" type="button" data-start="chap-' + si + '-' + ci + '">' + L('टेस्ट शुरू करें', 'Start Test') + '</button></div>';
             }).join("");
             return '<div class="card subj-block"><button class="subj-head" type="button" data-chaptoggle="' + si + '" aria-expanded="false">' +
-              '<span class="subj-head-left"><span class="subj-name">' + esc(s.hi) + '</span>' + streamTag + '</span>' +
-              '<span class="subj-head-right"><span>' + chs.length + (bankSynced ? ' प्रश्न-सेट' : ' अध्याय') + '</span>' +
+              '<span class="subj-head-left"><span class="subj-name">' + esc(subjName(s.hi)) + '</span>' + streamTag + '</span>' +
+              '<span class="subj-head-right"><span>' + chs.length + (bankSynced ? L(' प्रश्न-सेट', ' question sets') : L(' अध्याय', ' chapters')) + '</span>' +
               '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>' +
               '<div class="chap-list">' + rows + '</div></div>';
           }).join("");
@@ -1844,10 +2085,10 @@
         if (bankSynced && BANK) {
           BANK.subjects.forEach(function (s) {
             var t = buildArtsPaper(s);
-            html += testCardHTML({ id: t.id, title: t.title, n: t.questions.length, seconds: t.seconds }, '<span class="tag arts">Arts डेटाबेस • सिंक किया गया • कुल ' + s.qs.length + ' प्रश्न</span>');
+            html += testCardHTML({ id: t.id, title: t.title, n: t.questions.length, seconds: t.seconds }, '<span class="tag arts">' + L('Arts डेटाबेस • सिंक किया गया • कुल ' + s.qs.length + ' प्रश्न', 'Arts database • Synced • ' + s.qs.length + ' questions in total') + '</span>');
           });
         }
-        if (!html) html = '<div class="card empty-note"><h3>' + (syncState === "fallback" ? "प्रश्न-बैंक लोड नहीं हो पाया" : "प्रश्न-बैंक सिंक हो रहा है") + '</h3><p>पेपर सिर्फ़ सिंक किए गए Arts डेटाबेस (2,913 प्रश्न) से बनते हैं।</p></div>';
+        if (!html) html = bankPendingHTML();
         $("pyqList").innerHTML = html;
         bindStartButtons($("pyqList"));
       }
@@ -1942,7 +2183,8 @@
         if (fbDb) {
           fbDb.collection("reports").add(rep).then(function () {
             toast("रिपोर्ट भेज दी गई — धन्यवाद! एडमिन जाँच करेगा।");
-          }).catch(function () {
+          }).catch(function (err) {
+            logError("report-send", err);
             var local = store.get("ak_reports", []); local.push(rep); store.set("ak_reports", local.slice(-100));
             toast("रिपोर्ट इस डिवाइस पर सेव हो गई (डेटाबेस नहीं मिला)।");
           });
@@ -1958,8 +2200,29 @@
 
       /* ================= एडमिन पैनल ================= */
       var _adminScores = [], _adminReports = [];
+      /* तकनीकी Error Log — सिर्फ़ एडमिन पैनल में दिखता है; छात्रों को कभी नहीं */
+      function renderErrLog() {
+        var box = $("adminErrLog");
+        if (!box) return;
+        if (!errLog.length) {
+          box.innerHTML = '<div class="card empty-note"><h3>कोई error दर्ज नहीं है</h3><p>लॉगिन, डेटाबेस, प्रश्न-बैंक लोड, सिंक या स्कोर-सेव में कोई विफलता होगी तो उसका तकनीकी विवरण यहाँ आएगा।</p></div>';
+          return;
+        }
+        box.innerHTML = errLog.slice().reverse().map(function (e) {
+          return '<div class="card review-item"><p class="q" style="font-size:.95rem;">' + esc(e.where) + (e.code ? ' • <span style="color:var(--red);">' + esc(e.code) + "</span>" : "") + "</p>" +
+            '<div class="ans-line"><span>' + esc(e.msg) + "</span></div>" +
+            '<div class="ans-line"><span style="color:var(--muted);">' + esc(e.t) + "</span></div></div>";
+        }).join("");
+      }
+      $("clearErrLogBtn").addEventListener("click", function () {
+        errLog = [];
+        store.set("ak_errlog", []);
+        renderErrLog();
+        toast("Error Log साफ़ हो गया।");
+      });
       function renderAdmin() {
         if (!isAdmin()) return;
+        renderErrLog();
         $("admStatQ").textContent = bankSynced ? syncTotal.toLocaleString("en-IN") : "—";
         var rows = state.boardRows || [];
         $("admStatUsers").textContent = rows.length;
@@ -1990,16 +2253,17 @@
                 fbDb.collection("scores").doc(d._id).delete().then(function () {
                   toast("स्कोर एंट्री हटा दी गई।");
                   renderAdmin();
-                }).catch(function () { btn.disabled = false; btn.textContent = "स्कोर हटाएँ"; toast("हटाया नहीं जा सका — Firestore Rules में एडमिन delete अनुमति जाँचें।"); });
+                }).catch(function (err) { logError("admin-score-delete", err); btn.disabled = false; btn.textContent = "स्कोर हटाएँ"; toast("हटाया नहीं जा सका — Error Log में विवरण देखें।"); });
               });
             }
-          }).catch(function () { $("adminScoresList").innerHTML = '<div class="card empty-note"><h3>स्कोर सूची लोड नहीं हो पाई</h3></div>'; });
+          }).catch(function (err) { logError("admin-scores-load", err); $("adminScoresList").innerHTML = '<div class="card empty-note"><h3>स्कोर सूची लोड नहीं हो पाई</h3></div>'; });
           fbDb.collection("reports").orderBy("ts", "desc").limit(100).get().then(function (snap) {
             _adminReports = [];
             snap.forEach(function (doc) { var d = doc.data() || {}; d._id = doc.id; d._local = false; _adminReports.push(d); });
             store.get("ak_reports", []).forEach(function (r) { r._local = true; _adminReports.push(r); });
             renderAdminReports();
-          }).catch(function () {
+          }).catch(function (err) {
+            logError("admin-reports-load", err);
             _adminReports = store.get("ak_reports", []).map(function (r) { r._local = true; return r; });
             renderAdminReports();
           });
@@ -2030,7 +2294,7 @@
                 _adminReports.splice(_adminReports.indexOf(r), 1);
                 renderAdminReports();
                 toast("रिपोर्ट हटा दी गई।");
-              }).catch(function () { toast("रिपोर्ट हटाई नहीं जा सकी।"); });
+              }).catch(function (err) { logError("admin-report-delete", err); toast("रिपोर्ट हटाई नहीं जा सकी।"); });
             }
           });
         }
@@ -2070,7 +2334,8 @@
             form.querySelector("#fbMsg").value = "";
           };
           if (fbDb) {
-            fbDb.collection("feedback").add(entry).then(done).catch(function () {
+            fbDb.collection("feedback").add(entry).then(done).catch(function (err) {
+              logError("feedback-send", err);
               var local = store.get("ak_feedback", []); local.push(entry); store.set("ak_feedback", local.slice(-50));
               window.location.href = "mailto:anilx576@hotmail.com?subject=" + encodeURIComponent("अभ्यास केंद्र — फ़ीडबैक") + "&body=" + encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
               done();
@@ -2116,15 +2381,15 @@
       function saveTestState() {
         if (!state.test) return;
         var t = state.test;
-        store.set("ak_test", {
+        store.set(uk("ak_test"), {
           data: t.data, cur: t.cur, answers: t.answers, review: t.review, visited: t.visited,
           left: t.left, totalSeconds: t.totalSeconds, savedAt: Date.now()
         });
       }
-      function clearSavedTest() { store.del("ak_test"); }
+      function clearSavedTest() { store.del(uk("ak_test")); }
       function hasUnfinishedTest() {
         if (state.test) return true;
-        var s = store.get("ak_test", null);
+        var s = store.get(uk("ak_test"), null);
         return !!(s && s.data && s.data.questions && s.data.questions.length);
       }
       /* नया टेस्ट शुरू करने से पहले चेतावनी — अधूरा टेस्ट बिना पूछे कभी ख़त्म नहीं होता */
@@ -2132,7 +2397,7 @@
       function requestStartTest(t) {
         if (hasUnfinishedTest()) {
           _pendingTest = t;
-          var cur = state.test ? state.test.data.title : (store.get("ak_test", {}) || {}).data ? store.get("ak_test", {}).data.title : "";
+          var cur = state.test ? state.test.data.title : (store.get(uk("ak_test"), {}) || {}).data ? store.get(uk("ak_test"), {}).data.title : "";
           $("warnText").textContent = "«" + (cur || "पिछला टेस्ट") + "» अभी अधूरा है। नया टेस्ट «" + t.title + "» शुरू करने से पहले चुनें — पुराना टेस्ट बिना आपकी जानकारी के ख़त्म नहीं होगा।";
           $("warnModal").classList.add("show");
           return;
@@ -2167,7 +2432,7 @@
         };
         state.test.visited[0] = true;
         $("testTitle").textContent = t.title;
-        $("testMeta").textContent = "सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (n * 2) + " अंक";
+        $("testMeta").textContent = L("सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (n * 2) + " अंक", "Correct answer +2 marks • Wrong answer −0.5 • Total " + (n * 2) + " marks");
         switchView("test");
         renderQuestion();
         updateTimerBox();
@@ -2199,7 +2464,7 @@
         updateResumeBanners();
       }
       function resumeSavedTest() {
-        var s = store.get("ak_test", null);
+        var s = store.get(uk("ak_test"), null);
         if (!s || !s.data || !s.data.questions || !s.data.questions.length) { toast("कोई अधूरा टेस्ट नहीं मिला।"); return; }
         var left = (typeof s.left === "number") ? s.left : Math.max(0, Math.round(((s.deadline || Date.now()) - Date.now()) / 1000));
         if (left <= 0) {
@@ -2211,7 +2476,7 @@
         }
         state.test = { data: s.data, cur: s.cur || 0, answers: s.answers, review: s.review, visited: s.visited, left: left, totalSeconds: s.totalSeconds || s.data.questions.length * 60, timerId: null };
         $("testTitle").textContent = s.data.title;
-        $("testMeta").textContent = "सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (s.data.questions.length * 2) + " अंक";
+        $("testMeta").textContent = L("सही उत्तर +2 अंक • गलत उत्तर −0.5 अंक • कुल " + (s.data.questions.length * 2) + " अंक", "Correct answer +2 marks • Wrong answer −0.5 • Total " + (s.data.questions.length * 2) + " marks");
         switchView("test");
         renderQuestion();
         updateTimerBox();
@@ -2219,7 +2484,7 @@
         toast("टेस्ट वहीं से शुरू हो गया जहाँ छोड़ा था — टाइमर रुका हुआ था, समय नहीं घटा।");
       }
       function updateResumeBanners() {
-        var s = store.get("ak_test", null);
+        var s = store.get(uk("ak_test"), null);
         var has = !!(s && s.data && s.data.questions && s.data.questions.length) && !state.test;
         ["Dash", "Mock"].forEach(function (sfx) {
           var b = $("resumeBanner" + sfx);
@@ -2229,8 +2494,8 @@
             var answered = 0;
             (s.answers || []).forEach(function (a) { if (a !== null && a !== undefined) answered++; });
             var left = (typeof s.left === "number") ? s.left : Math.max(0, Math.round(((s.deadline || Date.now()) - Date.now()) / 1000));
-            $("resumeTitle" + sfx).textContent = "अधूरा टेस्ट: " + s.data.title;
-            $("resumeInfo" + sfx).textContent = answered + " / " + s.data.questions.length + " प्रश्नों के उत्तर दिए गए हैं • बचा समय " + fmtTime(Math.max(0, left)) + " (टाइमर रुका है)";
+            $("resumeTitle" + sfx).textContent = L("अधूरा टेस्ट: ", "Unfinished test: ") + s.data.title;
+            $("resumeInfo" + sfx).textContent = answered + " / " + s.data.questions.length + L(" प्रश्नों के उत्तर दिए गए हैं • बचा समय ", " questions answered • Time left ") + fmtTime(Math.max(0, left)) + L(" (टाइमर रुका है)", " (timer paused)");
           }
         });
       }
@@ -2258,7 +2523,7 @@
       function L(hi, en) { return state.lang === "en" ? en : hi; }
       function renderQuestion() {
         var t = state.test, q = t.data.questions[t.cur];
-        $("qCounter").textContent = L("प्रश्न ", "Question ") + (t.cur + 1) + " / " + t.data.questions.length + (q.subject ? " • " + q.subject : "");
+        $("qCounter").textContent = L("प्रश्न ", "Question ") + (t.cur + 1) + " / " + t.data.questions.length + (q.subject ? " • " + subjName(q.subject) : "");
         $("qText").textContent = q.q;
         var letters = ["A", "B", "C", "D"];
         $("optionsBox").innerHTML = q.options.map(function (opt, i) {
@@ -2324,10 +2589,10 @@
           if (t.review[i]) rev++;
         }
         $("submitCounts").innerHTML =
-          "<span>उत्तर दिए गए: " + ans + " / " + t.answers.length + "</span>" +
-          "<span>छोड़े गए: " + (t.answers.length - ans) + "</span>" +
-          "<span>रिव्यू के लिए रखे: " + rev + "</span>" +
-          "<span>बचा समय: " + fmtTime(t.left) + "</span>";
+          "<span>" + L("उत्तर दिए गए: ", "Answered: ") + ans + " / " + t.answers.length + "</span>" +
+          "<span>" + L("छोड़े गए: ", "Skipped: ") + (t.answers.length - ans) + "</span>" +
+          "<span>" + L("रिव्यू के लिए रखे: ", "Marked for review: ") + rev + "</span>" +
+          "<span>" + L("बचा समय: ", "Time left: ") + fmtTime(t.left) + "</span>";
         $("submitModal").classList.add("show");
       });
       $("cancelSubmitBtn").addEventListener("click", function () { $("submitModal").classList.remove("show"); });
@@ -2403,22 +2668,22 @@
           var mine = r.answers[i], badge, mineLine;
           var ci = correctIndex(q);
           if (mine === null || mine === undefined) {
-            badge = '<span class="badge skip">छोड़ा</span>';
-            mineLine = "आपका उत्तर: कोई नहीं";
+            badge = '<span class="badge skip">' + L("छोड़ा", "Skipped") + '</span>';
+            mineLine = L("आपका उत्तर: कोई नहीं", "Your answer: none");
           } else if (mine === ci) {
-            badge = '<span class="badge ok">✓ सही (+2)</span>';
-            mineLine = "आपका उत्तर: " + letters[mine] + ". " + esc(q.options[mine]);
+            badge = '<span class="badge ok">' + L("✓ सही (+2)", "✓ Correct (+2)") + '</span>';
+            mineLine = L("आपका उत्तर: ", "Your answer: ") + letters[mine] + ". " + esc(q.options[mine]);
           } else {
-            badge = '<span class="badge bad">✗ गलत (−0.5)</span>';
-            mineLine = "आपका उत्तर: " + letters[mine] + ". " + esc(q.options[mine]);
+            badge = '<span class="badge bad">' + L("✗ गलत (−0.5)", "✗ Wrong (−0.5)") + '</span>';
+            mineLine = L("आपका उत्तर: ", "Your answer: ") + letters[mine] + ". " + esc(q.options[mine]);
           }
-          return '<div class="card review-item"><p class="q">प्रश्न ' + (i + 1) + ". " + esc(q.q) + " " + badge + "</p>" +
+          return '<div class="card review-item"><p class="q">' + L("प्रश्न ", "Question ") + (i + 1) + ". " + esc(q.q) + " " + badge + "</p>" +
             '<div class="ans-line"><span>' + mineLine + "</span></div>" +
-            '<div class="ans-line"><span><b>सही उत्तर:</b> ' + (ci >= 0 ? letters[ci] + ". " + esc(q.options[ci]) : "—") + "</span></div>" +
-            (q.exp ? '<div class="expl"><b>हल:</b> ' + esc(q.exp) + "</div>" : "") +
+            '<div class="ans-line"><span><b>' + L("सही उत्तर:", "Correct answer:") + '</b> ' + (ci >= 0 ? letters[ci] + ". " + esc(q.options[ci]) : "—") + "</span></div>" +
+            (q.exp ? '<div class="expl"><b>' + L("हल:", "Solution:") + '</b> ' + esc(q.exp) + "</div>" : "") +
             '<div class="review-tools">' +
-            '<button class="mini-btn' + (isBookmarked(q.q) ? " on" : "") + '" type="button" data-bookmark="' + i + '">' + (isBookmarked(q.q) ? "★ बुकमार्क किया" : "☆ बुकमार्क") + "</button>" +
-            '<button class="mini-btn" type="button" data-report="' + i + '">⚠ रिपोर्ट करें</button>' +
+            '<button class="mini-btn' + (isBookmarked(q.q) ? " on" : "") + '" type="button" data-bookmark="' + i + '">' + (isBookmarked(q.q) ? L("★ बुकमार्क किया", "★ Bookmarked") : L("☆ बुकमार्क", "☆ Bookmark")) + "</button>" +
+            '<button class="mini-btn" type="button" data-report="' + i + '">' + L("⚠ रिपोर्ट करें", "⚠ Report") + '</button>' +
             "</div></div>";
         }).join("");
       }
@@ -2457,7 +2722,7 @@
         $("scoreTestName").textContent = r.title;
         $("scoreNum").textContent = (r.score % 1 === 0 ? r.score : r.score.toFixed(1)) + " / " + r.max;
         var pct = r.max ? Math.round((r.score / r.max) * 100) : 0;
-        $("scoreMsg").textContent = pct >= 80 ? "बहुत बढ़िया! तैयारी मज़बूत है।" : pct >= 50 ? "अच्छा प्रयास! थोड़ा और अभ्यास करें।" : "कोई बात नहीं — सही उत्तर पढ़कर फिर से कोशिश करें।";
+        $("scoreMsg").textContent = pct >= 80 ? L("बहुत बढ़िया! तैयारी मज़बूत है।", "Excellent! Your preparation is strong.") : pct >= 50 ? L("अच्छा प्रयास! थोड़ा और अभ्यास करें।", "Good effort! Practise a little more.") : L("कोई बात नहीं — सही उत्तर पढ़कर फिर से कोशिश करें।", "No worries — read the correct answers and try again.");
         $("resCorrect").textContent = r.correct;
         $("resWrong").textContent = r.wrong;
         $("resSkipped").textContent = r.skipped;
@@ -2485,11 +2750,11 @@
           var letters = ["A", "B", "C", "D"];
           $("revisionList").innerHTML = state.wrong.map(function (w, i) {
             var ci = correctIndex(w);
-            return '<div class="card review-item"><p class="q">प्रश्न ' + (i + 1) + ". " + esc(w.q) + (w.subject ? ' <span class="badge skip">' + esc(w.subject) + "</span>" : "") + "</p>" +
-              (w.mine !== undefined && w.mine !== null ? '<div class="ans-line"><span><b>आपका उत्तर था:</b> ' + letters[w.mine] + ". " + esc(w.options[w.mine]) + "</span></div>" : "") +
-              '<div class="ans-line"><span><b>सही उत्तर:</b> ' + (ci >= 0 ? letters[ci] + ". " + esc(w.options[ci]) : "—") + "</span></div>" +
-              (w.exp ? '<div class="expl"><b>हल:</b> ' + esc(w.exp) + "</div>" : "") +
-              '<div class="review-tools"><button class="mini-btn" type="button" data-report-w="' + i + '">⚠ रिपोर्ट करें</button></div></div>';
+            return '<div class="card review-item"><p class="q">' + L("प्रश्न ", "Question ") + (i + 1) + ". " + esc(w.q) + (w.subject ? ' <span class="badge skip">' + esc(subjName(w.subject)) + "</span>" : "") + "</p>" +
+              (w.mine !== undefined && w.mine !== null ? '<div class="ans-line"><span><b>' + L("आपका उत्तर था:", "Your answer was:") + '</b> ' + letters[w.mine] + ". " + esc(w.options[w.mine]) + "</span></div>" : "") +
+              '<div class="ans-line"><span><b>' + L("सही उत्तर:", "Correct answer:") + '</b> ' + (ci >= 0 ? letters[ci] + ". " + esc(w.options[ci]) : "—") + "</span></div>" +
+              (w.exp ? '<div class="expl"><b>' + L("हल:", "Solution:") + '</b> ' + esc(w.exp) + "</div>" : "") +
+              '<div class="review-tools"><button class="mini-btn" type="button" data-report-w="' + i + '">' + L("⚠ रिपोर्ट करें", "⚠ Report") + '</button></div></div>';
           }).join("");
           var rps = $("revisionList").querySelectorAll("[data-report-w]");
           for (var j = 0; j < rps.length; j++) {
@@ -2508,10 +2773,10 @@
         var letters = ["A", "B", "C", "D"];
         $("bookmarkList").innerHTML = state.bookmarks.map(function (b, i) {
           var ci = correctIndex(b);
-          return '<div class="card review-item"><p class="q">' + (i + 1) + ". " + esc(b.q) + (b.subject ? ' <span class="badge skip">' + esc(b.subject) + "</span>" : "") + "</p>" +
-            '<div class="ans-line"><span><b>सही उत्तर:</b> ' + (ci >= 0 ? letters[ci] + ". " + esc(b.options[ci]) : "—") + "</span></div>" +
-            '<div class="review-tools"><button class="mini-btn danger" type="button" data-unbookmark="' + i + '">बुकमार्क हटाएँ</button>' +
-            '<button class="mini-btn" type="button" data-report-b="' + i + '">⚠ रिपोर्ट करें</button></div></div>';
+          return '<div class="card review-item"><p class="q">' + (i + 1) + ". " + esc(b.q) + (b.subject ? ' <span class="badge skip">' + esc(subjName(b.subject)) + "</span>" : "") + "</p>" +
+            '<div class="ans-line"><span><b>' + L("सही उत्तर:", "Correct answer:") + '</b> ' + (ci >= 0 ? letters[ci] + ". " + esc(b.options[ci]) : "—") + "</span></div>" +
+            '<div class="review-tools"><button class="mini-btn danger" type="button" data-unbookmark="' + i + '">' + L("बुकमार्क हटाएँ", "Remove Bookmark") + '</button>' +
+            '<button class="mini-btn" type="button" data-report-b="' + i + '">' + L("⚠ रिपोर्ट करें", "⚠ Report") + '</button></div></div>';
         }).join("");
         var ub = $("bookmarkList").querySelectorAll("[data-unbookmark]");
         for (var i = 0; i < ub.length; i++) {
@@ -2535,7 +2800,7 @@
         var qs = shuffled(state.wrong).slice(0, 20).map(function (w) {
           return { q: w.q, options: w.options.slice(), h: w.h, exp: w.exp || "", subject: w.subject || "" };
         });
-        requestStartTest({ id: "revision-test", title: "रिवीजन टेस्ट — गलत किए गए प्रश्न", subject: "रिवीजन", questions: qs, seconds: qs.length * 60 });
+        requestStartTest({ id: "revision-test", title: L("रिवीजन टेस्ट — गलत किए गए प्रश्न", "Revision Test — Questions You Got Wrong"), subject: "रिवीजन", questions: qs, seconds: qs.length * 60 });
       });
       $("clearWrongBtn").addEventListener("click", function () {
         state.wrong = [];
@@ -2555,10 +2820,10 @@
           var d = h.date ? h.date.split("-") : [];
           var dstr = d.length === 3 ? d[2] + "/" + d[1] + "/" + d[0] : h.date;
           return '<div class="card history-item"><div><h3>' + esc(h.title) + '</h3>' +
-            '<div class="meta">' + dstr + ' • सही ' + h.correct + ' • गलत ' + h.wrong + ' • छोड़े ' + h.skipped + ' • समय ' + fmtTime(h.used) + '</div></div>' +
+            '<div class="meta">' + dstr + L(' • सही ', ' • Correct ') + h.correct + L(' • गलत ', ' • Wrong ') + h.wrong + L(' • छोड़े ', ' • Skipped ') + h.skipped + L(' • समय ', ' • Time ') + fmtTime(h.used) + '</div></div>' +
             '<div style="text-align:right;"><div style="font-family:\'Baloo 2\',sans-serif;font-weight:700;font-size:1.25rem;color:var(--blue);">' +
             (h.score % 1 === 0 ? h.score : h.score.toFixed(1)) + " / " + h.max + '</div>' +
-            '<div style="color:var(--muted);font-size:.9rem;">सटीकता ' + h.acc + '%</div></div></div>';
+            '<div style="color:var(--muted);font-size:.9rem;">' + L('सटीकता ', 'Accuracy ') + h.acc + '%</div></div></div>';
         }).join("");
       }
 
@@ -2567,7 +2832,7 @@
         var body = $("leaderBody");
         var rows = state.boardRows;
         if (!rows) {
-          body.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">लीडरबोर्ड लोड हो रहा है…</td></tr>';
+          body.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">' + L("लीडरबोर्ड लोड हो रहा है…", "Loading the leaderboard…") + '</td></tr>';
           $("boardEmpty").style.display = "none";
           return;
         }
@@ -2577,7 +2842,7 @@
           var me = myKey && r.uid === myKey;
           if (me) myRank = i + 1;
           html += '<tr' + (me ? ' class="me"' : "") + '><td' + (i === 0 ? ' class="rank-1"' : "") + '>#' + (i + 1) + "</td><td>" +
-            esc(r.name) + (me ? " (आप)" : "") + "</td><td>" + r.right + "</td><td>" + r.acc + "%</td></tr>";
+            esc(r.name) + (me ? L(" (आप)", " (You)") : "") + "</td><td>" + r.right + "</td><td>" + r.acc + "%</td></tr>";
         });
         body.innerHTML = html;
         $("boardEmpty").style.display = rows.length ? "none" : "block";
@@ -2604,14 +2869,14 @@
         state.history.forEach(function (h) { totalAnswered += (h.correct + h.wrong); totalCorrect += h.correct; });
         $("statTests").textContent = state.history.length;
         $("statAccuracy").textContent = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) + "%" : "—";
-        $("statStreak").textContent = calcStreak() + " दिन";
+        $("statStreak").textContent = calcStreak() + L(" दिन", " days");
         $("statRank").textContent = state.myRank ? "#" + state.myRank : "—";
         var barClasses = ["", "g", "y", "p", "r"];
         $("progressBox").innerHTML = progressSubjects().map(function (s, idx) {
           var ss = state.subjStats[s];
           var pct = ss && ss.answered ? Math.round((ss.correct / ss.answered) * 100) : 0;
-          var avail = bankSynced ? " • " + bankCountFor(s) + " प्रश्न" : "";
-          return '<div class="progress-row"><div class="progress-top"><span>' + esc(s) + "</span><span>" + pct + "%" +
+          var avail = bankSynced ? " • " + bankCountFor(s) + L(" प्रश्न", " questions") : "";
+          return '<div class="progress-row"><div class="progress-top"><span>' + esc(subjName(s)) + "</span><span>" + pct + "%" +
             (ss && ss.answered ? " (" + ss.correct + "/" + ss.answered + ")" : "") + avail + '</span></div>' +
             '<div class="bar"><i class="' + barClasses[idx % barClasses.length] + '" style="width:' + pct + '%"></i></div></div>';
         }).join("");
@@ -2627,17 +2892,25 @@
         $("topUserName").textContent = name;
         $("topAvatar").textContent = name.charAt(0);
         $("dashGreeting").textContent = (state.lang === "en" ? "Hello, " : "नमस्ते, ") + name + "!";
-        if (fbUser && fbUser.updateProfile) fbUser.updateProfile({ displayName: name }).catch(function () {});
+        if (fbUser && fbUser.updateProfile) fbUser.updateProfile({ displayName: name }).catch(function (err) { logError("profile-name-update", err); });
         var ok = $("profileOk");
         ok.classList.add("show");
         setTimeout(function () { ok.classList.remove("show"); }, 2500);
       });
       $("logoutBtn").addEventListener("click", function () {
-        if (state.test) pauseTest();
-        if (fbAuth && fbUser) fbAuth.signOut().catch(function () {});
+        if (state.test) pauseTest(); /* अधूरा टेस्ट इसी छात्र की key में ही सेव रहेगा */
+        if (fbAuth && fbUser) fbAuth.signOut().catch(function (err) { logError("logout-signout", err); });
         fbUser = null;
         _cloudLoadedFor = "";
+        if (_cloudTimer) { clearTimeout(_cloudTimer); _cloudTimer = null; }
         state.user = null;
+        /* लॉगआउट पर मौजूदा छात्र का सारा in-memory डेटा साफ़ — अगला खाता खोलने पर
+           पिछले छात्र का कुछ भी (टेस्ट, स्कोर, इतिहास) नहीं दिखेगा। */
+        resetUserMemory();
+        curUidKey = "guest";
+        guestSessionActive = false;
+        loadUserData();
+        updateWrongBadge();
         $("adminNavBtn").style.display = "none";
         $("appView").classList.remove("show");
         $("pageView").style.display = "none";
@@ -2662,7 +2935,24 @@
         document.documentElement.lang = lang === "hi" ? "hi" : "en";
         setAuthMode(authMode);
         if (state.user) $("dashGreeting").textContent = (lang === "en" ? "Hello, " : "नमस्ते, ") + state.user.name + "!";
-        if (state.test) renderQuestion();
+        /* गतिशील हिस्से भी नई भाषा में — PYQ सूची, पेपर/विषय के नाम, सेट के नाम,
+           heading, बटन, डैशबोर्ड, इतिहास, रिवीजन, लीडरबोर्ड — कुछ भी हिंदी में न अटके */
+        if (bankSynced && BANK) {
+          DYN_CHAPTERS = buildDynChapters(BANK.subjects);
+          updateSyncedTexts();
+        }
+        listsRendered = false;
+        renderLists();
+        updateSyncUI();
+        if (state.user) {
+          renderDashboard();
+          renderHistory();
+          renderRevision();
+          renderLeaderboard();
+          updateResumeBanners();
+          if (state.lastResult) renderResult();
+          if (state.test) { $("testTitle").textContent = state.test.data.title; renderQuestion(); }
+        }
       }
       $("langBtn").addEventListener("click", function () {
         applyLang(state.lang === "hi" ? "en" : "hi");
@@ -2674,18 +2964,17 @@
       });
 
       /* ================= शुरूआत ================= */
-      /* पुराने प्रारूप का डेटा (जिसमें उत्तर index के रूप में थे) एक बार साफ़ करें —
-         अब प्रश्नों के साथ सिर्फ़ hash रहता है। पुराना लक्ष्य (कक्षा 10) भी डिफ़ॉल्ट से बदलें। */
-      if (store.get("ak_bank_v", "") !== "arts-hash-2") {
-        store.del("ak_test");
-        store.del("ak_wrong");
-        store.del("ak_last");
-        store.set("ak_bank_v", "arts-hash-2");
-        state.wrong = [];
-        state.lastResult = null;
+      /* एक बार की सफ़ाई: पुराना साझा (बिना uid वाला) स्थानीय डेटा हटाएँ — वही दो छात्रों के
+         डेटा मिलने की जड़ था। अब सारा डेटा uid-वार अलग key में रहता है। साथ ही पुराना
+         लक्ष्य (कक्षा 10) डिफ़ॉल्ट से बदलें। */
+      if (store.get("ak_bank_v", "") !== "arts-hash-3") {
+        ["ak_test", "ak_wrong", "ak_last", "ak_history", "ak_bookmarks", "ak_subj", "ak_days", "ak_profile"].forEach(function (k) { store.del(k); });
+        store.set("ak_bank_v", "arts-hash-3");
+        resetUserMemory();
+        loadUserData();
         if (!state.profile.goal || state.profile.goal === "बिहार बोर्ड — कक्षा 10 (मैट्रिक)") {
           state.profile.goal = DEFAULT_GOAL;
-          store.set("ak_profile", state.profile);
+          store.set(uk("ak_profile"), state.profile);
         }
       }
       if (state.lang === "en") applyLang("en");
